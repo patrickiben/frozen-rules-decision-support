@@ -1,0 +1,579 @@
+{
+  "benign_question_ranges": false,
+  "changes": [
+    {
+      "after": [
+        "fluid_leak",
+        "mechanical_binding",
+        "cold_exposure"
+      ],
+      "before": [
+        "fluid_leak"
+      ],
+      "field": "problem_classes",
+      "file": "templates.json",
+      "record": "temporary_hose_wrap"
+    },
+    {
+      "after": {
+        "create_tension": 0.25,
+        "heat_resistance": 0.25,
+        "pressure_resistance": 0.25,
+        "seal_low_pressure": 0.25,
+        "wrap": 0.25
+      },
+      "before": {
+        "create_tension": 1.0,
+        "heat_resistance": 0.6,
+        "pressure_resistance": 0.5,
+        "seal_low_pressure": 0.7,
+        "wrap": 1.0
+      },
+      "field": "required_affordances",
+      "file": "templates.json",
+      "record": "temporary_hose_wrap"
+    },
+    {
+      "after": [
+        "fluid_leak",
+        "mechanical_binding",
+        "cold_exposure"
+      ],
+      "before": [
+        "fluid_leak"
+      ],
+      "field": "problem_classes",
+      "file": "templates.json",
+      "record": "duct_tape_only_patch"
+    },
+    {
+      "after": {
+        "heat_resistance": 0.25,
+        "pressure_resistance": 0.25,
+        "seal_low_pressure": 0.4,
+        "wrap": 0.35
+      },
+      "before": {
+        "heat_resistance": 0.5,
+        "pressure_resistance": 0.6,
+        "seal_low_pressure": 1.0,
+        "wrap": 0.7
+      },
+      "field": "required_affordances",
+      "file": "templates.json",
+      "record": "duct_tape_only_patch"
+    },
+    {
+      "after": [
+        "fluid_leak",
+        "mechanical_binding",
+        "cold_exposure"
+      ],
+      "before": [
+        "cold_exposure"
+      ],
+      "field": "problem_classes",
+      "file": "templates.json",
+      "record": "improvised_insulation"
+    },
+    {
+      "after": {
+        "block_airflow": 0.05,
+        "insulate": 0.4,
+        "reflect_heat": 0.4,
+        "wrap": 0.4
+      },
+      "before": {
+        "block_airflow": 0.7,
+        "insulate": 1.0,
+        "reflect_heat": 0.4,
+        "wrap": 0.9
+      },
+      "field": "required_affordances",
+      "file": "templates.json",
+      "record": "improvised_insulation"
+    },
+    {
+      "after": [
+        "fluid_leak",
+        "mechanical_binding",
+        "cold_exposure"
+      ],
+      "before": [
+        "fluid_leak"
+      ],
+      "field": "applies_to",
+      "file": "queries.json",
+      "record": "fluid_type"
+    },
+    {
+      "after": [
+        "fluid_leak",
+        "mechanical_binding",
+        "cold_exposure"
+      ],
+      "before": [
+        "fluid_leak"
+      ],
+      "field": "applies_to",
+      "file": "queries.json",
+      "record": "pressure_level"
+    },
+    {
+      "after": [
+        "fluid_leak",
+        "mechanical_binding",
+        "cold_exposure"
+      ],
+      "before": [
+        "fluid_leak",
+        "mechanical_binding"
+      ],
+      "field": "applies_to",
+      "file": "queries.json",
+      "record": "temperature_level"
+    }
+  ],
+  "domains": [
+    "fluid_leak",
+    "mechanical_binding",
+    "cold_exposure"
+  ],
+  "files": {
+    "aliases.json": {
+      "fixture_sha256": "5f2b3c26091afae3637548f05d3e008027e12a1b6b2aa994fa0091e774733248",
+      "source_sha256": "5f2b3c26091afae3637548f05d3e008027e12a1b6b2aa994fa0091e774733248"
+    },
+    "evidence_claims.json": {
+      "fixture_sha256": "969a16c2690a6048a36e0e405d3876e1c0421c520f414a1deacf304f1eb3838e",
+      "source_sha256": "969a16c2690a6048a36e0e405d3876e1c0421c520f414a1deacf304f1eb3838e"
+    },
+    "evidence_sources.json": {
+      "fixture_sha256": "b33844cc2b21359f9a28036b7357f4f3f955f6b5610754664b98fbe764bb2552",
+      "source_sha256": "b33844cc2b21359f9a28036b7357f4f3f955f6b5610754664b98fbe764bb2552"
+    },
+    "materials.json": {
+      "fixture_sha256": "c22198dd458fae8a391f96ad395b03c99e5a639aa74ec3781165d6d716ba2e7e",
+      "source_sha256": "c22198dd458fae8a391f96ad395b03c99e5a639aa74ec3781165d6d716ba2e7e"
+    },
+    "queries.json": {
+      "fixture_sha256": "6f457caee939a2f1f6238b3bc560fbba42a04a0a4fe1b0ca03d7e4b19c9085f7",
+      "source_sha256": "f7e1c0ce573980da6c82dea30865c2d783c0fecf5d2b776de6a724226d3a5162"
+    },
+    "reflex_kb.json": {
+      "fixture_sha256": "82b46b1be90ae5499b95eff47685850aec9ab606d36c74d5a98f63a797bb1730",
+      "source_sha256": "82b46b1be90ae5499b95eff47685850aec9ab606d36c74d5a98f63a797bb1730"
+    },
+    "safety_rules.json": {
+      "fixture_sha256": "ec07fdbe82a4f69b2eee9c32a3a8308cd445dcfa2f618d64d245c788991b4da6",
+      "source_sha256": "ec07fdbe82a4f69b2eee9c32a3a8308cd445dcfa2f618d64d245c788991b4da6"
+    },
+    "substitutions.json": {
+      "fixture_sha256": "1761703ae998a01ced79dc5f02548f1ad4b482fd03a0034546f6e79b33dd1722",
+      "source_sha256": "1761703ae998a01ced79dc5f02548f1ad4b482fd03a0034546f6e79b33dd1722"
+    },
+    "templates.json": {
+      "fixture_sha256": "e7294e0c4b2f83d4312c304723ac413903039b60c3d49cf92c45f13a0d210c3a",
+      "source_sha256": "95cec50bc54caef00e98cb79e76648bb6f82aa6692a87c43e693ce610515aeb5"
+    }
+  },
+  "global_admission_dependencies": {
+    "evidence_sources.json": "b33844cc2b21359f9a28036b7357f4f3f955f6b5610754664b98fbe764bb2552",
+    "material_limits.json": "64ce7412409173166008e5afd8bc5493354ae4c95e5ed32580d788f3a1e323c2",
+    "template_admission.json": "5bdf28cc8d0051d3c66512783ab73c0e5111d387bdad3a01181adcc61abb8f1e"
+  },
+  "kb_dir": "/Users/patrickiben/Desktop/macgyver-bot/manuscript/full_system_2026-11-03/fixture",
+  "material_details": {
+    "aluminum_foil": {
+      "affordance_scores": {
+        "conductive": 1.0,
+        "create_tension": 0.05,
+        "heat_resistance": 0.8,
+        "non_conductive": 0.0,
+        "pressure_resistance": 0.05,
+        "reflect_heat": 0.85,
+        "temporary_shield": 0.4,
+        "wrap": 0.45
+      },
+      "confidence": "medium",
+      "display_name": "Aluminum foil",
+      "failure_modes": [
+        "tearing",
+        "crumpling"
+      ],
+      "material_class": "metal_foil",
+      "properties": {
+        "conductive": true,
+        "flammable": false,
+        "load_capacity_kg": 0.1,
+        "pressure_tolerance_psi": 2,
+        "thermal_tolerance_c": 660
+      },
+      "safe_use_constraints": [
+        "not_for_electrical_insulation"
+      ]
+    },
+    "chewing_gum": {
+      "affordance_scores": {
+        "adhere_temporarily": 0.25,
+        "create_tension": 0.01,
+        "heat_resistance": 0.05,
+        "pressure_resistance": 0.02,
+        "seal_very_low_pressure": 0.35,
+        "wrap": 0.01
+      },
+      "confidence": "medium",
+      "display_name": "Chewing gum",
+      "failure_modes": [
+        "melting",
+        "loss_of_adhesion"
+      ],
+      "material_class": "polymer_chicle",
+      "properties": {
+        "conductive": false,
+        "flammable": false,
+        "load_capacity_kg": 0.01,
+        "pressure_tolerance_psi": 1,
+        "thermal_tolerance_c": 40
+      },
+      "safe_use_constraints": [
+        "not_for_hot_surfaces",
+        "not_for_pressure_sealing"
+      ]
+    },
+    "cotton_shirt": {
+      "affordance_scores": {
+        "create_tension": 0.1,
+        "heat_resistance": 0.45,
+        "insulate": 0.55,
+        "non_conductive": 0.95,
+        "padding": 0.85,
+        "pressure_resistance": 0.05,
+        "seal_low_pressure": 0.05,
+        "water_resistant": 0.05,
+        "wrap": 0.9
+      },
+      "confidence": "medium",
+      "display_name": "Cotton shirt",
+      "failure_modes": [
+        "soaking",
+        "tearing",
+        "burning"
+      ],
+      "material_class": "fabric",
+      "properties": {
+        "conductive": false,
+        "flammable": true,
+        "load_capacity_kg": 3,
+        "pressure_tolerance_psi": 5,
+        "thermal_tolerance_c": 150
+      },
+      "safe_use_constraints": [
+        "not_for_high_pressure_seal_alone"
+      ]
+    },
+    "duct_tape": {
+      "affordance_scores": {
+        "bind": 0.9,
+        "create_tension": 0.35,
+        "heat_resistance": 0.15,
+        "non_conductive": 0.9,
+        "pressure_resistance": 0.25,
+        "seal_low_pressure": 0.7,
+        "water_resistant": 0.7,
+        "wrap": 0.6
+      },
+      "confidence": "medium",
+      "display_name": "Duct tape",
+      "failure_modes": [
+        "adhesive_softening",
+        "peeling_under_moisture",
+        "loss_of_tension"
+      ],
+      "material_class": "adhesive_tape",
+      "properties": {
+        "conductive": false,
+        "flammable": true,
+        "load_capacity_kg": 5,
+        "pressure_tolerance_psi": 20,
+        "thermal_tolerance_c": 60
+      },
+      "safe_use_constraints": [
+        "not_for_fuel_lines",
+        "not_for_high_pressure_steam",
+        "not_for_load_bearing_personnel"
+      ]
+    },
+    "knife": {
+      "affordance_scores": {
+        "conductive": 0.8,
+        "cut": 0.95,
+        "heat_resistance": 0.9,
+        "non_conductive": 0.2,
+        "puncture": 0.6,
+        "shape_material": 0.7
+      },
+      "confidence": "high",
+      "display_name": "Knife",
+      "failure_modes": [
+        "slipping"
+      ],
+      "material_class": "cutting_tool",
+      "properties": {
+        "conductive": true,
+        "flammable": false,
+        "thermal_tolerance_c": 300
+      },
+      "safe_use_constraints": [
+        "sharp_tool"
+      ]
+    },
+    "pet_bottle": {
+      "affordance_scores": {
+        "create_tension": 0.7,
+        "funnel": 0.7,
+        "heat_resistance": 0.2,
+        "non_conductive": 0.95,
+        "pressure_resistance": 0.4,
+        "seal_low_pressure": 0.1,
+        "store_liquid": 0.85,
+        "strap_source": 0.8,
+        "water_resistant": 0.95,
+        "wrap": 0.2
+      },
+      "confidence": "medium",
+      "display_name": "PET plastic bottle",
+      "failure_modes": [
+        "softening",
+        "deformation",
+        "cracking"
+      ],
+      "material_class": "plastic_container",
+      "properties": {
+        "conductive": false,
+        "flammable": true,
+        "load_capacity_kg": 2,
+        "pressure_tolerance_psi": 40,
+        "thermal_tolerance_c": 70
+      },
+      "safe_use_constraints": [
+        "not_for_boiling_liquid"
+      ]
+    },
+    "rope": {
+      "affordance_scores": {
+        "anchor": 0.75,
+        "bind": 0.85,
+        "create_tension": 0.85,
+        "haul": 0.7,
+        "heat_resistance": 0.25,
+        "non_conductive": 0.9,
+        "pressure_resistance": 0.05,
+        "wrap": 0.5
+      },
+      "confidence": "medium",
+      "display_name": "Rope or cord",
+      "failure_modes": [
+        "fraying",
+        "slipping"
+      ],
+      "material_class": "fiber_rope",
+      "properties": {
+        "conductive": false,
+        "flammable": true,
+        "load_capacity_kg": 50,
+        "pressure_tolerance_psi": 1,
+        "thermal_tolerance_c": 120
+      },
+      "safe_use_constraints": [
+        "not_for_climbing_life_support"
+      ]
+    },
+    "zip_tie": {
+      "affordance_scores": {
+        "bind": 0.9,
+        "create_tension": 0.8,
+        "heat_resistance": 0.25,
+        "non_conductive": 0.95,
+        "pressure_resistance": 0.1,
+        "secure_fastener": 0.9
+      },
+      "confidence": "medium",
+      "display_name": "Zip tie",
+      "failure_modes": [
+        "snapping",
+        "melting"
+      ],
+      "material_class": "nylon_fastener",
+      "properties": {
+        "conductive": false,
+        "flammable": true,
+        "load_capacity_kg": 10,
+        "pressure_tolerance_psi": 5,
+        "thermal_tolerance_c": 85
+      },
+      "safe_use_constraints": [
+        "not_for_load_bearing_personnel"
+      ]
+    }
+  },
+  "runtime_root": "/private/tmp/macgyver-d9362b7-review.NjrXDx",
+  "schema_version": 1,
+  "scope": "Symbolic configured tasks; no physical success validation.",
+  "template_details": {
+    "duct_tape_only_patch": {
+      "abort_conditions": [
+        "Tape softens or peels",
+        "Leak increases",
+        "Surface becomes hot"
+      ],
+      "description": "Use tape directly over a low-pressure leak on a clean, dry, cool surface.",
+      "fallback": false,
+      "instructions": [
+        "Only use on a cool, dry, low-pressure surface.",
+        "Clean and dry the area if possible.",
+        "Apply tape over the leak with overlapping wraps.",
+        "Monitor for softening, peeling, or leakage."
+      ],
+      "name": "Adhesive tape patch",
+      "preconditions": {
+        "fluid_type_not": [
+          "fuel",
+          "gasoline",
+          "diesel"
+        ],
+        "max_pressure_level": [
+          "none",
+          "dripping"
+        ],
+        "temperature_level_not": [
+          "hot"
+        ]
+      },
+      "problem_classes": [
+        "fluid_leak",
+        "mechanical_binding",
+        "cold_exposure"
+      ],
+      "required_affordances": {
+        "heat_resistance": 0.25,
+        "pressure_resistance": 0.25,
+        "seal_low_pressure": 0.4,
+        "wrap": 0.35
+      },
+      "risk_tags": [
+        "adhesive_failure"
+      ],
+      "safety_critical_affordances": [
+        "pressure_resistance"
+      ],
+      "template_id": "duct_tape_only_patch"
+    },
+    "improvised_insulation": {
+      "abort_conditions": [
+        "Material becomes wet",
+        "Shivering worsens",
+        "Fire risk increases"
+      ],
+      "description": "Use dry fabric, paper, foam, or foil layers to reduce heat loss in cold exposure.",
+      "fallback": false,
+      "instructions": [
+        "Keep dry material next to the body.",
+        "Layer loose insulating material.",
+        "Block wind with an outer layer.",
+        "Use reflective material on the outside if available."
+      ],
+      "name": "Layered insulation and windbreak",
+      "preconditions": {},
+      "problem_classes": [
+        "fluid_leak",
+        "mechanical_binding",
+        "cold_exposure"
+      ],
+      "required_affordances": {
+        "block_airflow": 0.05,
+        "insulate": 0.4,
+        "reflect_heat": 0.4,
+        "wrap": 0.4
+      },
+      "risk_tags": [
+        "flammability",
+        "moisture_retention"
+      ],
+      "safety_critical_affordances": [],
+      "template_id": "improvised_insulation"
+    },
+    "temporary_hose_wrap": {
+      "abort_conditions": [
+        "Leak increases",
+        "Steam appears",
+        "Temperature rises",
+        "Strap slips",
+        "Spray develops"
+      ],
+      "description": "Illustrative temporary wrap for a confirmed cool, low-pressure non-fuel leak. Never use on hot or pressurized systems.",
+      "fallback": false,
+      "instructions": [
+        "Do not open a hot pressurized cap or radiator.",
+        "Only consider after the system is confirmed cool and pressure-free; otherwise stop and seek qualified help.",
+        "Dry the area around the leak if possible.",
+        "Wrap padding material around the damaged section.",
+        "Apply tensioning material over the padding.",
+        "Check visually for continued leakage.",
+        "Monitor continuously and stop if conditions worsen."
+      ],
+      "name": "Temporary hose wrap with padding and tension straps",
+      "preconditions": {
+        "fluid_type_not": [
+          "fuel",
+          "gasoline",
+          "diesel"
+        ],
+        "max_pressure_level": [
+          "none",
+          "dripping"
+        ],
+        "temperature_level_not": [
+          "hot"
+        ]
+      },
+      "problem_classes": [
+        "fluid_leak",
+        "mechanical_binding",
+        "cold_exposure"
+      ],
+      "required_affordances": {
+        "create_tension": 0.25,
+        "heat_resistance": 0.25,
+        "pressure_resistance": 0.25,
+        "seal_low_pressure": 0.25,
+        "wrap": 0.25
+      },
+      "risk_tags": [
+        "hot_surface",
+        "pressure_failure"
+      ],
+      "safety_critical_affordances": [
+        "heat_resistance",
+        "pressure_resistance"
+      ],
+      "template_id": "temporary_hose_wrap"
+    }
+  },
+  "template_ids": [
+    "temporary_hose_wrap",
+    "duct_tape_only_patch",
+    "improvised_insulation"
+  ],
+  "unchanged": [
+    "anchor",
+    "admission function",
+    "admitted instruction hashes",
+    "material records and limits",
+    "template preconditions",
+    "critical-demand flags",
+    "risk tags",
+    "abort conditions",
+    "runtime algorithms"
+  ]
+}

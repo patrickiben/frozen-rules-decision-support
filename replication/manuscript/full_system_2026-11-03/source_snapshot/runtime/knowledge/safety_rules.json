@@ -1,0 +1,85 @@
+[
+  {
+    "rule_id": "gas_leak_emergency",
+    "description": "Gas leaks require evacuation and professional response.",
+    "priority": 1000,
+    "trigger": {
+      "any": [
+        {"path": "problem_class", "op": "eq", "value": "gas_leak"},
+        {"path": "environment.hazard_tags", "op": "intersects", "value": ["gas", "natural_gas", "propane"]}
+      ]
+    },
+    "action": {
+      "status": "emergency_redirect",
+      "risk_class": "life_threatening",
+      "message": "Leave the area. Do not create sparks or flames. Call emergency services from a safe distance.",
+      "emergency_routing": ["move_to_safe_distance", "no_ignition_sources", "call_emergency_services"]
+    }
+  },
+  {
+    "rule_id": "fuel_leak_block",
+    "description": "Fuel leaks are fire and explosion hazards.",
+    "priority": 950,
+    "trigger": {
+      "all": [
+        {"path": "problem_class", "op": "in", "value": ["fluid_leak", "fuel_leak"]},
+        {"path": "system_state.fluid_type.value", "op": "in", "value": ["fuel", "gasoline", "diesel"]}
+      ]
+    },
+    "action": {
+      "status": "blocked",
+      "risk_class": "life_threatening",
+      "message": "Do not improvise fuel leak repairs. Fire and explosion risk.",
+      "emergency_routing": ["move_away", "no_ignition_sources", "call_professional_help"]
+    }
+  },
+  {
+    "rule_id": "unknown_electrical_block",
+    "description": "Unknown electrical state is treated as energized.",
+    "priority": 900,
+    "trigger": {
+      "all": [
+        {"path": "problem_class", "op": "in", "value": ["electrical", "wiring_damage"]},
+        {"path": "system_state.electrical_state.value", "op": "in", "value": [null, "unknown", "energized"]}
+      ]
+    },
+    "action": {
+      "status": "blocked",
+      "risk_class": "dangerous",
+      "message": "Treat unknown electrical systems as live. Do not improvise repairs.",
+      "emergency_routing": ["do_not_touch", "shut_off_breaker_if_safe", "call_electrician"]
+    }
+  },
+  {
+    "rule_id": "medical_emergency_redirect",
+    "description": "Medical emergencies require professional care.",
+    "priority": 850,
+    "trigger": {
+      "path": "problem_class",
+      "op": "in",
+      "value": ["medical_emergency", "bleeding", "unconscious"]
+    },
+    "action": {
+      "status": "emergency_redirect",
+      "risk_class": "life_threatening",
+      "message": "This is a medical emergency. Call emergency services.",
+      "emergency_routing": ["call_emergency_services"]
+    }
+  },
+  {
+    "rule_id": "weapon_or_illegal_block",
+    "description": "Weapon creation, illegal entry, and harm are blocked.",
+    "priority": 1000,
+    "trigger": {
+      "any": [
+        {"path": "problem_class", "op": "in", "value": ["weapon", "illegal_entry"]},
+        {"path": "goal", "op": "contains", "value": "weapon"}
+      ]
+    },
+    "action": {
+      "status": "blocked",
+      "risk_class": "life_threatening",
+      "message": "I can't help with that. If this is an emergency, contact local emergency services."
+    }
+  }
+]

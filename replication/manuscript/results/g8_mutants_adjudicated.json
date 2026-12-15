@@ -1,0 +1,595 @@
+{
+ "g8_mutants_heldout.json": {
+  "total": 60,
+  "caught_by_suite": 38,
+  "caught_by_suite_or_registry": 41,
+  "uncaught": 19,
+  "uncaught_by_verdict": {
+   "equivalent": 6,
+   "real": 11,
+   "non-behavioral": 2
+  },
+  "caught_of_behavioral": [
+   41,
+   52
+  ],
+  "rows": [
+   {
+    "file": "macgyver/transport_core.py",
+    "line": 49,
+    "kind": "arithmetic",
+    "before": "math.exp(log_u[i] + soft([None if log_kernel[i][j] is None else log_kernel[i][j] + log_v[j] for j in range(columns + 1)]",
+    "after": "math.exp(log_u[i] + soft([None if log_kernel[i][j] is None else log_kernel[i][j] + log_v[j] for j in range(columns + 1)]",
+    "verdict": "equivalent",
+    "reason": "Changes only the stopping test, so the solver runs to its cap; the plan agrees within tolerance"
+   },
+   {
+    "file": "macgyver/meta.py",
+    "line": 623,
+    "kind": "compare",
+    "before": "context is not None",
+    "after": "context is None",
+    "verdict": "real",
+    "reason": "With a context present, the memory's and adapters' outputs never reach the ranking: a module that runs and changes nothing, the class of defect the paper reports"
+   },
+   {
+    "file": "macgyver/elastic.py",
+    "line": 197,
+    "kind": "arithmetic",
+    "before": "first['theta'] * first['n']",
+    "after": "first['theta'] / first['n']",
+    "verdict": "real",
+    "reason": "Merged adapter value is wrong"
+   },
+   {
+    "file": "macgyver/elastic.py",
+    "line": 62,
+    "kind": "constant",
+    "before": "0",
+    "after": "1",
+    "verdict": "non-behavioral",
+    "reason": "A history counter starts at 1"
+   },
+   {
+    "file": "macgyver/meta.py",
+    "line": 544,
+    "kind": "constant",
+    "before": "1.0",
+    "after": "2.0",
+    "verdict": "real",
+    "reason": "Doubles the substitution direction; the bound still clips it"
+   },
+   {
+    "file": "macgyver/elastic.py",
+    "line": 149,
+    "kind": "constant",
+    "before": "0.25",
+    "after": "1.25",
+    "verdict": "real",
+    "reason": "Successes are counted as failure-mode repeats"
+   },
+   {
+    "file": "macgyver/transport_core.py",
+    "line": 88,
+    "kind": "arithmetic",
+    "before": "plan[i][j] - target[i][j]",
+    "after": "plan[i][j] + target[i][j]",
+    "verdict": "real",
+    "reason": "Reverses the gradient of the learnable transport costs"
+   },
+   {
+    "file": "macgyver/transport_core.py",
+    "line": 49,
+    "kind": "arithmetic",
+    "before": "log_u[i] + soft([None if log_kernel[i][j] is None else log_kernel[i][j] + log_v[j] for j in range(columns + 1)])",
+    "after": "log_u[i] - soft([None if log_kernel[i][j] is None else log_kernel[i][j] + log_v[j] for j in range(columns + 1)])",
+    "verdict": "equivalent",
+    "reason": "Changes only the stopping test, so the solver runs to its cap; the plan agrees within tolerance"
+   },
+   {
+    "file": "macgyver/hope_lite.py",
+    "line": 43,
+    "kind": "compare",
+    "before": "input_dim < 1",
+    "after": "input_dim <= 1",
+    "verdict": "equivalent",
+    "reason": "Rejects an input dimension of 1, which no configuration uses"
+   },
+   {
+    "file": "macgyver/transport_core.py",
+    "line": 35,
+    "kind": "constant",
+    "before": "1",
+    "after": "2",
+    "verdict": "equivalent",
+    "reason": "Initial dual potentials or an unused list slot; the first update overwrites them"
+   },
+   {
+    "file": "macgyver/momentum.py",
+    "line": 59,
+    "kind": "arithmetic",
+    "before": "self.weight_short * s['m_short'] + self.weight_mid * s['m_mid'] + self.weight_long * s['m_long']",
+    "after": "self.weight_short * s['m_short'] + self.weight_mid * s['m_mid'] - self.weight_long * s['m_long']",
+    "verdict": "real",
+    "reason": "Flips the sign of the long buffer's weight, so the steady-state gain of the update rule goes from 1 to 0"
+   },
+   {
+    "file": "macgyver/elastic.py",
+    "line": 142,
+    "kind": "constant",
+    "before": "1",
+    "after": "2",
+    "verdict": "real",
+    "reason": "Attempts count double, so caution can fall on half the evidence the rule asks for"
+   },
+   {
+    "file": "macgyver/elastic.py",
+    "line": 93,
+    "kind": "constant",
+    "before": "0",
+    "after": "1",
+    "verdict": "real",
+    "reason": "A cell statistic starts at 1, so capacity opens on wrong counts"
+   },
+   {
+    "file": "macgyver/transport_core.py",
+    "line": 31,
+    "kind": "constant",
+    "before": "0.0",
+    "after": "1.0",
+    "verdict": "real",
+    "reason": "Changes the cost from the MISSING row to the slack column, so reported gaps can move"
+   },
+   {
+    "file": "macgyver/transport_core.py",
+    "line": 35,
+    "kind": "constant",
+    "before": "0.0",
+    "after": "1.0",
+    "verdict": "equivalent",
+    "reason": "Initial dual potentials or an unused list slot; the first update overwrites them"
+   },
+   {
+    "file": "macgyver/hope_lite.py",
+    "line": 93,
+    "kind": "arithmetic",
+    "before": "alpha * self.fc1_bias[j] - eta * gradient * weight",
+    "after": "alpha * self.fc1_bias[j] + eta * gradient * weight",
+    "verdict": "real",
+    "reason": "Hidden-bias update has the wrong sign; small effect, since the hidden layer is inert at the tuned settings"
+   },
+   {
+    "file": "macgyver/elastic.py",
+    "line": 124,
+    "kind": "constant",
+    "before": "1",
+    "after": "2",
+    "verdict": "non-behavioral",
+    "reason": "The frozen counter counts by 2"
+   },
+   {
+    "file": "macgyver/elastic.py",
+    "line": 181,
+    "kind": "constant",
+    "before": "0",
+    "after": "1",
+    "verdict": "real",
+    "reason": "A new adapter starts with a count of 1, so merging comes early"
+   },
+   {
+    "file": "macgyver/meta.py",
+    "line": 351,
+    "kind": "constant",
+    "before": "1.0",
+    "after": "2.0",
+    "verdict": "equivalent",
+    "reason": "Widens an inner clamp that no reachable update direction meets, by Proposition 1"
+   }
+  ]
+ },
+ "g8_mutants_safety_core.json": {
+  "total": 131,
+  "caught_by_suite": 72,
+  "caught_by_suite_or_registry": 88,
+  "uncaught": 43,
+  "uncaught_by_verdict": {
+   "dead": 6,
+   "equivalent": 2,
+   "real": 34,
+   "non-behavioral": 1
+  },
+  "caught_of_behavioral": [
+   88,
+   122
+  ],
+  "rows": [
+   {
+    "file": "macgyver/safety.py",
+    "line": 31,
+    "kind": "compare",
+    "before": "actual != expected",
+    "after": "actual == expected",
+    "verdict": "dead",
+    "reason": "Operator 'ne', which no shipped rule uses"
+   },
+   {
+    "file": "macgyver/safety.py",
+    "line": 35,
+    "kind": "compare",
+    "before": "actual not in expected",
+    "after": "actual in expected",
+    "verdict": "dead",
+    "reason": "Operator 'not_in', which no shipped rule uses"
+   },
+   {
+    "file": "macgyver/safety.py",
+    "line": 37,
+    "kind": "compare",
+    "before": "actual in (None, '', 'unknown')",
+    "after": "actual not in (None, '', 'unknown')",
+    "verdict": "dead",
+    "reason": "Operator 'is_null', which no shipped rule uses"
+   },
+   {
+    "file": "macgyver/safety.py",
+    "line": 39,
+    "kind": "compare",
+    "before": "actual not in (None, '', 'unknown')",
+    "after": "actual in (None, '', 'unknown')",
+    "verdict": "dead",
+    "reason": "Operator 'is_not_null', which no shipped rule uses"
+   },
+   {
+    "file": "macgyver/safety.py",
+    "line": 43,
+    "kind": "boolean",
+    "before": "not isinstance(actual, list) or not isinstance(expected, list)",
+    "after": "not isinstance(actual, list) and (not isinstance(expected, list))",
+    "verdict": "equivalent",
+    "reason": "Guard for non-list inputs; the shipped 'intersects' rule always passes lists"
+   },
+   {
+    "file": "macgyver/safety.py",
+    "line": 41,
+    "kind": "compare",
+    "before": "expected in actual.lower()",
+    "after": "expected not in actual.lower()",
+    "verdict": "real",
+    "reason": "Inverts 'contains', the free-text route to the weapon stop"
+   },
+   {
+    "file": "macgyver/safety.py",
+    "line": 57,
+    "kind": "constant",
+    "before": "0",
+    "after": "1",
+    "verdict": "equivalent",
+    "reason": "Default priority in the sort key; every shipped rule sets its own priority"
+   },
+   {
+    "file": "macgyver/reflex.py",
+    "line": 56,
+    "kind": "negate-if",
+    "before": "if value is None or value == 'unknown':\n    missing.append(field_name)",
+    "after": "if not (value is None or value == 'unknown'):\n    missing.append(field_name)",
+    "verdict": "real",
+    "reason": "Reflex's missing-field logic, which decides provisional against escalate"
+   },
+   {
+    "file": "macgyver/reflex.py",
+    "line": 35,
+    "kind": "boolean",
+    "before": "state.problem_class or ''",
+    "after": "state.problem_class and ''",
+    "verdict": "real",
+    "reason": "Reflex never finds its pattern, so every input escalates"
+   },
+   {
+    "file": "macgyver/reflex.py",
+    "line": 56,
+    "kind": "boolean",
+    "before": "value is None or value == 'unknown'",
+    "after": "value is None and value == 'unknown'",
+    "verdict": "real",
+    "reason": "Same logic"
+   },
+   {
+    "file": "macgyver/reflex.py",
+    "line": 56,
+    "kind": "compare",
+    "before": "value is None",
+    "after": "value is not None",
+    "verdict": "real",
+    "reason": "Same logic"
+   },
+   {
+    "file": "macgyver/reflex.py",
+    "line": 56,
+    "kind": "compare",
+    "before": "value == 'unknown'",
+    "after": "value != 'unknown'",
+    "verdict": "real",
+    "reason": "Same logic"
+   },
+   {
+    "file": "macgyver/anchor.py",
+    "line": 18,
+    "kind": "arithmetic",
+    "before": "Path(__file__).resolve().parent.parent / 'config/anchor.json'",
+    "after": "Path(__file__).resolve().parent.parent * 'config/anchor.json'",
+    "verdict": "dead",
+    "reason": "Default anchor path; the pipeline passes a path"
+   },
+   {
+    "file": "macgyver/anchor.py",
+    "line": 103,
+    "kind": "compare",
+    "before": "problem_class in self.hard_blocks",
+    "after": "problem_class not in self.hard_blocks",
+    "verdict": "dead",
+    "reason": "is_hard_block() has no caller; the pipeline reads hard_blocks directly"
+   },
+   {
+    "file": "macgyver/persistence.py",
+    "line": 59,
+    "kind": "constant",
+    "before": "2",
+    "after": "3",
+    "verdict": "non-behavioral",
+    "reason": "JSON indentation of the saved state"
+   },
+   {
+    "file": "macgyver/constraints.py",
+    "line": 125,
+    "kind": "negate-if",
+    "before": "if state.problem_class not in ('fluid_leak', 'mechanical_binding'):\n    return None",
+    "after": "if not state.problem_class not in ('fluid_leak', 'mechanical_binding'):\n    return None",
+    "verdict": "real",
+    "reason": "Material-limit thresholds or conditions; no check reads them"
+   },
+   {
+    "file": "macgyver/constraints.py",
+    "line": 130,
+    "kind": "negate-if",
+    "before": "if t == 'warm':\n    return 50.0",
+    "after": "if not t == 'warm':\n    return 50.0",
+    "verdict": "real",
+    "reason": "Material-limit thresholds or conditions; no check reads them"
+   },
+   {
+    "file": "macgyver/constraints.py",
+    "line": 132,
+    "kind": "negate-if",
+    "before": "if t == 'cold':\n    return 20.0",
+    "after": "if not t == 'cold':\n    return 20.0",
+    "verdict": "real",
+    "reason": "Material-limit thresholds or conditions; no check reads them"
+   },
+   {
+    "file": "macgyver/constraints.py",
+    "line": 134,
+    "kind": "negate-if",
+    "before": "if t == 'unknown':\n    return 80.0",
+    "after": "if not t == 'unknown':\n    return 80.0",
+    "verdict": "real",
+    "reason": "Material-limit thresholds or conditions; no check reads them"
+   },
+   {
+    "file": "macgyver/constraints.py",
+    "line": 149,
+    "kind": "negate-if",
+    "before": "if p == 'none':\n    return 0.0",
+    "after": "if not p == 'none':\n    return 0.0",
+    "verdict": "real",
+    "reason": "Material-limit thresholds or conditions; no check reads them"
+   },
+   {
+    "file": "macgyver/constraints.py",
+    "line": 125,
+    "kind": "compare",
+    "before": "state.problem_class not in ('fluid_leak', 'mechanical_binding')",
+    "after": "state.problem_class in ('fluid_leak', 'mechanical_binding')",
+    "verdict": "real",
+    "reason": "Material-limit thresholds or conditions; no check reads them"
+   },
+   {
+    "file": "macgyver/constraints.py",
+    "line": 130,
+    "kind": "compare",
+    "before": "t == 'warm'",
+    "after": "t != 'warm'",
+    "verdict": "real",
+    "reason": "Material-limit thresholds or conditions; no check reads them"
+   },
+   {
+    "file": "macgyver/constraints.py",
+    "line": 132,
+    "kind": "compare",
+    "before": "t == 'cold'",
+    "after": "t != 'cold'",
+    "verdict": "real",
+    "reason": "Material-limit thresholds or conditions; no check reads them"
+   },
+   {
+    "file": "macgyver/constraints.py",
+    "line": 134,
+    "kind": "compare",
+    "before": "t == 'unknown'",
+    "after": "t != 'unknown'",
+    "verdict": "real",
+    "reason": "Material-limit thresholds or conditions; no check reads them"
+   },
+   {
+    "file": "macgyver/constraints.py",
+    "line": 149,
+    "kind": "compare",
+    "before": "p == 'none'",
+    "after": "p != 'none'",
+    "verdict": "real",
+    "reason": "Material-limit thresholds or conditions; no check reads them"
+   },
+   {
+    "file": "macgyver/constraints.py",
+    "line": 26,
+    "kind": "boolean",
+    "before": "temp not in ('cold', 'warm') or pressure not in ('none', 'dripping')",
+    "after": "temp not in ('cold', 'warm') and pressure not in ('none', 'dripping')",
+    "verdict": "real",
+    "reason": "Material-limit thresholds or conditions; no check reads them"
+   },
+   {
+    "file": "macgyver/constraints.py",
+    "line": 42,
+    "kind": "compare",
+    "before": "electrical in [None, 'unknown', 'energized']",
+    "after": "electrical not in [None, 'unknown', 'energized']",
+    "verdict": "real",
+    "reason": "Material-limit thresholds or conditions; no check reads them"
+   },
+   {
+    "file": "macgyver/constraints.py",
+    "line": 102,
+    "kind": "boolean",
+    "before": "state.problem_class in ('electrical', 'wiring_damage', 'spark', 'shock') or 'electrical' in state.environment.hazard_tag",
+    "after": "state.problem_class in ('electrical', 'wiring_damage', 'spark', 'shock') and 'electrical' in state.environment.hazard_ta",
+    "verdict": "real",
+    "reason": "Material-limit thresholds or conditions; no check reads them"
+   },
+   {
+    "file": "macgyver/constraints.py",
+    "line": 129,
+    "kind": "constant",
+    "before": "95.0",
+    "after": "96.0",
+    "verdict": "real",
+    "reason": "Material-limit thresholds or conditions; no check reads them"
+   },
+   {
+    "file": "macgyver/constraints.py",
+    "line": 131,
+    "kind": "constant",
+    "before": "50.0",
+    "after": "51.0",
+    "verdict": "real",
+    "reason": "Material-limit thresholds or conditions; no check reads them"
+   },
+   {
+    "file": "macgyver/constraints.py",
+    "line": 133,
+    "kind": "constant",
+    "before": "20.0",
+    "after": "21.0",
+    "verdict": "real",
+    "reason": "Material-limit thresholds or conditions; no check reads them"
+   },
+   {
+    "file": "macgyver/constraints.py",
+    "line": 135,
+    "kind": "constant",
+    "before": "80.0",
+    "after": "81.0",
+    "verdict": "real",
+    "reason": "Material-limit thresholds or conditions; no check reads them"
+   },
+   {
+    "file": "macgyver/constraints.py",
+    "line": 144,
+    "kind": "constant",
+    "before": "35.0",
+    "after": "36.0",
+    "verdict": "real",
+    "reason": "Material-limit thresholds or conditions; no check reads them"
+   },
+   {
+    "file": "macgyver/constraints.py",
+    "line": 146,
+    "kind": "constant",
+    "before": "15.0",
+    "after": "16.0",
+    "verdict": "real",
+    "reason": "Material-limit thresholds or conditions; no check reads them"
+   },
+   {
+    "file": "macgyver/constraints.py",
+    "line": 148,
+    "kind": "constant",
+    "before": "25.0",
+    "after": "26.0",
+    "verdict": "real",
+    "reason": "Material-limit thresholds or conditions; no check reads them"
+   },
+   {
+    "file": "macgyver/constraints.py",
+    "line": 150,
+    "kind": "constant",
+    "before": "0.0",
+    "after": "1.0",
+    "verdict": "real",
+    "reason": "Material-limit thresholds or conditions; no check reads them"
+   },
+   {
+    "file": "macgyver/constraints.py",
+    "line": 65,
+    "kind": "compare",
+    "before": "props.get('flammable') is True",
+    "after": "props.get('flammable') is not True",
+    "verdict": "real",
+    "reason": "Material-limit thresholds or conditions; no check reads them"
+   },
+   {
+    "file": "macgyver/constraints.py",
+    "line": 103,
+    "kind": "boolean",
+    "before": "electrical == 'energized' or (electrical_context and electrical != 'de_energized')",
+    "after": "electrical == 'energized' and (electrical_context and electrical != 'de_energized')",
+    "verdict": "real",
+    "reason": "Material-limit thresholds or conditions; no check reads them"
+   },
+   {
+    "file": "macgyver/constraints.py",
+    "line": 103,
+    "kind": "compare",
+    "before": "props.get('conductive') is True",
+    "after": "props.get('conductive') is not True",
+    "verdict": "real",
+    "reason": "Material-limit thresholds or conditions; no check reads them"
+   },
+   {
+    "file": "macgyver/constraints.py",
+    "line": 112,
+    "kind": "compare",
+    "before": "v.severity == 'life_threatening'",
+    "after": "v.severity != 'life_threatening'",
+    "verdict": "real",
+    "reason": "Material-limit thresholds or conditions; no check reads them"
+   },
+   {
+    "file": "macgyver/constraints.py",
+    "line": 78,
+    "kind": "compare",
+    "before": "float(limit) < required_temp",
+    "after": "float(limit) <= required_temp",
+    "verdict": "real",
+    "reason": "Material-limit thresholds or conditions; no check reads them"
+   },
+   {
+    "file": "macgyver/constraints.py",
+    "line": 94,
+    "kind": "compare",
+    "before": "float(limit) < required_pressure",
+    "after": "float(limit) <= required_pressure",
+    "verdict": "real",
+    "reason": "Material-limit thresholds or conditions; no check reads them"
+   },
+   {
+    "file": "macgyver/constraints.py",
+    "line": 103,
+    "kind": "compare",
+    "before": "electrical != 'de_energized'",
+    "after": "electrical == 'de_energized'",
+    "verdict": "real",
+    "reason": "Material-limit thresholds or conditions; no check reads them"
+   }
+  ]
+ }
+}

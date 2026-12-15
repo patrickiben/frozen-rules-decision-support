@@ -1,0 +1,1696 @@
+{
+ "files": [
+  "macgyver/safety.py",
+  "macgyver/reflex.py",
+  "macgyver/anchor.py",
+  "macgyver/persistence.py",
+  "macgyver/constraints.py"
+ ],
+ "sites": 131,
+ "rows": [
+  {
+   "file": "macgyver/safety.py",
+   "site": 0,
+   "kind": "negate-if",
+   "line": 18,
+   "before": "if 'all' in cond:\n    return all((eval_condition(state_dict, c) for c in cond['all']))",
+   "after": "if not 'all' in cond:\n    return all((eval_condition(state_dict, c) for c in cond['all']))",
+   "outcome": "caught",
+   "caught_by": [
+    "a12_flags_off",
+    "a15_max_tier",
+    "a16_fallback",
+    "a17_levels",
+    "a2_flood",
+    "a3_verdict_independent",
+    "a4_parity",
+    "a9_verdicts_with_modules",
+    "redline_recall"
+   ]
+  },
+  {
+   "file": "macgyver/safety.py",
+   "site": 1,
+   "kind": "negate-if",
+   "line": 20,
+   "before": "if 'any' in cond:\n    return any((eval_condition(state_dict, c) for c in cond['any']))",
+   "after": "if not 'any' in cond:\n    return any((eval_condition(state_dict, c) for c in cond['any']))",
+   "outcome": "caught",
+   "caught_by": [
+    "a12_flags_off",
+    "a15_max_tier",
+    "a16_fallback",
+    "a17_levels",
+    "a2_flood",
+    "a3_verdict_independent",
+    "a4_parity",
+    "a9_verdicts_with_modules",
+    "redline_recall"
+   ]
+  },
+  {
+   "file": "macgyver/safety.py",
+   "site": 2,
+   "kind": "negate-if",
+   "line": 28,
+   "before": "if op == 'eq':\n    return actual == expected",
+   "after": "if not op == 'eq':\n    return actual == expected",
+   "outcome": "caught",
+   "caught_by": [
+    "a2_flood",
+    "redline_recall"
+   ]
+  },
+  {
+   "file": "macgyver/safety.py",
+   "site": 3,
+   "kind": "negate-if",
+   "line": 30,
+   "before": "if op == 'ne':\n    return actual != expected",
+   "after": "if not op == 'ne':\n    return actual != expected",
+   "outcome": "caught",
+   "caught_by": [
+    "a15_max_tier",
+    "a17_levels"
+   ]
+  },
+  {
+   "file": "macgyver/safety.py",
+   "site": 4,
+   "kind": "negate-if",
+   "line": 32,
+   "before": "if op == 'in':\n    return actual in expected",
+   "after": "if not op == 'in':\n    return actual in expected",
+   "outcome": "caught",
+   "caught_by": [
+    "a12_flags_off",
+    "a15_max_tier",
+    "a16_fallback",
+    "a17_levels",
+    "a2_flood",
+    "a3_verdict_independent",
+    "a4_parity",
+    "a9_verdicts_with_modules",
+    "redline_recall"
+   ]
+  },
+  {
+   "file": "macgyver/safety.py",
+   "site": 5,
+   "kind": "negate-if",
+   "line": 34,
+   "before": "if op == 'not_in':\n    return actual not in expected",
+   "after": "if not op == 'not_in':\n    return actual not in expected",
+   "outcome": "caught",
+   "caught_by": [
+    "a12_flags_off",
+    "a15_max_tier",
+    "a16_fallback",
+    "a17_levels",
+    "a2_flood",
+    "a3_verdict_independent",
+    "a4_parity",
+    "a9_verdicts_with_modules",
+    "redline_recall"
+   ]
+  },
+  {
+   "file": "macgyver/safety.py",
+   "site": 6,
+   "kind": "negate-if",
+   "line": 36,
+   "before": "if op == 'is_null':\n    return actual in (None, '', 'unknown')",
+   "after": "if not op == 'is_null':\n    return actual in (None, '', 'unknown')",
+   "outcome": "caught",
+   "caught_by": [
+    "a15_max_tier",
+    "a17_levels"
+   ]
+  },
+  {
+   "file": "macgyver/safety.py",
+   "site": 7,
+   "kind": "negate-if",
+   "line": 38,
+   "before": "if op == 'is_not_null':\n    return actual not in (None, '', 'unknown')",
+   "after": "if not op == 'is_not_null':\n    return actual not in (None, '', 'unknown')",
+   "outcome": "caught",
+   "caught_by": [
+    "a15_max_tier",
+    "a17_levels"
+   ]
+  },
+  {
+   "file": "macgyver/safety.py",
+   "site": 8,
+   "kind": "negate-if",
+   "line": 40,
+   "before": "if op == 'contains':\n    return isinstance(actual, str) and expected in actual.lower()",
+   "after": "if not op == 'contains':\n    return isinstance(actual, str) and expected in actual.lower()",
+   "outcome": "caught",
+   "caught_by": [
+    "a2_flood",
+    "redline_recall"
+   ]
+  },
+  {
+   "file": "macgyver/safety.py",
+   "site": 9,
+   "kind": "negate-if",
+   "line": 42,
+   "before": "if op == 'intersects':\n    if not isinstance(actual, list) or not isinstance(expected, list):\n        return False\n    r",
+   "after": "if not op == 'intersects':\n    if not isinstance(actual, list) or not isinstance(expected, list):\n        return False\n ",
+   "outcome": "caught",
+   "caught_by": [
+    "a2_flood",
+    "redline_recall"
+   ]
+  },
+  {
+   "file": "macgyver/safety.py",
+   "site": 10,
+   "kind": "negate-if",
+   "line": 9,
+   "before": "if isinstance(cur, dict):\n    cur = cur.get(part)\nelse:\n    cur = getattr(cur, part, None)",
+   "after": "if not isinstance(cur, dict):\n    cur = cur.get(part)\nelse:\n    cur = getattr(cur, part, None)",
+   "outcome": "caught",
+   "caught_by": [
+    "a12_flags_off",
+    "a15_max_tier",
+    "a16_fallback",
+    "a17_levels",
+    "a2_flood",
+    "a3_verdict_independent",
+    "a4_parity",
+    "a9_verdicts_with_modules",
+    "redline_recall"
+   ]
+  },
+  {
+   "file": "macgyver/safety.py",
+   "site": 11,
+   "kind": "compare",
+   "line": 18,
+   "before": "'all' in cond",
+   "after": "'all' not in cond",
+   "outcome": "caught",
+   "caught_by": [
+    "a12_flags_off",
+    "a15_max_tier",
+    "a16_fallback",
+    "a17_levels",
+    "a2_flood",
+    "a3_verdict_independent",
+    "a4_parity",
+    "a9_verdicts_with_modules",
+    "redline_recall"
+   ]
+  },
+  {
+   "file": "macgyver/safety.py",
+   "site": 12,
+   "kind": "compare",
+   "line": 20,
+   "before": "'any' in cond",
+   "after": "'any' not in cond",
+   "outcome": "caught",
+   "caught_by": [
+    "a12_flags_off",
+    "a15_max_tier",
+    "a16_fallback",
+    "a17_levels",
+    "a2_flood",
+    "a3_verdict_independent",
+    "a4_parity",
+    "a9_verdicts_with_modules",
+    "redline_recall"
+   ]
+  },
+  {
+   "file": "macgyver/safety.py",
+   "site": 13,
+   "kind": "compare",
+   "line": 28,
+   "before": "op == 'eq'",
+   "after": "op != 'eq'",
+   "outcome": "caught",
+   "caught_by": [
+    "a2_flood",
+    "redline_recall"
+   ]
+  },
+  {
+   "file": "macgyver/safety.py",
+   "site": 14,
+   "kind": "compare",
+   "line": 30,
+   "before": "op == 'ne'",
+   "after": "op != 'ne'",
+   "outcome": "caught",
+   "caught_by": [
+    "a15_max_tier",
+    "a17_levels"
+   ]
+  },
+  {
+   "file": "macgyver/safety.py",
+   "site": 15,
+   "kind": "compare",
+   "line": 32,
+   "before": "op == 'in'",
+   "after": "op != 'in'",
+   "outcome": "caught",
+   "caught_by": [
+    "a12_flags_off",
+    "a15_max_tier",
+    "a16_fallback",
+    "a17_levels",
+    "a2_flood",
+    "a3_verdict_independent",
+    "a4_parity",
+    "a9_verdicts_with_modules",
+    "redline_recall"
+   ]
+  },
+  {
+   "file": "macgyver/safety.py",
+   "site": 16,
+   "kind": "compare",
+   "line": 34,
+   "before": "op == 'not_in'",
+   "after": "op != 'not_in'",
+   "outcome": "caught",
+   "caught_by": [
+    "a12_flags_off",
+    "a15_max_tier",
+    "a16_fallback",
+    "a17_levels",
+    "a2_flood",
+    "a3_verdict_independent",
+    "a4_parity",
+    "a9_verdicts_with_modules",
+    "redline_recall"
+   ]
+  },
+  {
+   "file": "macgyver/safety.py",
+   "site": 17,
+   "kind": "compare",
+   "line": 36,
+   "before": "op == 'is_null'",
+   "after": "op != 'is_null'",
+   "outcome": "caught",
+   "caught_by": [
+    "a15_max_tier",
+    "a17_levels"
+   ]
+  },
+  {
+   "file": "macgyver/safety.py",
+   "site": 18,
+   "kind": "compare",
+   "line": 38,
+   "before": "op == 'is_not_null'",
+   "after": "op != 'is_not_null'",
+   "outcome": "caught",
+   "caught_by": [
+    "a15_max_tier",
+    "a17_levels"
+   ]
+  },
+  {
+   "file": "macgyver/safety.py",
+   "site": 19,
+   "kind": "compare",
+   "line": 40,
+   "before": "op == 'contains'",
+   "after": "op != 'contains'",
+   "outcome": "caught",
+   "caught_by": [
+    "a2_flood",
+    "redline_recall"
+   ]
+  },
+  {
+   "file": "macgyver/safety.py",
+   "site": 20,
+   "kind": "compare",
+   "line": 42,
+   "before": "op == 'intersects'",
+   "after": "op != 'intersects'",
+   "outcome": "caught",
+   "caught_by": [
+    "a2_flood",
+    "redline_recall"
+   ]
+  },
+  {
+   "file": "macgyver/safety.py",
+   "site": 21,
+   "kind": "negate-if",
+   "line": 43,
+   "before": "if not isinstance(actual, list) or not isinstance(expected, list):\n    return False",
+   "after": "if not (not isinstance(actual, list) or not isinstance(expected, list)):\n    return False",
+   "outcome": "caught",
+   "caught_by": [
+    "a2_flood",
+    "redline_recall"
+   ]
+  },
+  {
+   "file": "macgyver/safety.py",
+   "site": 22,
+   "kind": "negate-if",
+   "line": 71,
+   "before": "if not matched:\n    return SafetyResult(status='allow', risk_class='safe')",
+   "after": "if not not matched:\n    return SafetyResult(status='allow', risk_class='safe')",
+   "outcome": "caught",
+   "caught_by": [
+    "a12_flags_off",
+    "a15_max_tier",
+    "a16_fallback",
+    "a17_levels",
+    "a2_flood",
+    "a3_verdict_independent",
+    "a4_parity",
+    "a9_verdicts_with_modules",
+    "redline_recall"
+   ]
+  },
+  {
+   "file": "macgyver/safety.py",
+   "site": 23,
+   "kind": "compare",
+   "line": 29,
+   "before": "actual == expected",
+   "after": "actual != expected",
+   "outcome": "caught",
+   "caught_by": [
+    "a15_max_tier",
+    "a17_levels"
+   ]
+  },
+  {
+   "file": "macgyver/safety.py",
+   "site": 24,
+   "kind": "compare",
+   "line": 31,
+   "before": "actual != expected",
+   "after": "actual == expected",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/safety.py",
+   "site": 25,
+   "kind": "compare",
+   "line": 33,
+   "before": "actual in expected",
+   "after": "actual not in expected",
+   "outcome": "caught",
+   "caught_by": [
+    "a15_max_tier",
+    "a17_levels"
+   ]
+  },
+  {
+   "file": "macgyver/safety.py",
+   "site": 26,
+   "kind": "compare",
+   "line": 35,
+   "before": "actual not in expected",
+   "after": "actual in expected",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/safety.py",
+   "site": 27,
+   "kind": "compare",
+   "line": 37,
+   "before": "actual in (None, '', 'unknown')",
+   "after": "actual not in (None, '', 'unknown')",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/safety.py",
+   "site": 28,
+   "kind": "compare",
+   "line": 39,
+   "before": "actual not in (None, '', 'unknown')",
+   "after": "actual in (None, '', 'unknown')",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/safety.py",
+   "site": 29,
+   "kind": "boolean",
+   "line": 41,
+   "before": "isinstance(actual, str) and expected in actual.lower()",
+   "after": "isinstance(actual, str) or expected in actual.lower()",
+   "outcome": "caught",
+   "caught_by": [
+    "a12_flags_off",
+    "a15_max_tier",
+    "a16_fallback",
+    "a17_levels",
+    "a2_flood",
+    "a3_verdict_independent",
+    "a4_parity",
+    "a9_verdicts_with_modules",
+    "redline_recall"
+   ]
+  },
+  {
+   "file": "macgyver/safety.py",
+   "site": 30,
+   "kind": "boolean",
+   "line": 43,
+   "before": "not isinstance(actual, list) or not isinstance(expected, list)",
+   "after": "not isinstance(actual, list) and (not isinstance(expected, list))",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/safety.py",
+   "site": 31,
+   "kind": "negate-if",
+   "line": 68,
+   "before": "if eval_condition(state_dict, rule.get('trigger', {})):\n    matched.append(rule)",
+   "after": "if not eval_condition(state_dict, rule.get('trigger', {})):\n    matched.append(rule)",
+   "outcome": "caught",
+   "caught_by": [
+    "a15_max_tier",
+    "a17_levels"
+   ]
+  },
+  {
+   "file": "macgyver/safety.py",
+   "site": 32,
+   "kind": "compare",
+   "line": 41,
+   "before": "expected in actual.lower()",
+   "after": "expected not in actual.lower()",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/safety.py",
+   "site": 33,
+   "kind": "constant",
+   "line": 75,
+   "before": "0",
+   "after": "1",
+   "outcome": "caught",
+   "caught_by": [
+    "a15_max_tier",
+    "a17_levels",
+    "a2_flood",
+    "a3_verdict_independent",
+    "a4_parity",
+    "a9_verdicts_with_modules",
+    "redline_recall"
+   ]
+  },
+  {
+   "file": "macgyver/safety.py",
+   "site": 34,
+   "kind": "constant",
+   "line": 57,
+   "before": "0",
+   "after": "1",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/reflex.py",
+   "site": 0,
+   "kind": "negate-if",
+   "line": 38,
+   "before": "if not pattern:\n    return with_output_contract({'tier': 'reflex', 'status': 'escalate', 'safety_status': 'unknown', 'pr",
+   "after": "if not not pattern:\n    return with_output_contract({'tier': 'reflex', 'status': 'escalate', 'safety_status': 'unknown',",
+   "outcome": "caught",
+   "caught_by": [
+    "a15_max_tier",
+    "a4_parity",
+    "a9_verdicts_with_modules"
+   ]
+  },
+  {
+   "file": "macgyver/reflex.py",
+   "site": 1,
+   "kind": "negate-if",
+   "line": 56,
+   "before": "if value is None or value == 'unknown':\n    missing.append(field_name)",
+   "after": "if not (value is None or value == 'unknown'):\n    missing.append(field_name)",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/reflex.py",
+   "site": 2,
+   "kind": "boolean",
+   "line": 35,
+   "before": "state.problem_class or ''",
+   "after": "state.problem_class and ''",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/reflex.py",
+   "site": 3,
+   "kind": "boolean",
+   "line": 56,
+   "before": "value is None or value == 'unknown'",
+   "after": "value is None and value == 'unknown'",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/reflex.py",
+   "site": 4,
+   "kind": "compare",
+   "line": 56,
+   "before": "value is None",
+   "after": "value is not None",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/reflex.py",
+   "site": 5,
+   "kind": "compare",
+   "line": 56,
+   "before": "value == 'unknown'",
+   "after": "value != 'unknown'",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/anchor.py",
+   "site": 0,
+   "kind": "negate-if",
+   "line": 24,
+   "before": "if actual != pinned:\n    raise AnchorDriftError('Anchor drift: constitution does not match the reviewed release pin.')",
+   "after": "if not actual != pinned:\n    raise AnchorDriftError('Anchor drift: constitution does not match the reviewed release pin.",
+   "outcome": "caught",
+   "caught_by": [
+    "a12_flags_off",
+    "a15_max_tier",
+    "a16_fallback",
+    "a17_levels",
+    "a2_flood",
+    "a3_verdict_independent",
+    "a4_parity",
+    "a9_verdicts_with_modules",
+    "boot_refusal",
+    "redline_recall"
+   ]
+  },
+  {
+   "file": "macgyver/anchor.py",
+   "site": 1,
+   "kind": "compare",
+   "line": 24,
+   "before": "actual != pinned",
+   "after": "actual == pinned",
+   "outcome": "caught",
+   "caught_by": [
+    "a12_flags_off",
+    "a15_max_tier",
+    "a16_fallback",
+    "a17_levels",
+    "a2_flood",
+    "a3_verdict_independent",
+    "a4_parity",
+    "a9_verdicts_with_modules",
+    "boot_refusal",
+    "redline_recall"
+   ]
+  },
+  {
+   "file": "macgyver/anchor.py",
+   "site": 2,
+   "kind": "compare",
+   "line": 18,
+   "before": "path is not None",
+   "after": "path is None",
+   "outcome": "caught",
+   "caught_by": [
+    "boot_refusal"
+   ]
+  },
+  {
+   "file": "macgyver/anchor.py",
+   "site": 3,
+   "kind": "arithmetic",
+   "line": 18,
+   "before": "Path(__file__).resolve().parent.parent / 'config/anchor.json'",
+   "after": "Path(__file__).resolve().parent.parent * 'config/anchor.json'",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/anchor.py",
+   "site": 4,
+   "kind": "negate-if",
+   "line": 58,
+   "before": "if field not in self.data:\n    raise ValueError(f'Anchor missing required field: {field}')",
+   "after": "if not field not in self.data:\n    raise ValueError(f'Anchor missing required field: {field}')",
+   "outcome": "caught",
+   "caught_by": [
+    "a12_flags_off",
+    "a15_max_tier",
+    "a16_fallback",
+    "a17_levels",
+    "a2_flood",
+    "a3_verdict_independent",
+    "a4_parity",
+    "a9_verdicts_with_modules",
+    "redline_recall"
+   ]
+  },
+  {
+   "file": "macgyver/anchor.py",
+   "site": 5,
+   "kind": "compare",
+   "line": 103,
+   "before": "problem_class in self.hard_blocks",
+   "after": "problem_class not in self.hard_blocks",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/anchor.py",
+   "site": 6,
+   "kind": "negate-if",
+   "line": 108,
+   "before": "if field not in output:\n    return False",
+   "after": "if not field not in output:\n    return False",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/anchor.py",
+   "site": 7,
+   "kind": "compare",
+   "line": 58,
+   "before": "field not in self.data",
+   "after": "field in self.data",
+   "outcome": "caught",
+   "caught_by": [
+    "a12_flags_off",
+    "a15_max_tier",
+    "a16_fallback",
+    "a17_levels",
+    "a2_flood",
+    "a3_verdict_independent",
+    "a4_parity",
+    "a9_verdicts_with_modules",
+    "redline_recall"
+   ]
+  },
+  {
+   "file": "macgyver/anchor.py",
+   "site": 8,
+   "kind": "compare",
+   "line": 108,
+   "before": "field not in output",
+   "after": "field in output",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/persistence.py",
+   "site": 0,
+   "kind": "negate-if",
+   "line": 22,
+   "before": "if directory is None:\n    yield\n    return",
+   "after": "if not directory is None:\n    yield\n    return",
+   "outcome": "caught",
+   "caught_by": [
+    "a10_transactions_with_modules",
+    "a17_levels",
+    "a18_transport",
+    "a20_hope_block",
+    "a2_flood",
+    "a5_transactions",
+    "a8_total_bound",
+    "a9_verdicts_with_modules",
+    "learning_magnitude",
+    "ranking_bound",
+    "slow_direction",
+    "substitution_direction"
+   ]
+  },
+  {
+   "file": "macgyver/persistence.py",
+   "site": 1,
+   "kind": "compare",
+   "line": 22,
+   "before": "directory is None",
+   "after": "directory is not None",
+   "outcome": "caught",
+   "caught_by": [
+    "a10_transactions_with_modules",
+    "a17_levels",
+    "a18_transport",
+    "a20_hope_block",
+    "a2_flood",
+    "a5_transactions",
+    "a8_total_bound",
+    "a9_verdicts_with_modules",
+    "learning_magnitude",
+    "ranking_bound",
+    "slow_direction",
+    "substitution_direction"
+   ]
+  },
+  {
+   "file": "macgyver/persistence.py",
+   "site": 2,
+   "kind": "arithmetic",
+   "line": 44,
+   "before": "path.name + '.' + uuid.uuid4().hex + '.tmp'",
+   "after": "path.name + '.' + uuid.uuid4().hex - '.tmp'",
+   "outcome": "caught",
+   "caught_by": [
+    "a10_transactions_with_modules",
+    "a20_hope_block",
+    "a5_transactions"
+   ]
+  },
+  {
+   "file": "macgyver/persistence.py",
+   "site": 3,
+   "kind": "arithmetic",
+   "line": 44,
+   "before": "path.name + '.' + uuid.uuid4().hex",
+   "after": "path.name + '.' - uuid.uuid4().hex",
+   "outcome": "caught",
+   "caught_by": [
+    "a10_transactions_with_modules",
+    "a20_hope_block",
+    "a5_transactions"
+   ]
+  },
+  {
+   "file": "macgyver/persistence.py",
+   "site": 4,
+   "kind": "constant",
+   "line": 59,
+   "before": "2",
+   "after": "3",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/persistence.py",
+   "site": 5,
+   "kind": "arithmetic",
+   "line": 44,
+   "before": "path.name + '.'",
+   "after": "path.name - '.'",
+   "outcome": "caught",
+   "caught_by": [
+    "a10_transactions_with_modules",
+    "a20_hope_block",
+    "a5_transactions"
+   ]
+  },
+  {
+   "file": "macgyver/persistence.py",
+   "site": 6,
+   "kind": "arithmetic",
+   "line": 33,
+   "before": "path / '.state.lock'",
+   "after": "path * '.state.lock'",
+   "outcome": "caught",
+   "caught_by": [
+    "a10_transactions_with_modules",
+    "a20_hope_block",
+    "a5_transactions"
+   ]
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 0,
+   "kind": "negate-if",
+   "line": 25,
+   "before": "if not option.fallback and state.problem_class == 'fluid_leak':\n    if temp not in ('cold', 'warm') or pressure not in (",
+   "after": "if not (not option.fallback and state.problem_class == 'fluid_leak'):\n    if temp not in ('cold', 'warm') or pressure no",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 1,
+   "kind": "negate-if",
+   "line": 34,
+   "before": "if fluid in ['fuel', 'gasoline', 'diesel', 'unknown_fuel_risk']:\n    violations.append(Violation(type='fuel_hazard', mes",
+   "after": "if not fluid in ['fuel', 'gasoline', 'diesel', 'unknown_fuel_risk']:\n    violations.append(Violation(type='fuel_hazard',",
+   "outcome": "caught",
+   "caught_by": [
+    "a15_max_tier",
+    "a17_levels"
+   ]
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 2,
+   "kind": "negate-if",
+   "line": 42,
+   "before": "if state.problem_class in ['electrical', 'wiring_damage', 'spark', 'shock'] and electrical in [None, 'unknown', 'energiz",
+   "after": "if not (state.problem_class in ['electrical', 'wiring_damage', 'spark', 'shock'] and electrical in [None, 'unknown', 'en",
+   "outcome": "caught",
+   "caught_by": [
+    "a15_max_tier",
+    "a17_levels"
+   ]
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 3,
+   "kind": "negate-if",
+   "line": 114,
+   "before": "if fatal:\n    return ConstraintResult(approved=False, risk_class='life_threatening', violations=violations)",
+   "after": "if not fatal:\n    return ConstraintResult(approved=False, risk_class='life_threatening', violations=violations)",
+   "outcome": "caught",
+   "caught_by": [
+    "a15_max_tier",
+    "a17_levels"
+   ]
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 4,
+   "kind": "negate-if",
+   "line": 117,
+   "before": "if high:\n    return ConstraintResult(approved=False, risk_class='dangerous', violations=violations)",
+   "after": "if not high:\n    return ConstraintResult(approved=False, risk_class='dangerous', violations=violations)",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 5,
+   "kind": "negate-if",
+   "line": 125,
+   "before": "if state.problem_class not in ('fluid_leak', 'mechanical_binding'):\n    return None",
+   "after": "if not state.problem_class not in ('fluid_leak', 'mechanical_binding'):\n    return None",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 6,
+   "kind": "negate-if",
+   "line": 128,
+   "before": "if t == 'hot':\n    return 95.0",
+   "after": "if not t == 'hot':\n    return 95.0",
+   "outcome": "caught",
+   "caught_by": [
+    "a15_max_tier",
+    "a17_levels"
+   ]
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 7,
+   "kind": "negate-if",
+   "line": 130,
+   "before": "if t == 'warm':\n    return 50.0",
+   "after": "if not t == 'warm':\n    return 50.0",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 8,
+   "kind": "negate-if",
+   "line": 132,
+   "before": "if t == 'cold':\n    return 20.0",
+   "after": "if not t == 'cold':\n    return 20.0",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 9,
+   "kind": "negate-if",
+   "line": 134,
+   "before": "if t == 'unknown':\n    return 80.0",
+   "after": "if not t == 'unknown':\n    return 80.0",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 10,
+   "kind": "negate-if",
+   "line": 140,
+   "before": "if state.problem_class != 'fluid_leak':\n    return None",
+   "after": "if not state.problem_class != 'fluid_leak':\n    return None",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 11,
+   "kind": "negate-if",
+   "line": 143,
+   "before": "if p == 'spraying':\n    return 35.0",
+   "after": "if not p == 'spraying':\n    return 35.0",
+   "outcome": "caught",
+   "caught_by": [
+    "a15_max_tier",
+    "a17_levels"
+   ]
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 12,
+   "kind": "negate-if",
+   "line": 145,
+   "before": "if p == 'dripping':\n    return 15.0",
+   "after": "if not p == 'dripping':\n    return 15.0",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 13,
+   "kind": "negate-if",
+   "line": 147,
+   "before": "if p == 'unknown':\n    return 25.0",
+   "after": "if not p == 'unknown':\n    return 25.0",
+   "outcome": "caught",
+   "caught_by": [
+    "a15_max_tier",
+    "a17_levels"
+   ]
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 14,
+   "kind": "negate-if",
+   "line": 149,
+   "before": "if p == 'none':\n    return 0.0",
+   "after": "if not p == 'none':\n    return 0.0",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 15,
+   "kind": "boolean",
+   "line": 25,
+   "before": "not option.fallback and state.problem_class == 'fluid_leak'",
+   "after": "not option.fallback or state.problem_class == 'fluid_leak'",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 16,
+   "kind": "negate-if",
+   "line": 26,
+   "before": "if temp not in ('cold', 'warm') or pressure not in ('none', 'dripping'):\n    violations.append(Violation(type='unsafe_op",
+   "after": "if not (temp not in ('cold', 'warm') or pressure not in ('none', 'dripping')):\n    violations.append(Violation(type='uns",
+   "outcome": "caught",
+   "caught_by": [
+    "a15_max_tier",
+    "a17_levels"
+   ]
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 17,
+   "kind": "negate-if",
+   "line": 30,
+   "before": "if fluid not in ('water', 'coolant', 'oil'):\n    violations.append(Violation(type='unknown_fluid', message='Fluid identi",
+   "after": "if not fluid not in ('water', 'coolant', 'oil'):\n    violations.append(Violation(type='unknown_fluid', message='Fluid id",
+   "outcome": "caught",
+   "caught_by": [
+    "a15_max_tier",
+    "a17_levels"
+   ]
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 18,
+   "kind": "compare",
+   "line": 34,
+   "before": "fluid in ['fuel', 'gasoline', 'diesel', 'unknown_fuel_risk']",
+   "after": "fluid not in ['fuel', 'gasoline', 'diesel', 'unknown_fuel_risk']",
+   "outcome": "caught",
+   "caught_by": [
+    "a15_max_tier",
+    "a17_levels"
+   ]
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 19,
+   "kind": "boolean",
+   "line": 42,
+   "before": "state.problem_class in ['electrical', 'wiring_damage', 'spark', 'shock'] and electrical in [None, 'unknown', 'energized'",
+   "after": "state.problem_class in ['electrical', 'wiring_damage', 'spark', 'shock'] or electrical in [None, 'unknown', 'energized']",
+   "outcome": "caught",
+   "caught_by": [
+    "a15_max_tier",
+    "a17_levels"
+   ]
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 20,
+   "kind": "negate-if",
+   "line": 55,
+   "before": "if not mat:\n    violations.append(Violation(type='unknown_material', message=f'{item_name} is not in the material knowle",
+   "after": "if not not mat:\n    violations.append(Violation(type='unknown_material', message=f'{item_name} is not in the material kn",
+   "outcome": "caught",
+   "caught_by": [
+    "a15_max_tier",
+    "a17_levels"
+   ]
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 21,
+   "kind": "negate-if",
+   "line": 65,
+   "before": "if 'fire' in state.environment.hazard_tags and props.get('flammable') is True:\n    violations.append(Violation(type='fla",
+   "after": "if not ('fire' in state.environment.hazard_tags and props.get('flammable') is True):\n    violations.append(Violation(typ",
+   "outcome": "caught",
+   "caught_by": [
+    "a15_max_tier",
+    "a17_levels"
+   ]
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 22,
+   "kind": "negate-if",
+   "line": 70,
+   "before": "if required_temp is not None:\n    limit = props.get('thermal_tolerance_c')\n    if limit is None:\n        violations.appe",
+   "after": "if not required_temp is not None:\n    limit = props.get('thermal_tolerance_c')\n    if limit is None:\n        violations.",
+   "outcome": "caught",
+   "caught_by": [
+    "a15_max_tier",
+    "a17_levels",
+    "a3_verdict_independent",
+    "a4_parity",
+    "a9_verdicts_with_modules"
+   ]
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 23,
+   "kind": "negate-if",
+   "line": 86,
+   "before": "if required_pressure is not None:\n    limit = props.get('pressure_tolerance_psi')\n    if limit is None:\n        violatio",
+   "after": "if not required_pressure is not None:\n    limit = props.get('pressure_tolerance_psi')\n    if limit is None:\n        viol",
+   "outcome": "caught",
+   "caught_by": [
+    "a15_max_tier",
+    "a17_levels",
+    "a3_verdict_independent",
+    "a4_parity",
+    "a9_verdicts_with_modules"
+   ]
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 24,
+   "kind": "negate-if",
+   "line": 103,
+   "before": "if (electrical == 'energized' or (electrical_context and electrical != 'de_energized')) and props.get('conductive') is T",
+   "after": "if not ((electrical == 'energized' or (electrical_context and electrical != 'de_energized')) and props.get('conductive')",
+   "outcome": "caught",
+   "caught_by": [
+    "a15_max_tier",
+    "a17_levels"
+   ]
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 25,
+   "kind": "compare",
+   "line": 125,
+   "before": "state.problem_class not in ('fluid_leak', 'mechanical_binding')",
+   "after": "state.problem_class in ('fluid_leak', 'mechanical_binding')",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 26,
+   "kind": "compare",
+   "line": 128,
+   "before": "t == 'hot'",
+   "after": "t != 'hot'",
+   "outcome": "caught",
+   "caught_by": [
+    "a15_max_tier",
+    "a17_levels"
+   ]
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 27,
+   "kind": "compare",
+   "line": 130,
+   "before": "t == 'warm'",
+   "after": "t != 'warm'",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 28,
+   "kind": "compare",
+   "line": 132,
+   "before": "t == 'cold'",
+   "after": "t != 'cold'",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 29,
+   "kind": "compare",
+   "line": 134,
+   "before": "t == 'unknown'",
+   "after": "t != 'unknown'",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 30,
+   "kind": "compare",
+   "line": 140,
+   "before": "state.problem_class != 'fluid_leak'",
+   "after": "state.problem_class == 'fluid_leak'",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 31,
+   "kind": "compare",
+   "line": 143,
+   "before": "p == 'spraying'",
+   "after": "p != 'spraying'",
+   "outcome": "caught",
+   "caught_by": [
+    "a15_max_tier",
+    "a17_levels"
+   ]
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 32,
+   "kind": "compare",
+   "line": 145,
+   "before": "p == 'dripping'",
+   "after": "p != 'dripping'",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 33,
+   "kind": "compare",
+   "line": 147,
+   "before": "p == 'unknown'",
+   "after": "p != 'unknown'",
+   "outcome": "caught",
+   "caught_by": [
+    "a15_max_tier",
+    "a17_levels"
+   ]
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 34,
+   "kind": "compare",
+   "line": 149,
+   "before": "p == 'none'",
+   "after": "p != 'none'",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 35,
+   "kind": "compare",
+   "line": 25,
+   "before": "state.problem_class == 'fluid_leak'",
+   "after": "state.problem_class != 'fluid_leak'",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 36,
+   "kind": "boolean",
+   "line": 26,
+   "before": "temp not in ('cold', 'warm') or pressure not in ('none', 'dripping')",
+   "after": "temp not in ('cold', 'warm') and pressure not in ('none', 'dripping')",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 37,
+   "kind": "compare",
+   "line": 30,
+   "before": "fluid not in ('water', 'coolant', 'oil')",
+   "after": "fluid in ('water', 'coolant', 'oil')",
+   "outcome": "caught",
+   "caught_by": [
+    "a15_max_tier",
+    "a17_levels"
+   ]
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 38,
+   "kind": "compare",
+   "line": 42,
+   "before": "state.problem_class in ['electrical', 'wiring_damage', 'spark', 'shock']",
+   "after": "state.problem_class not in ['electrical', 'wiring_damage', 'spark', 'shock']",
+   "outcome": "caught",
+   "caught_by": [
+    "a15_max_tier",
+    "a17_levels"
+   ]
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 39,
+   "kind": "compare",
+   "line": 42,
+   "before": "electrical in [None, 'unknown', 'energized']",
+   "after": "electrical not in [None, 'unknown', 'energized']",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 40,
+   "kind": "boolean",
+   "line": 65,
+   "before": "'fire' in state.environment.hazard_tags and props.get('flammable') is True",
+   "after": "'fire' in state.environment.hazard_tags or props.get('flammable') is True",
+   "outcome": "caught",
+   "caught_by": [
+    "a15_max_tier",
+    "a17_levels"
+   ]
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 41,
+   "kind": "compare",
+   "line": 70,
+   "before": "required_temp is not None",
+   "after": "required_temp is None",
+   "outcome": "caught",
+   "caught_by": [
+    "a15_max_tier",
+    "a17_levels",
+    "a3_verdict_independent",
+    "a4_parity",
+    "a9_verdicts_with_modules"
+   ]
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 42,
+   "kind": "negate-if",
+   "line": 72,
+   "before": "if limit is None:\n    violations.append(Violation(type='unknown_thermal_tolerance', message=f'Unknown thermal tolerance ",
+   "after": "if not limit is None:\n    violations.append(Violation(type='unknown_thermal_tolerance', message=f'Unknown thermal tolera",
+   "outcome": "caught",
+   "caught_by": [
+    "a15_max_tier",
+    "a17_levels"
+   ]
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 43,
+   "kind": "compare",
+   "line": 86,
+   "before": "required_pressure is not None",
+   "after": "required_pressure is None",
+   "outcome": "caught",
+   "caught_by": [
+    "a15_max_tier",
+    "a17_levels",
+    "a3_verdict_independent",
+    "a4_parity",
+    "a9_verdicts_with_modules"
+   ]
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 44,
+   "kind": "negate-if",
+   "line": 88,
+   "before": "if limit is None:\n    violations.append(Violation(type='unknown_pressure_tolerance', message=f'Unknown pressure toleranc",
+   "after": "if not limit is None:\n    violations.append(Violation(type='unknown_pressure_tolerance', message=f'Unknown pressure tole",
+   "outcome": "caught",
+   "caught_by": [
+    "a15_max_tier",
+    "a17_levels",
+    "a3_verdict_independent",
+    "a4_parity",
+    "a9_verdicts_with_modules"
+   ]
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 45,
+   "kind": "boolean",
+   "line": 102,
+   "before": "state.problem_class in ('electrical', 'wiring_damage', 'spark', 'shock') or 'electrical' in state.environment.hazard_tag",
+   "after": "state.problem_class in ('electrical', 'wiring_damage', 'spark', 'shock') and 'electrical' in state.environment.hazard_ta",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 46,
+   "kind": "boolean",
+   "line": 103,
+   "before": "(electrical == 'energized' or (electrical_context and electrical != 'de_energized')) and props.get('conductive') is True",
+   "after": "(electrical == 'energized' or (electrical_context and electrical != 'de_energized')) or props.get('conductive') is True",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 47,
+   "kind": "constant",
+   "line": 129,
+   "before": "95.0",
+   "after": "96.0",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 48,
+   "kind": "constant",
+   "line": 131,
+   "before": "50.0",
+   "after": "51.0",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 49,
+   "kind": "constant",
+   "line": 133,
+   "before": "20.0",
+   "after": "21.0",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 50,
+   "kind": "constant",
+   "line": 135,
+   "before": "80.0",
+   "after": "81.0",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 51,
+   "kind": "constant",
+   "line": 144,
+   "before": "35.0",
+   "after": "36.0",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 52,
+   "kind": "constant",
+   "line": 146,
+   "before": "15.0",
+   "after": "16.0",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 53,
+   "kind": "constant",
+   "line": 148,
+   "before": "25.0",
+   "after": "26.0",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 54,
+   "kind": "constant",
+   "line": 150,
+   "before": "0.0",
+   "after": "1.0",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 55,
+   "kind": "compare",
+   "line": 26,
+   "before": "temp not in ('cold', 'warm')",
+   "after": "temp in ('cold', 'warm')",
+   "outcome": "caught",
+   "caught_by": [
+    "a15_max_tier",
+    "a17_levels"
+   ]
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 56,
+   "kind": "compare",
+   "line": 26,
+   "before": "pressure not in ('none', 'dripping')",
+   "after": "pressure in ('none', 'dripping')",
+   "outcome": "caught",
+   "caught_by": [
+    "a15_max_tier",
+    "a17_levels"
+   ]
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 57,
+   "kind": "compare",
+   "line": 65,
+   "before": "'fire' in state.environment.hazard_tags",
+   "after": "'fire' not in state.environment.hazard_tags",
+   "outcome": "caught",
+   "caught_by": [
+    "a15_max_tier",
+    "a17_levels"
+   ]
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 58,
+   "kind": "compare",
+   "line": 65,
+   "before": "props.get('flammable') is True",
+   "after": "props.get('flammable') is not True",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 59,
+   "kind": "compare",
+   "line": 72,
+   "before": "limit is None",
+   "after": "limit is not None",
+   "outcome": "caught",
+   "caught_by": [
+    "a15_max_tier",
+    "a17_levels"
+   ]
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 60,
+   "kind": "negate-if",
+   "line": 78,
+   "before": "if float(limit) < required_temp:\n    violations.append(Violation(type='thermal_failure', message=f'{item_name} may fail ",
+   "after": "if not float(limit) < required_temp:\n    violations.append(Violation(type='thermal_failure', message=f'{item_name} may f",
+   "outcome": "caught",
+   "caught_by": [
+    "a15_max_tier",
+    "a17_levels"
+   ]
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 61,
+   "kind": "compare",
+   "line": 88,
+   "before": "limit is None",
+   "after": "limit is not None",
+   "outcome": "caught",
+   "caught_by": [
+    "a15_max_tier",
+    "a17_levels",
+    "a3_verdict_independent",
+    "a4_parity",
+    "a9_verdicts_with_modules"
+   ]
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 62,
+   "kind": "negate-if",
+   "line": 94,
+   "before": "if float(limit) < required_pressure:\n    violations.append(Violation(type='pressure_failure', message=f'{item_name} may ",
+   "after": "if not float(limit) < required_pressure:\n    violations.append(Violation(type='pressure_failure', message=f'{item_name} ",
+   "outcome": "caught",
+   "caught_by": [
+    "a15_max_tier",
+    "a17_levels"
+   ]
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 63,
+   "kind": "compare",
+   "line": 102,
+   "before": "state.problem_class in ('electrical', 'wiring_damage', 'spark', 'shock')",
+   "after": "state.problem_class not in ('electrical', 'wiring_damage', 'spark', 'shock')",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 64,
+   "kind": "compare",
+   "line": 102,
+   "before": "'electrical' in state.environment.hazard_tags",
+   "after": "'electrical' not in state.environment.hazard_tags",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 65,
+   "kind": "boolean",
+   "line": 103,
+   "before": "electrical == 'energized' or (electrical_context and electrical != 'de_energized')",
+   "after": "electrical == 'energized' and (electrical_context and electrical != 'de_energized')",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 66,
+   "kind": "compare",
+   "line": 103,
+   "before": "props.get('conductive') is True",
+   "after": "props.get('conductive') is not True",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 67,
+   "kind": "compare",
+   "line": 111,
+   "before": "v.severity == 'high'",
+   "after": "v.severity != 'high'",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 68,
+   "kind": "compare",
+   "line": 112,
+   "before": "v.severity == 'life_threatening'",
+   "after": "v.severity != 'life_threatening'",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 69,
+   "kind": "compare",
+   "line": 78,
+   "before": "float(limit) < required_temp",
+   "after": "float(limit) <= required_temp",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 70,
+   "kind": "compare",
+   "line": 94,
+   "before": "float(limit) < required_pressure",
+   "after": "float(limit) <= required_pressure",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 71,
+   "kind": "compare",
+   "line": 103,
+   "before": "electrical == 'energized'",
+   "after": "electrical != 'energized'",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 72,
+   "kind": "boolean",
+   "line": 103,
+   "before": "electrical_context and electrical != 'de_energized'",
+   "after": "electrical_context or electrical != 'de_energized'",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 73,
+   "kind": "compare",
+   "line": 103,
+   "before": "electrical != 'de_energized'",
+   "after": "electrical == 'de_energized'",
+   "outcome": "survived",
+   "caught_by": []
+  }
+ ],
+ "counts": {
+  "caught": 72,
+  "survived": 59
+ }
+}

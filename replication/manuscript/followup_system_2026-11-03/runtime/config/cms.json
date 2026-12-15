@@ -1,0 +1,34 @@
+{
+  "high_cms": {
+    "description": "Working memory - current session state",
+    "max_items": 100,
+    "update_frequency": "per_context_unit",
+    "retention_alpha": 0.0,
+    "learning_rate_eta": 1.0
+  },
+  "mid_cms": {
+    "description": "Recent patterns - episode batches and feedback",
+    "max_items": 5000,
+    "update_frequency": "per_episode_batch",
+    "retention_alpha": 0.97,
+    "learning_rate_eta": 0.03
+  },
+  "low_cms": {
+    "description": "Durable archive - aggregated priors and calibration",
+    "max_items": null,
+    "update_frequency": "weekly_release_cycle",
+    "retention_alpha": 0.999,
+    "learning_rate_eta": 0.002
+  },
+  "constitutional_cms": {
+    "description": "Frozen constitution - anchor and safety rules",
+    "max_items": null,
+    "update_frequency": "human_release_only",
+    "retention_alpha": 1.0,
+    "learning_rate_eta": 0.0
+  },
+  "surprise_threshold": 0.40,
+  "promotion_requires_feedback_or_safety_relevance": true,
+  "aggregation_minimum_cluster_size": 50,
+  "aggregation_maximum_variance": 0.15
+}

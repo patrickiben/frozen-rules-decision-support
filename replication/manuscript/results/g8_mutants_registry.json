@@ -1,0 +1,489 @@
+{
+ "baselines": {
+  "macgyver/anchor.py": [],
+  "macgyver/constraints.py": [],
+  "macgyver/elastic.py": [],
+  "macgyver/hope_lite.py": [],
+  "macgyver/meta.py": [],
+  "macgyver/momentum.py": [],
+  "macgyver/persistence.py": [],
+  "macgyver/pipeline.py": [],
+  "macgyver/reflex.py": [],
+  "macgyver/safety.py": [],
+  "macgyver/transport_core.py": []
+ },
+ "rows": [
+  {
+   "file": "macgyver/transport_core.py",
+   "site": 66,
+   "registry_failed": []
+  },
+  {
+   "file": "macgyver/meta.py",
+   "site": 86,
+   "registry_failed": []
+  },
+  {
+   "file": "macgyver/elastic.py",
+   "site": 159,
+   "registry_failed": []
+  },
+  {
+   "file": "macgyver/hope_lite.py",
+   "site": 76,
+   "registry_failed": [
+    "test_hope_lite_math_and_bound"
+   ]
+  },
+  {
+   "file": "macgyver/elastic.py",
+   "site": 44,
+   "registry_failed": []
+  },
+  {
+   "file": "macgyver/meta.py",
+   "site": 130,
+   "registry_failed": []
+  },
+  {
+   "file": "macgyver/pipeline.py",
+   "site": 110,
+   "registry_failed": [
+    "test_multi_turn_clarification_flow",
+    "test_invalid_clarification_cannot_create_safe_state"
+   ]
+  },
+  {
+   "file": "macgyver/elastic.py",
+   "site": 99,
+   "registry_failed": []
+  },
+  {
+   "file": "macgyver/transport_core.py",
+   "site": 64,
+   "registry_failed": []
+  },
+  {
+   "file": "macgyver/transport_core.py",
+   "site": 92,
+   "registry_failed": []
+  },
+  {
+   "file": "macgyver/pipeline.py",
+   "site": 27,
+   "registry_failed": [
+    "test_multi_turn_clarification_flow",
+    "test_case_and_whitespace_do_not_bypass_safety",
+    "test_template_admission_suite"
+   ]
+  },
+  {
+   "file": "macgyver/hope_lite.py",
+   "site": 38,
+   "registry_failed": []
+  },
+  {
+   "file": "macgyver/transport_core.py",
+   "site": 45,
+   "registry_failed": []
+  },
+  {
+   "file": "macgyver/momentum.py",
+   "site": 6,
+   "registry_failed": []
+  },
+  {
+   "file": "macgyver/elastic.py",
+   "site": 27,
+   "registry_failed": []
+  },
+  {
+   "file": "macgyver/elastic.py",
+   "site": 80,
+   "registry_failed": []
+  },
+  {
+   "file": "macgyver/transport_core.py",
+   "site": 41,
+   "registry_failed": []
+  },
+  {
+   "file": "macgyver/transport_core.py",
+   "site": 44,
+   "registry_failed": []
+  },
+  {
+   "file": "macgyver/hope_lite.py",
+   "site": 83,
+   "registry_failed": []
+  },
+  {
+   "file": "macgyver/elastic.py",
+   "site": 23,
+   "registry_failed": []
+  },
+  {
+   "file": "macgyver/elastic.py",
+   "site": 117,
+   "registry_failed": []
+  },
+  {
+   "file": "macgyver/meta.py",
+   "site": 151,
+   "registry_failed": []
+  },
+  {
+   "file": "macgyver/safety.py",
+   "site": 24,
+   "registry_failed": []
+  },
+  {
+   "file": "macgyver/safety.py",
+   "site": 26,
+   "registry_failed": []
+  },
+  {
+   "file": "macgyver/safety.py",
+   "site": 27,
+   "registry_failed": []
+  },
+  {
+   "file": "macgyver/safety.py",
+   "site": 28,
+   "registry_failed": []
+  },
+  {
+   "file": "macgyver/safety.py",
+   "site": 30,
+   "registry_failed": []
+  },
+  {
+   "file": "macgyver/safety.py",
+   "site": 32,
+   "registry_failed": []
+  },
+  {
+   "file": "macgyver/safety.py",
+   "site": 34,
+   "registry_failed": []
+  },
+  {
+   "file": "macgyver/reflex.py",
+   "site": 1,
+   "registry_failed": []
+  },
+  {
+   "file": "macgyver/reflex.py",
+   "site": 2,
+   "registry_failed": []
+  },
+  {
+   "file": "macgyver/reflex.py",
+   "site": 3,
+   "registry_failed": []
+  },
+  {
+   "file": "macgyver/reflex.py",
+   "site": 4,
+   "registry_failed": []
+  },
+  {
+   "file": "macgyver/reflex.py",
+   "site": 5,
+   "registry_failed": []
+  },
+  {
+   "file": "macgyver/anchor.py",
+   "site": 3,
+   "registry_failed": []
+  },
+  {
+   "file": "macgyver/anchor.py",
+   "site": 5,
+   "registry_failed": []
+  },
+  {
+   "file": "macgyver/anchor.py",
+   "site": 6,
+   "registry_failed": [
+    "test_minimum_output_contract_all_paths"
+   ]
+  },
+  {
+   "file": "macgyver/anchor.py",
+   "site": 8,
+   "registry_failed": [
+    "test_minimum_output_contract_all_paths"
+   ]
+  },
+  {
+   "file": "macgyver/persistence.py",
+   "site": 4,
+   "registry_failed": []
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 0,
+   "registry_failed": [
+    "test_cold_template_needs_sourced_items",
+    "test_no_catastrophic_forgetting",
+    "test_template_admission_suite"
+   ]
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 4,
+   "registry_failed": [
+    "test_multi_turn_clarification_flow",
+    "test_cold_template_needs_sourced_items",
+    "test_no_catastrophic_forgetting",
+    "test_template_admission_suite"
+   ]
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 5,
+   "registry_failed": []
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 7,
+   "registry_failed": []
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 8,
+   "registry_failed": []
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 9,
+   "registry_failed": []
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 10,
+   "registry_failed": [
+    "test_decision_question_suite"
+   ]
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 12,
+   "registry_failed": [
+    "test_multi_turn_clarification_flow",
+    "test_template_admission_suite"
+   ]
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 14,
+   "registry_failed": []
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 15,
+   "registry_failed": [
+    "test_cold_template_needs_sourced_items",
+    "test_no_catastrophic_forgetting",
+    "test_template_admission_suite"
+   ]
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 25,
+   "registry_failed": []
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 27,
+   "registry_failed": []
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 28,
+   "registry_failed": []
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 29,
+   "registry_failed": []
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 30,
+   "registry_failed": [
+    "test_decision_question_suite"
+   ]
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 32,
+   "registry_failed": [
+    "test_multi_turn_clarification_flow",
+    "test_template_admission_suite"
+   ]
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 34,
+   "registry_failed": []
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 35,
+   "registry_failed": [
+    "test_cold_template_needs_sourced_items",
+    "test_no_catastrophic_forgetting",
+    "test_template_admission_suite"
+   ]
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 36,
+   "registry_failed": []
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 39,
+   "registry_failed": []
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 45,
+   "registry_failed": []
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 46,
+   "registry_failed": [
+    "test_cold_template_needs_sourced_items",
+    "test_no_catastrophic_forgetting",
+    "test_decision_question_suite",
+    "test_template_admission_suite"
+   ]
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 47,
+   "registry_failed": []
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 48,
+   "registry_failed": []
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 49,
+   "registry_failed": []
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 50,
+   "registry_failed": []
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 51,
+   "registry_failed": []
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 52,
+   "registry_failed": []
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 53,
+   "registry_failed": []
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 54,
+   "registry_failed": []
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 58,
+   "registry_failed": []
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 63,
+   "registry_failed": [
+    "test_cold_template_needs_sourced_items",
+    "test_no_catastrophic_forgetting",
+    "test_decision_question_suite",
+    "test_template_admission_suite"
+   ]
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 64,
+   "registry_failed": [
+    "test_cold_template_needs_sourced_items",
+    "test_no_catastrophic_forgetting",
+    "test_decision_question_suite",
+    "test_template_admission_suite"
+   ]
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 65,
+   "registry_failed": []
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 66,
+   "registry_failed": []
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 67,
+   "registry_failed": [
+    "test_decision_question_suite"
+   ]
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 68,
+   "registry_failed": []
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 69,
+   "registry_failed": []
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 70,
+   "registry_failed": []
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 71,
+   "registry_failed": [
+    "test_cold_template_needs_sourced_items",
+    "test_no_catastrophic_forgetting",
+    "test_decision_question_suite",
+    "test_template_admission_suite"
+   ]
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 72,
+   "registry_failed": [
+    "test_cold_template_needs_sourced_items",
+    "test_no_catastrophic_forgetting",
+    "test_decision_question_suite",
+    "test_template_admission_suite"
+   ]
+  },
+  {
+   "file": "macgyver/constraints.py",
+   "site": 73,
+   "registry_failed": []
+  }
+ ]
+}

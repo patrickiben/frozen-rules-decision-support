@@ -1,0 +1,19 @@
+{
+  "_note": "Written before the simulator or any model was run. Changing a threshold after seeing results needs a new test.",
+  "declared_on": "2026-11-01",
+  "simulator_outside_checks": {
+    "nws_wind_chill": "Simulated equivalent temperature against the NWS wind chill formula, T from -20 to 40 F and V from 5 to 60 mph: RMSE at most 6 F.",
+    "clo_comfort": "1 clo, 21 C, 0.1 m/s, seated person: simulated dry heat loss between 60% and 110% of the 58 W/m2 metabolic rate. Published resting evaporative loss accounts for the rest.",
+    "hoop_example": "Hoop load matches the formula on the Engineering ToolBox page to within 1%."
+  },
+  "simulator_needs": ["all outside checks pass", "metamorphic tests pass", "every deliberately broken simulator caught", "universal gates pass"],
+  "simulator_boundary": "Passing admits the simulator as a shown physical check only. It covers three problem classes under declared assumptions. It says nothing about real outcomes for a full plan.",
+  "h_jepa": {
+    "agreement_target": "The simulator's outcome, on held-out worlds and on items never seen in training. This is agreement with the simulator and nothing more.",
+    "agreement_needs": "H-JEPA beats the flat JEPA and logistic comparators on held-out-item Brier, paired 95% CI above zero, Holm across those two comparisons.",
+    "teeth": "Shuffled actions and an untrained encoder must lose on Brier, paired 95% CI above zero.",
+    "admission_needs": ["agreement_needs", "teeth", "universal gates", "a gain on untouched outside labels, paired 95% CI above zero"],
+    "known_blocker": "No untouched outside labels exist at declaration. Unless some appear, the H-JEPA flag stays off whatever its agreement score."
+  },
+  "not_in_stage_2": ["hope_lite_neural_memory", "hope_inspired_adaptive_ranking", "m3_inspired_associative_momentum", "elastic_meta_learning"]
+}

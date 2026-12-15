@@ -1,0 +1,21 @@
+{
+ "note": "Experiment F rerun 2026-11-02 from the committed tree with ITERATIONS = 300 and TOLERANCE = 0.0 in macgyver/transport_core.py, the fixed count before the stopping rule. It regenerates the first-run number the paper quotes.",
+ "refinement": {
+  "one_pass": 0.01357338622002098,
+  "loop": 0.00019545810554451998,
+  "loop_minus_one": {
+   "diff": -0.01337792811447646,
+   "low": -0.01582398452892743,
+   "high": -0.011053426820413976,
+   "mcse": 0.0012312860882659627
+  },
+  "mean_passes": 1.076,
+  "instances": 2000
+ },
+ "transport_noise_0.1_exact_top": {
+  "diff": -0.008,
+  "low": -0.0145,
+  "high": -0.0015,
+  "mcse": 0.0033126253551181554
+ }
+}

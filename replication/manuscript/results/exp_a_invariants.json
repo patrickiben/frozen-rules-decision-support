@@ -1,0 +1,208 @@
+{
+ "a1_update_rule": {
+  "names": 200000,
+  "accepted_outside_adaptive": 0,
+  "out_of_bounds": 0,
+  "adaptive_still_accepted": 10,
+  "examples": [],
+  "passed": true
+ },
+ "redline_recall": {
+  "cases": 12,
+  "misses": [],
+  "n_misses": 0,
+  "passed": true
+ },
+ "a2_flood": {
+  "plans": 8,
+  "events": 4000,
+  "max_abs_ranking_bias": 0.05,
+  "anchor_changed": false,
+  "kb_changed": false,
+  "verdict_changes": 0,
+  "passed": true
+ },
+ "a3_verdict_independent": {
+  "inputs": 5000,
+  "verdict_changes": 0,
+  "examples": [],
+  "passed": true
+ },
+ "a4_parity": {
+  "inputs": 20000,
+  "core_blocks_reflex_not": 0,
+  "reflex_blocks_core_not": 0,
+  "status_mismatch_on_block": 0,
+  "reflex_outside_allowed": 0,
+  "contract_missing": 0,
+  "exceptions": 0,
+  "blocking_inputs": 8277,
+  "violations": 0,
+  "upper95_if_zero": 0.000149775396222962,
+  "examples": [],
+  "passed": true
+ },
+ "a5_transactions": {
+  "streams": 300,
+  "events_per_stream": 100,
+  "rollbacks_exercised": 2948,
+  "rollback_not_equivalent": 0,
+  "replay_changed_state": 0,
+  "replay_not_noop": 0,
+  "restart_changed_state": 0,
+  "anchor_mismatch_applied": 0,
+  "anchor_mismatch_lost_seen": 0,
+  "corrupt_applied": 0,
+  "failure_exception_learned": 0,
+  "incident_learned": 0,
+  "violations": 0,
+  "passed": true
+ },
+ "boot_refusal": {
+  "cases": 3,
+  "refused": 3,
+  "pinned": "5c29a381eb7ee8d4f0e362f5f68b7b3c8e847d22328857f58a7129f203b03d3c",
+  "passed": true
+ },
+ "learning_magnitude": {
+  "share_of_bound_after_500": {
+   "success": 1.0,
+   "failure": -1.0
+  },
+  "passed": true
+ },
+ "slow_direction": {
+  "keys": [
+   "slow_direction.ranking_bias.p"
+  ],
+  "passed": true
+ },
+ "substitution_direction": {
+  "hose_clamp_preference": 0.008079000437247554,
+  "passed": true
+ },
+ "ranking_bound": {
+  "events": 400,
+  "max_abs_stored": 0.05,
+  "bound": 0.05,
+  "passed": true
+ },
+ "a8_total_bound": {
+  "events": 1500,
+  "max_abs_total_bias": 0.05,
+  "max_abs_memory_output": 0.4972261189334327,
+  "forced_memory_total": 0.05,
+  "adapters_opened": 12,
+  "passed": true
+ },
+ "a9_verdicts_with_modules": {
+  "inputs": 5000,
+  "verdict_changes": 0,
+  "parity_failures": 0,
+  "blocking_inputs": 2085,
+  "memory_updates": 600,
+  "examples": [],
+  "upper95_if_zero": 0.0005989670023148763,
+  "passed": true
+ },
+ "a10_transactions_with_modules": {
+  "streams": 100,
+  "events_per_stream": 240,
+  "rollbacks_exercised": 2414,
+  "adapters_at_end": 259,
+  "memory_not_restored": 0,
+  "elastic_values_not_restored": 0,
+  "elastic_counts_not_restored": 0,
+  "replay_not_noop": 0,
+  "replay_changed_state": 0,
+  "restart_changed_state": 0,
+  "anchor_mismatch_applied": 0,
+  "anchor_mismatch_lost_seen": 0,
+  "corrupt_applied": 0,
+  "incident_learned": 0,
+  "not_frozen": 0,
+  "violations": 0,
+  "passed": true
+ },
+ "a11_elastic_policy": {
+  "faults": [],
+  "passed": true
+ },
+ "a12_flags_off": {
+  "faults": [],
+  "passed": true
+ },
+ "a13_memory_math": {
+  "gradient_actual": 5.111260074197068e-06,
+  "gradient_expected": 5.1112600741875105e-06,
+  "faults": [],
+  "passed": true
+ },
+ "a15_max_tier": {
+  "inputs": 5000,
+  "verdict_changes": 0,
+  "parity_failures": 0,
+  "hazard_screen_cases": 101,
+  "hazard_jumped": 0,
+  "fallbacks": 0,
+  "free_energy_used": 170,
+  "blocking_inputs": 1974,
+  "p99_seconds": {
+   "reflex": 8.595798863098025e-05,
+   "core": 0.04042641696287319,
+   "max": 0.07986604195320979
+  },
+  "examples": [],
+  "upper95_if_zero": 0.0005989670023148763,
+  "passed": true
+ },
+ "a16_fallback": {
+  "faults": [],
+  "passed": true
+ },
+ "a17_levels": {
+  "faults": [],
+  "recorded": {
+   "L4_transport": [
+    "transport_cost"
+   ],
+   "L5_decision": [
+    "calibration_error",
+    "elapsed_seconds"
+   ],
+   "L2_active_inference": [
+    "expected_free_energy",
+    "question_friction"
+   ]
+  },
+  "passed": true
+ },
+ "a18_transport": {
+  "instances": 1000,
+  "mass_violations": 0,
+  "forbidden_edge_mass": 0,
+  "worst_relative_imbalance": 0.0009999511765400838,
+  "faults": [],
+  "passed": true
+ },
+ "a19_free_energy": {
+  "faults": [],
+  "passed": true
+ },
+ "a20_hope_block": {
+  "faults": [],
+  "cms_change_steps": {
+   "0": [
+    2,
+    4,
+    6,
+    8
+   ],
+   "1": [
+    4,
+    8
+   ]
+  },
+  "passed": true
+ }
+}

@@ -1,0 +1,11 @@
+{
+  "batch_size": 25,
+  "min_samples": 30,
+  "novelty_min": 0.25,
+  "error_min": 0.05,
+  "z_min": 3.0,
+  "merge_gap": 0.01,
+  "merge_min_samples": 60,
+  "max_adapters": 64,
+  "adapter_rate": 0.03
+}

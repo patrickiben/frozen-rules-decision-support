@@ -1,0 +1,14 @@
+{
+ "machine": "arm",
+ "note": "Latency only. Not a claim about safety or usefulness.",
+ "reflex": {
+  "n": 90,
+  "median_ms": 0.02670849789865315,
+  "p95_ms": 0.049291003961116076
+ },
+ "needle3_embed": {
+  "n": 90,
+  "median_ms": 5.9352505195420235,
+  "p95_ms": 7.147874974180013
+ }
+}

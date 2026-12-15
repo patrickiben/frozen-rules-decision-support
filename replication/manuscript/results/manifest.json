@@ -1,0 +1,16 @@
+{
+ "written_at": "2026-11-02T22:23:22+00:00",
+ "git_head": "fc90d65662ecd34de6e0b767a4b2ce3ac5d09ed0",
+ "implementation_tree_sha256": "d48ea22faec942aef0e7fe719663e7f1f53c97aa111a57e6742c96138ebb020a",
+ "precommit_sha256": "514846c82f029c21237e70253f2da4e71b79171eb892af4b6e4375e80af954f1",
+ "precommit_d_sha256": "eb84fc54ee2de70ceea2d3ca353d5f70b8ec09f16fb1a9580d62ddecf2e0ddb9",
+ "precommit_e_sha256": "2722213282983715548085f8f8beef58447dabe0792a92f727a7cadf0450c8ea",
+ "precommit_f_sha256": "09972b7afe406bab4d1046be7f002cd4427b4c4ac2c819cb3de35560a5de3412",
+ "precommit_g_sha256": "555672220709fe3a0724c9652cc7fc40951924dfbc07c03e86685c8464b66a2b",
+ "precommit_h_sha256": "31581d8bd1f05440aa0ff1e754fa71de01883e991da674f08c53d2260748ff87",
+ "python": "3.12.13",
+ "numpy": "2.5.4",
+ "scipy": "1.18.1",
+ "scikit_learn": "1.9.1",
+ "machine": "arm64"
+}

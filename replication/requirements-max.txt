@@ -1,0 +1,16 @@
+# Local Max tier only. Weights and datasets live under ~/.cache/macgyver-bot, never in this repository.
+# Fetch them with: python -m proving_ground.fetch_data
+-r requirements.txt
+torch==2.15.0
+transformers==5.22.1
+laya==0.4.21
+cactus-needle==3.2.9
+hnswlib
+xgboost
+numpy
+scipy
+scikit-learn
+pandas
+openpyxl
+huggingface_hub
+pydantic

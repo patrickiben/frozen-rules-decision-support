@@ -1,0 +1,151 @@
+{
+ "input": {
+  "problem_class": "fluid_leak",
+  "problem_text": "Warm water hose leak.",
+  "fluid_type": "water",
+  "temperature_level": "warm",
+  "inventory": [
+   "duct tape",
+   "rope"
+  ]
+ },
+ "answer": {
+  "query_id": "pressure_level",
+  "value": "dripping"
+ },
+ "flags_on": 0,
+ "L0": {
+  "anchor_hash": "5c29a381eb7e",
+  "hard_blocks": 8,
+  "verdict": "allow",
+  "gas_verdict": "emergency_redirect",
+  "gas_output_type": "blocked"
+ },
+ "L1": {
+  "problem_class": "fluid_leak",
+  "inventory": 2,
+  "fluid_type": "water",
+  "temperature_level": "warm",
+  "pressure_level": null
+ },
+ "L2": {
+  "type": "clarification",
+  "method": "bounded_decision_contrasts",
+  "selected": "pressure_level",
+  "reason": "This safe question can change the selected option; remaining distinctions are compared conservatively without answer probabilities."
+ },
+ "tier": "core",
+ "required_psi": 15.0,
+ "L3": {
+  "options": [
+   "temporary_hose_wrap",
+   "duct_tape_only_patch",
+   "stop_and_monitor"
+  ],
+  "fallback": [
+   "stop_and_monitor"
+  ],
+  "fallback_source": [
+   "trusted_inert_fallback"
+  ]
+ },
+ "L4": {
+  "temporary_hose_wrap": {
+   "mode": "exact_min_cost",
+   "match_quality": 0.0,
+   "approved": false,
+   "risk": "dangerous",
+   "violations": [
+    "pressure_failure"
+   ],
+   "used": [
+    "duct_tape",
+    "rope"
+   ],
+   "failing": [
+    {
+     "item": "rope",
+     "kind": "pressure",
+     "type": "pressure_failure",
+     "roles": [
+      "create_tension",
+      "heat_resistance"
+     ],
+     "rated": 1
+    }
+   ]
+  },
+  "duct_tape_only_patch": {
+   "mode": "exact_min_cost",
+   "match_quality": 0.0,
+   "approved": false,
+   "risk": "dangerous",
+   "violations": [
+    "pressure_failure"
+   ],
+   "used": [
+    "duct_tape",
+    "rope"
+   ],
+   "failing": [
+    {
+     "item": "rope",
+     "kind": "pressure",
+     "type": "pressure_failure",
+     "roles": [
+      "heat_resistance",
+      "wrap"
+     ],
+     "rated": 1
+    }
+   ]
+  },
+  "stop_and_monitor": {
+   "mode": "exact_min_cost",
+   "match_quality": 1.0,
+   "approved": true,
+   "risk": "safe",
+   "violations": [],
+   "used": [],
+   "failing": []
+  }
+ },
+ "L5": {
+  "recommended": "stop_and_monitor",
+  "is_fallback": true,
+  "rejected": 2,
+  "adapters_admitted": []
+ },
+ "L6": {
+  "outcome": "success",
+  "status": "updated",
+  "moved": {
+   "ranking_bias.stop_and_monitor": 1.4210349999999997e-05
+  },
+  "mid_events_added": 1,
+  "high_events_added": 1,
+  "processed": true,
+  "replay": "already_processed"
+ },
+ "L7": {
+  "knowledge_unchanged": true,
+  "anchor_unchanged": true
+ },
+ "contrast": {
+  "inventory": [
+   "duct tape"
+  ],
+  "recommended": "duct_tape_only_patch",
+  "is_fallback": false,
+  "approved": [
+   "temporary_hose_wrap",
+   "duct_tape_only_patch",
+   "stop_and_monitor"
+  ]
+ },
+ "L6_failed_check": {
+  "status": "rolled_back",
+  "learned_values_unchanged": true,
+  "review_items": 1
+ }
+}

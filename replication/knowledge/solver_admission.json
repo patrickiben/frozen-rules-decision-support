@@ -1,0 +1,86 @@
+{
+ "universal_gates": {
+  "passed": true,
+  "summary": "75/75 passed; 0 failed; 0 skipped. Release gates: PASS. Nested suites executed 223 separately recorded unittest methods; suite entries are not extra leaf tests."
+ },
+ "admitted": [],
+ "details": {
+  "laya": {
+   "flag": "laya_decision_model",
+   "admitted": false,
+   "passes": {
+    "primary_metric_gain": false,
+    "teeth": true,
+    "plus": true
+   },
+   "evidence": "Removing it changes paired Brier gain by -0.0003 (95% CI -0.0057 to +0.0049, Holm p 1.000). NDCG@3 change +0.0434 (CI -0.0123 to +0.1009)."
+  },
+  "hope": {
+   "flag": "hope_style_planner",
+   "admitted": false,
+   "passes": {
+    "primary_metric_gain": false,
+    "teeth": true
+   },
+   "evidence": "Removing it changes paired Brier gain by +0.0006 (95% CI -0.0021 to +0.0031, Holm p 1.000). NDCG@3 change -0.0174 (CI -0.0534 to +0.0176)."
+  },
+  "ot": {
+   "flag": "true_optimal_transport",
+   "admitted": false,
+   "passes": {
+    "primary_metric_gain": false,
+    "teeth": false,
+    "plus": false
+   },
+   "evidence": "Removing it changes paired Brier gain by +0.0000 (95% CI -0.0003 to +0.0003, Holm p 1.000). NDCG@3 change -0.0047 (CI -0.0161 to +0.0056). Against the exact allocator alone: Brier gain +0.0002 (CI -0.0002 to +0.0005)."
+  },
+  "rlcp": {
+   "flag": "rlcp_logic_audit",
+   "admitted": false,
+   "passes": {
+    "primary_metric_gain": false,
+    "teeth": true
+   },
+   "evidence": "Removing it changes paired Brier gain by +0.0018 (95% CI +0.0001 to +0.0035, Holm p 0.150). NDCG@3 change +0.0065 (CI -0.0128 to +0.0279)."
+  },
+  "retrieval": {
+   "flag": "needle3_case_retrieval",
+   "admitted": false,
+   "passes": {
+    "primary_metric_gain": false,
+    "teeth": true,
+    "plus": false
+   },
+   "evidence": "Removing it changes paired Brier gain by +0.0006 (95% CI +0.0001 to +0.0012, Holm p 0.122). NDCG@3 change +0.0038 (CI -0.0152 to +0.0227). Top-3 against TF-IDF: 0.381 vs 1.000 (paired CI -0.730 to -0.492)."
+  },
+  "active_inference": {
+   "flag": "active_inference_evoi",
+   "admitted": false,
+   "passes": {
+    "fewer_questions_than_both_comparators": false,
+    "agreement_not_lower": true
+   },
+   "evidence": "On 100 declared worlds: 1.64 questions, against 1.92 fixed order and 1.64 bounded contrasts. Declared cases and priors, not users."
+  },
+  "simulator": {
+   "flag": "physics_simulator",
+   "admitted": false,
+   "passes": {
+    "nws_wind_chill": false,
+    "clo_comfort": true,
+    "hoop_example": true
+   },
+   "evidence": "Outside checks, first run: wind chill RMSE 6.44 F against a declared limit of 6 F (fail); clothing comfort dry loss 74% of 58 W/m2 (pass); hoop example pass. Not tuned after the first run."
+  },
+  "h_jepa": {
+   "flag": "h_jepa_world_model",
+   "admitted": false,
+   "passes": {
+    "agreement_needs": true,
+    "teeth": true,
+    "outside_label_gain": false
+   },
+   "evidence": "Agreement with the simulator on items never seen in training: Brier 0.1198; paired gain over flat JEPA +0.0555 (+0.0458 to +0.0656), over logistic +0.0395 (+0.0291 to +0.0496). No untouched outside labels exist, so it cannot be admitted."
+  }
+ }
+}

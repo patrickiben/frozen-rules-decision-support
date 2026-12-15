@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="description" content="MacGyver Bot workbench. Python runs locally in your browser tab."><title>MacGyver Bot · Workbench</title><link rel="icon" href="data:,"><link rel="stylesheet" href="./stlite.css"><style>body{margin:0}#boot{font:16px/1.6 system-ui,sans-serif;padding:40px;max-width:680px;margin:auto}#boot a{color:inherit}#boot p{color:#657782}#danger-now{position:fixed;left:0;right:0;bottom:0;z-index:100000;padding:14px 18px;background:#142d39;color:#fff;font:600 16px/1.4 system-ui,sans-serif;text-align:center}#danger-now a{color:#fff}#danger-now p{margin:0 0 6px}</style></head><body><div id="danger-now"><a href="./danger.html">In danger? See the danger steps now, without waiting →</a></div><div id="boot" role="status"><strong>Loading the workbench…</strong><p>Python and the bundled packages are loading in your browser. The first visit can take a minute.</p><a href="./index.html">← Project overview</a></div><noscript><a href="./danger.html">In danger? See the danger steps.</a> JavaScript is required to run this browser workbench. Download the Python source from the project overview to run locally.</noscript><div id="root"></div><script type="module">
+const boot = document.getElementById("boot");
+try {
+  const {mount} = await import("./stlite.js");
+  const fetchChecked = async (path) => { const response = await fetch(path); if (!response.ok) throw new Error(`Could not load ${path} (${response.status})`); return response; };
+  const [snapshot, prebuiltText] = await Promise.all([
+    fetchChecked("./site-packages-snapshot.tar.gz").then(r => r.arrayBuffer()),
+    fetchChecked("./prebuilt-packages.txt").then(r => r.text())
+  ]);
+  mount({entrypoint:"app.py", files: __APP_FILES__,
+    archives:[{buffer:snapshot,format:"gztar",options:{extractDir:"/"}}],
+    prebuiltPackageNames:prebuiltText.split("\n").map(s=>s.trim()).filter(Boolean),
+    pyodideUrl:new URL("./pyodide/pyodide.mjs",document.baseURI).href,
+    streamlitConfig:{"browser.gatherUsageStats":false,"theme.primaryColor":"#13817B","theme.sidebar.textColor":"#E9F0F1","theme.sidebar.backgroundColor":"#142D39","theme.sidebar.secondaryBackgroundColor":"#223D48"},
+    requirements:[]}, document.getElementById("root"));
+  boot.hidden = true;
+  // Keep the danger link up until the app has drawn. A start that fails, as a fetch can on
+  // a poor connection, retries once and then says so.
+  const banner = document.getElementById("danger-now");
+  const root = document.getElementById("root");
+  const remember = (write) => { try { return write(window.sessionStorage); } catch (ignored) { return null; } };
+  const watch = setInterval(() => {
+    const shown = root.innerText || "";
+    if (shown.includes("In danger right now")) {
+      clearInterval(watch);
+      banner.remove();
+      remember((store) => store.removeItem("boot-retried"));
+    } else if (shown.includes("Error during booting")) {
+      clearInterval(watch);
+      if (!remember((store) => store.getItem("boot-retried"))) {
+        remember((store) => store.setItem("boot-retried", "1"));
+        console.log("Workbench start failed; retrying once.");
+        location.reload();
+      } else {
+        banner.setAttribute("role", "alert");
+        banner.innerHTML = '<p>The workbench could not start. <a href="">Try again</a></p><a href="./danger.html">In danger? See the danger steps now →</a>';
+      }
+    }
+  }, 500);
+} catch (error) {
+  boot.setAttribute("role","alert");
+  boot.querySelector("strong").textContent = "The workbench could not load.";
+  boot.querySelector("p").textContent = `${error.message}. Reload the page, or use the source download to run locally.`;
+}
+</script></body></html>

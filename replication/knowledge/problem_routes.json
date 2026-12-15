@@ -1,0 +1,2226 @@
+{
+  "water_disinfect": {
+    "signals": [
+      {
+        "any": [
+          "boil water",
+          "boil notice",
+          "boil advisory",
+          "boil order",
+          "water notice",
+          "safe to drink",
+          "drinkable",
+          "potable",
+          "purify",
+          "disinfect water",
+          "treat water",
+          "make water safe",
+          "water safe",
+          "water treatment",
+          "creek water",
+          "stream water",
+          "river water",
+          "lake water",
+          "pond water",
+          "well water",
+          "rainwater",
+          "rain water",
+          "unsafe water",
+          "contaminated water",
+          "water service",
+          "dirty water"
+        ],
+        "weight": 5
+      },
+      {
+        "all": [
+          [
+            "bleach"
+          ],
+          [
+            "water",
+            "gallon"
+          ]
+        ],
+        "weight": 5
+      },
+      {
+        "all": [
+          [
+            "drops"
+          ],
+          [
+            "bleach",
+            "gallon"
+          ]
+        ],
+        "weight": 5
+      },
+      {
+        "all": [
+          [
+            "cloudy",
+            "murky",
+            "brown",
+            "discolored",
+            "smells",
+            "looks"
+          ],
+          [
+            "water",
+            "tap",
+            "faucet"
+          ]
+        ],
+        "weight": 4
+      },
+      {
+        "all": [
+          [
+            "tap",
+            "faucet"
+          ],
+          [
+            "ok",
+            "safe",
+            "dangerous",
+            "brushing",
+            "boil",
+            "drink"
+          ]
+        ],
+        "weight": 4
+      },
+      {
+        "all": [
+          [
+            "no",
+            "without",
+            "out of",
+            "only have"
+          ],
+          [
+            "clean water",
+            "safe water",
+            "bottled water",
+            "drinking water"
+          ]
+        ],
+        "weight": 4
+      },
+      {
+        "any": [
+          "drinking water",
+          "drink the water",
+          "drink water"
+        ],
+        "weight": 3
+      }
+    ]
+  },
+  "water_store": {
+    "signals": [
+      {
+        "any": [
+          "store water",
+          "storing water",
+          "water storage",
+          "water supply",
+          "emergency water",
+          "stockpile water",
+          "set aside water",
+          "how much water",
+          "water in containers",
+          "gallons per person",
+          "per person per day",
+          "food grade",
+          "water drum",
+          "water jug"
+        ],
+        "weight": 5
+      },
+      {
+        "all": [
+          [
+            "store",
+            "keep",
+            "stock",
+            "stockpile",
+            "set aside",
+            "save",
+            "fill",
+            "on hand",
+            "prep*"
+          ],
+          [
+            "water",
+            "jug",
+            "gallon",
+            "drum",
+            "h2o"
+          ],
+          [
+            "emergency",
+            "emergencies",
+            "disaster",
+            "hurricane",
+            "family",
+            "prepare",
+            "prep*",
+            "in case",
+            "storm",
+            "per person",
+            "before",
+            "week"
+          ]
+        ],
+        "weight": 5
+      },
+      {
+        "all": [
+          [
+            "water",
+            "jug",
+            "jugs",
+            "h2o",
+            "bottled"
+          ],
+          [
+            "shelf life",
+            "go bad",
+            "goes bad",
+            "expire*",
+            "how long"
+          ]
+        ],
+        "weight": 4
+      },
+      {
+        "all": [
+          [
+            "plan",
+            "keep on hand",
+            "stash"
+          ],
+          [
+            "drinking water",
+            "water"
+          ],
+          [
+            "goes down",
+            "system",
+            "week"
+          ]
+        ],
+        "weight": 4
+      }
+    ]
+  },
+  "food_during_outage": {
+    "signals": [
+      {
+        "all": [
+          [
+            "power out",
+            "power is out",
+            "power went out",
+            "power just went out",
+            "power went down",
+            "power down",
+            "outage",
+            "blackout",
+            "no power",
+            "no electricity",
+            "electricity is out",
+            "electricity went",
+            "electric went",
+            "lost power",
+            "lights off",
+            "lights out",
+            "lights went off",
+            "lights went out",
+            "lights are out",
+            "grid down",
+            "grids down",
+            "went dark",
+            "no juice"
+          ],
+          [
+            "food",
+            "fridge",
+            "refrigerator",
+            "freezer",
+            "groceries",
+            "meat",
+            "beef",
+            "chicken",
+            "pork",
+            "turkey",
+            "milk",
+            "egg",
+            "leftover",
+            "ice cream",
+            "cooler",
+            "ice"
+          ]
+        ],
+        "weight": 5
+      },
+      {
+        "any": [
+          "keep food cold",
+          "keep the fridge cold",
+          "cooler with ice",
+          "dry ice",
+          "block ice"
+        ],
+        "weight": 4
+      },
+      {
+        "any": [
+          "4 hour rule",
+          "four hour rule"
+        ],
+        "weight": 4
+      },
+      {
+        "all": [
+          [
+            "meat",
+            "milk",
+            "leftovers",
+            "food",
+            "frozen"
+          ],
+          [
+            "without power",
+            "fridge is out",
+            "fridge died"
+          ]
+        ],
+        "weight": 4
+      }
+    ],
+    "unless": [
+      "power back",
+      "power came back",
+      "power is back",
+      "power returned",
+      "power restored",
+      "back on",
+      "on again"
+    ]
+  },
+  "food_after_outage": {
+    "signals": [
+      {
+        "all": [
+          [
+            "power back",
+            "power came back",
+            "power is back",
+            "power returned",
+            "power restored",
+            "back on",
+            "on again",
+            "came back on",
+            "after the outage",
+            "after the blackout",
+            "after an outage",
+            "after a blackout",
+            "after outage",
+            "during the blackout",
+            "during the outage"
+          ],
+          [
+            "food",
+            "fridge",
+            "refrigerator",
+            "freezer",
+            "groceries",
+            "meat",
+            "beef",
+            "chicken",
+            "pork",
+            "turkey",
+            "milk",
+            "egg",
+            "leftover",
+            "ice cream",
+            "cooler",
+            "ice",
+            "safe",
+            "throw",
+            "trash",
+            "dump"
+          ]
+        ],
+        "weight": 6
+      },
+      {
+        "any": [
+          "refreeze",
+          "refroze",
+          "thawed",
+          "still safe to eat",
+          "food spoiled",
+          "food went bad",
+          "food go bad"
+        ],
+        "weight": 4
+      },
+      {
+        "all": [
+          [
+            "throw out",
+            "throw away",
+            "toss",
+            "discard",
+            "dump",
+            "trash",
+            "chuck*",
+            "safe to eat",
+            "still safe",
+            "still good",
+            "salvage*",
+            "lukewarm",
+            "go bad",
+            "gone bad",
+            "went bad",
+            "spoil*",
+            "refreez*",
+            "refro*",
+            "thaw*"
+          ],
+          [
+            "outage",
+            "blackout",
+            "power",
+            "fridge",
+            "freezer",
+            "chicken",
+            "meat",
+            "leftover",
+            "milk"
+          ]
+        ],
+        "weight": 5
+      }
+    ]
+  },
+  "food_flood": {
+    "signals": [
+      {
+        "all": [
+          [
+            "flood*",
+            "floodwater",
+            "river came",
+            "storm surge",
+            "muddy",
+            "muck",
+            "backed up",
+            "sump",
+            "river goo",
+            "ankle deep",
+            "water came up"
+          ],
+          [
+            "food",
+            "pantry",
+            "cans",
+            "canned",
+            "jar",
+            "soup",
+            "dish*",
+            "plate",
+            "bowl",
+            "pan",
+            "utensil",
+            "kitchen",
+            "counter*",
+            "cabinet",
+            "island",
+            "grocer*",
+            "bottle",
+            "tupperware",
+            "jam",
+            "jams",
+            "cereal",
+            "rice"
+          ]
+        ],
+        "weight": 6
+      }
+    ]
+  },
+  "power_outage": {
+    "signals": [
+      {
+        "any": [
+          "power out",
+          "power is out",
+          "power went out",
+          "power just went out",
+          "power went down",
+          "power down",
+          "outage",
+          "blackout",
+          "no power",
+          "no electricity",
+          "electricity is out",
+          "electricity went",
+          "electric went",
+          "lost power",
+          "lights off",
+          "lights out",
+          "lights went off",
+          "lights went out",
+          "lights are out",
+          "grid down",
+          "grids down",
+          "went dark",
+          "no juice",
+          "power outage",
+          "power cut",
+          "power failure",
+          "pitch dark",
+          "electric company",
+          "power company"
+        ],
+        "weight": 4
+      },
+      {
+        "all": [
+          [
+            "grid"
+          ],
+          [
+            "drop",
+            "down",
+            "going",
+            "get ready",
+            "prepare"
+          ]
+        ],
+        "weight": 4
+      }
+    ]
+  },
+  "heat_no_ac": {
+    "signals": [
+      {
+        "any": [
+          "air conditioning",
+          "air conditioner",
+          "no ac",
+          "ac broke",
+          "ac is broken",
+          "ac died",
+          "without ac",
+          "afford ac",
+          "window unit",
+          "heat wave",
+          "heatwave",
+          "extreme heat",
+          "too hot",
+          "unbearably hot",
+          "so hot",
+          "stay cool",
+          "keep cool",
+          "cooling center",
+          "like an oven",
+          "sweltering"
+        ],
+        "weight": 5
+      },
+      {
+        "all": [
+          [
+            "cooling",
+            "ac"
+          ],
+          [
+            "quit",
+            "dead",
+            "out",
+            "broke",
+            "broken",
+            "died",
+            "stopped"
+          ]
+        ],
+        "weight": 5
+      },
+      {
+        "pattern": "\\b(8[5-9]|9[0-9]|1[01][0-9])( degrees)?\\b.*\\b(inside|in here|apartment|house)\\b|\\b(inside|in here|apartment|house)\\b.*\\b(8[5-9]|9[0-9]|1[01][0-9])\\b",
+        "weight": 4
+      },
+      {
+        "any": [
+          "doesnt have ac",
+          "dont have ac"
+        ],
+        "weight": 4
+      },
+      {
+        "all": [
+          [
+            "hot"
+          ],
+          [
+            "ac",
+            "air conditioning",
+            "keep cool",
+            "comfortable"
+          ]
+        ],
+        "weight": 4
+      }
+    ],
+    "unless": [
+      "radiator",
+      "engine",
+      "overheat*"
+    ]
+  },
+  "cold_home": {
+    "signals": [
+      {
+        "any": [
+          "no heat",
+          "heat went out",
+          "heat is out",
+          "heat is off",
+          "heating is out",
+          "heating broke",
+          "heater broke",
+          "furnace",
+          "boiler",
+          "radiators are",
+          "house is freezing",
+          "stay warm",
+          "keep warm",
+          "winter storm",
+          "snowstorm",
+          "snow storm",
+          "blizzard",
+          "ice storm",
+          "polar vortex",
+          "freezing cold",
+          "thermostat reads"
+        ],
+        "weight": 5
+      },
+      {
+        "all": [
+          [
+            "cold",
+            "freezing"
+          ],
+          [
+            "house",
+            "home",
+            "inside",
+            "apartment",
+            "indoors",
+            "living room",
+            "bedroom"
+          ]
+        ],
+        "weight": 4
+      },
+      {
+        "any": [
+          "lost heat",
+          "space heater"
+        ],
+        "weight": 4
+      }
+    ],
+    "unless": [
+      "car radiator",
+      "engine",
+      "door frozen",
+      "frozen shut"
+    ]
+  },
+  "mold_small": {
+    "signals": [
+      {
+        "any": [
+          "mold",
+          "mould",
+          "moldy",
+          "mildew",
+          "musty",
+          "water damage",
+          "damp wall",
+          "wet carpet"
+        ],
+        "weight": 5
+      },
+      {
+        "all": [
+          [
+            "fuzzy",
+            "furry",
+            "growth",
+            "growing",
+            "discoloration",
+            "black stuff"
+          ],
+          [
+            "wall",
+            "drywall",
+            "ceiling",
+            "bathroom",
+            "shower",
+            "caulk",
+            "closet",
+            "corner",
+            "window"
+          ]
+        ],
+        "weight": 5
+      },
+      {
+        "all": [
+          [
+            "carpet",
+            "wall",
+            "ceiling",
+            "floor",
+            "drywall",
+            "rug"
+          ],
+          [
+            "wet",
+            "damp",
+            "soaked",
+            "soggy",
+            "spill"
+          ]
+        ],
+        "weight": 4
+      },
+      {
+        "all": [
+          [
+            "black spot",
+            "green gunk",
+            "dark spot",
+            "spot"
+          ],
+          [
+            "ceiling",
+            "wall",
+            "window",
+            "shower",
+            "bathroom"
+          ]
+        ],
+        "weight": 4
+      }
+    ]
+  },
+  "water_leak": {
+    "signals": [
+      {
+        "any": [
+          "water leak",
+          "leaky",
+          "leaking",
+          "leak",
+          "dripping",
+          "drip",
+          "water bill",
+          "running toilet",
+          "toilet running",
+          "toilet keeps running",
+          "water meter",
+          "hidden leak",
+          "spigot",
+          "seeps",
+          "seeping"
+        ],
+        "weight": 4
+      },
+      {
+        "all": [
+          [
+            "tank",
+            "toilet"
+          ],
+          [
+            "hisses",
+            "refills",
+            "runs",
+            "running"
+          ]
+        ],
+        "weight": 4
+      },
+      {
+        "any": [
+          "showerhead",
+          "shower head",
+          "shower nozzle",
+          "dribbl*",
+          "meter keeps",
+          "meter is spinning",
+          "meter spinning"
+        ],
+        "weight": 4
+      }
+    ],
+    "unless": [
+      "burst",
+      "pouring",
+      "radiator",
+      "roof",
+      "gas",
+      "gasoline",
+      "fuel",
+      "diesel",
+      "oil",
+      "coolant",
+      "car",
+      "propane",
+      "water bottle",
+      "printer"
+    ]
+  },
+  "fire_escape": {
+    "signals": [
+      {
+        "any": [
+          "escape plan",
+          "escape route",
+          "exit plan",
+          "fire escape",
+          "fire drill",
+          "fire plan",
+          "escape ladder",
+          "rope ladder",
+          "fire ladder",
+          "crawling low",
+          "practice drill",
+          "meeting place"
+        ],
+        "weight": 6
+      },
+      {
+        "all": [
+          [
+            "plan",
+            "planning",
+            "prepare",
+            "practice",
+            "drill"
+          ],
+          [
+            "fire",
+            "smoke",
+            "flames"
+          ]
+        ],
+        "weight": 5
+      },
+      {
+        "all": [
+          [
+            "what do we do if",
+            "what if",
+            "if there is",
+            "if theres",
+            "in case",
+            "if the"
+          ],
+          [
+            "fire",
+            "flames",
+            "burns down"
+          ]
+        ],
+        "weight": 5
+      },
+      {
+        "all": [
+          [
+            "window",
+            "stairwell",
+            "exit",
+            "stairs",
+            "floor"
+          ],
+          [
+            "exit route",
+            "climb through",
+            "climb out",
+            "only one stairwell",
+            "one stairwell",
+            "way out in a fire",
+            "smoky night"
+          ]
+        ],
+        "weight": 4
+      },
+      {
+        "all": [
+          [
+            "fire",
+            "smoke"
+          ],
+          [
+            "where do we meet",
+            "meet up",
+            "route",
+            "get out"
+          ]
+        ],
+        "weight": 4
+      }
+    ]
+  },
+  "smoke_alarm": {
+    "signals": [
+      {
+        "any": [
+          "smoke alarm",
+          "smoke detector",
+          "fire alarm",
+          "chirping",
+          "chirps",
+          "chirp"
+        ],
+        "weight": 6
+      },
+      {
+        "all": [
+          [
+            "detector",
+            "sensor",
+            "alarm",
+            "sealed unit"
+          ],
+          [
+            "beep*",
+            "goes off",
+            "sets off",
+            "going off",
+            "replac*",
+            "battery",
+            "batteries"
+          ]
+        ],
+        "weight": 5
+      },
+      {
+        "all": [
+          [
+            "goes off",
+            "sets off",
+            "keeps going off"
+          ],
+          [
+            "toast",
+            "cook*",
+            "fry*",
+            "steam",
+            "shower",
+            "kitchen"
+          ]
+        ],
+        "weight": 5
+      },
+      {
+        "any": [
+          "9v",
+          "9 volt",
+          "hallway unit",
+          "setting off"
+        ],
+        "weight": 4
+      },
+      {
+        "any": [
+          "test button"
+        ],
+        "weight": 4
+      }
+    ]
+  },
+  "package_task": {
+    "signals": [
+      {
+        "any": [
+          "pack a box",
+          "packing a box",
+          "ship a box",
+          "shipping a box",
+          "ship a package",
+          "shipping a package",
+          "mail a package",
+          "parcel",
+          "for shipping",
+          "seal a box"
+        ],
+        "weight": 5
+      },
+      {
+        "all": [
+          [
+            "mail",
+            "ship*",
+            "send*",
+            "post office",
+            "usps",
+            "fedex"
+          ],
+          [
+            "box",
+            "carton",
+            "wrap",
+            "tape",
+            "padding",
+            "bubble wrap",
+            "cardboard",
+            "package"
+          ]
+        ],
+        "weight": 5
+      },
+      {
+        "all": [
+          [
+            "carton",
+            "cardboard box"
+          ],
+          [
+            "tape",
+            "padding",
+            "newspaper",
+            "gaps",
+            "fill*",
+            "protect"
+          ]
+        ],
+        "weight": 4
+      },
+      {
+        "all": [
+          [
+            "packing",
+            "sending",
+            "shipping",
+            "mailing"
+          ],
+          [
+            "crushed",
+            "small items",
+            "book",
+            "gift"
+          ]
+        ],
+        "weight": 4
+      }
+    ]
+  },
+  "bundle_task": {
+    "signals": [
+      {
+        "all": [
+          [
+            "cord",
+            "cable",
+            "charger",
+            "wire"
+          ],
+          [
+            "tidy",
+            "organize",
+            "bundle",
+            "velcro",
+            "tie",
+            "wrap",
+            "tangle*",
+            "knot*",
+            "coil",
+            "neat",
+            "clutter",
+            "strap"
+          ]
+        ],
+        "weight": 5
+      }
+    ]
+  },
+  "adhesive_task": {
+    "signals": [
+      {
+        "any": [
+          "velcro tape",
+          "sticky back",
+          "stick velcro",
+          "hook and loop tape",
+          "scratchy strip"
+        ],
+        "weight": 5
+      },
+      {
+        "all": [
+          [
+            "velcro"
+          ],
+          [
+            "strip",
+            "dots",
+            "hang",
+            "hanging",
+            "stick",
+            "peel",
+            "press",
+            "glue",
+            "adhesive",
+            "wall",
+            "tile",
+            "drywall",
+            "plaster",
+            "glass"
+          ]
+        ],
+        "weight": 5
+      },
+      {
+        "any": [
+          "velcro",
+          "hook and loop"
+        ],
+        "weight": 4
+      }
+    ]
+  },
+  "flood_coming": {
+    "signals": [
+      {
+        "any": [
+          "flood warning",
+          "flood watch",
+          "flash flood warning",
+          "flash flood watch",
+          "prepare for a flood",
+          "flood is coming",
+          "flooding is coming",
+          "before the flood",
+          "flood evacuation",
+          "river is rising",
+          "creek is rising",
+          "river rising",
+          "storm surge"
+        ],
+        "weight": 5
+      },
+      {
+        "all": [
+          [
+            "flood",
+            "flooding",
+            "flooded",
+            "floods",
+            "floodwater",
+            "flood water",
+            "flash flood"
+          ],
+          [
+            "coming",
+            "expected",
+            "forecast",
+            "warning",
+            "watch",
+            "evacuate",
+            "evacuation",
+            "prepare",
+            "get ready",
+            "before",
+            "tonight",
+            "tomorrow",
+            "ahead"
+          ]
+        ],
+        "weight": 4
+      },
+      {
+        "any": [
+          "evac notice",
+          "evac order",
+          "evacuation notice",
+          "evacuation order",
+          "told to evacuate",
+          "told to leave",
+          "telling people to leave",
+          "over the bank",
+          "if the water comes in",
+          "water comes in"
+        ],
+        "weight": 4
+      },
+      {
+        "all": [
+          [
+            "rain",
+            "creek",
+            "river",
+            "water"
+          ],
+          [
+            "water in the basement",
+            "climbing",
+            "rising fast",
+            "before it gets bad"
+          ]
+        ],
+        "weight": 4
+      }
+    ],
+    "unless": [
+      "after the flood",
+      "after a flood"
+    ]
+  },
+  "flood_return": {
+    "signals": [
+      {
+        "any": [
+          "go home after the flood",
+          "back home after a flood",
+          "return home after",
+          "returning home after",
+          "go back home after",
+          "back to the house after",
+          "safe to go back",
+          "safe to return",
+          "safe to go home",
+          "water went down",
+          "water has gone down",
+          "water receded",
+          "water has receded",
+          "flood receded",
+          "waters receded",
+          "after the flood went down"
+        ],
+        "weight": 5
+      },
+      {
+        "all": [
+          [
+            "go back",
+            "going back",
+            "return",
+            "returning",
+            "head back",
+            "heading back",
+            "back home",
+            "back in",
+            "back inside",
+            "go inside",
+            "walk in",
+            "enter"
+          ],
+          [
+            "flood",
+            "flooding",
+            "flooded",
+            "floods",
+            "floodwater",
+            "flood water",
+            "flash flood",
+            "evacuated",
+            "evacuation",
+            "water"
+          ]
+        ],
+        "weight": 4
+      },
+      {
+        "all": [
+          [
+            "back"
+          ],
+          [
+            "after the flood",
+            "after a flood",
+            "after getting out",
+            "after evacuating",
+            "after we evacuated"
+          ]
+        ],
+        "weight": 5
+      },
+      {
+        "all": [
+          [
+            "river",
+            "water",
+            "flood",
+            "road",
+            "street"
+          ],
+          [
+            "crested",
+            "went down",
+            "gone down",
+            "reopened"
+          ]
+        ],
+        "weight": 4
+      },
+      {
+        "all": [
+          [
+            "evacuated",
+            "evacuation"
+          ],
+          [
+            "go home",
+            "go back",
+            "can go",
+            "come back"
+          ]
+        ],
+        "weight": 5
+      }
+    ]
+  },
+  "flood_cleanup": {
+    "signals": [
+      {
+        "any": [
+          "clean up after a flood",
+          "flood cleanup",
+          "flood clean up",
+          "cleaning up after the flood",
+          "clean up the flood",
+          "clean flooded",
+          "flooded basement",
+          "basement flooded",
+          "basement flooding",
+          "house flooded",
+          "home flooded",
+          "flooded house",
+          "flooded home",
+          "flood damage",
+          "flood damaged",
+          "water damage from the flood",
+          "soaked carpet",
+          "wet drywall",
+          "soggy drywall",
+          "soaked drywall",
+          "wet carpet after",
+          "flooded apartment",
+          "flooded room",
+          "flooded garage"
+        ],
+        "weight": 5
+      },
+      {
+        "all": [
+          [
+            "flood",
+            "flooding",
+            "flooded",
+            "floods",
+            "floodwater",
+            "flood water",
+            "flash flood"
+          ],
+          [
+            "clean*",
+            "disinfect*",
+            "drywall",
+            "carpet",
+            "rug",
+            "furniture",
+            "mud",
+            "sludge",
+            "muck",
+            "rip out",
+            "tear out",
+            "throw away",
+            "salvage",
+            "dry out",
+            "bleach",
+            "soaked",
+            "ruined",
+            "wet"
+          ]
+        ],
+        "weight": 4
+      },
+      {
+        "all": [
+          [
+            "water came up",
+            "water got in",
+            "soaked",
+            "wet"
+          ],
+          [
+            "carpet",
+            "rug",
+            "drywall",
+            "baseboard*",
+            "hardwood",
+            "sofa",
+            "couch",
+            "recliner"
+          ]
+        ],
+        "weight": 4
+      }
+    ],
+    "unless": [
+      "food",
+      "dishes",
+      "canned",
+      "cans",
+      "pots",
+      "pans",
+      "silverware"
+    ]
+  },
+  "flood_well_septic": {
+    "signals": [
+      {
+        "any": [
+          "flooded well",
+          "well flooded",
+          "well was flooded",
+          "well got flooded",
+          "well got swamped",
+          "well is under water",
+          "well underwater",
+          "well under water",
+          "flooded septic",
+          "septic flooded",
+          "septic system flooded",
+          "septic after",
+          "septic is flooded",
+          "drain field",
+          "leach field",
+          "soil absorption field",
+          "well pump"
+        ],
+        "weight": 5
+      },
+      {
+        "all": [
+          [
+            "well",
+            "septic",
+            "sewage",
+            "leach",
+            "pump",
+            "cesspool"
+          ],
+          [
+            "flood",
+            "flooding",
+            "flooded",
+            "floods",
+            "floodwater",
+            "flood water",
+            "flash flood",
+            "underwater",
+            "under water",
+            "storm",
+            "submerged",
+            "swamped"
+          ]
+        ],
+        "weight": 4
+      },
+      {
+        "any": [
+          "septic"
+        ],
+        "weight": 4
+      },
+      {
+        "all": [
+          [
+            "private water",
+            "well water",
+            "water supply"
+          ],
+          [
+            "flood*"
+          ]
+        ],
+        "weight": 4
+      }
+    ],
+    "unless": [
+      "sump"
+    ]
+  },
+  "generator_safe": {
+    "signals": [
+      {
+        "any": [
+          "generator safety",
+          "run a generator",
+          "running a generator",
+          "use a generator",
+          "using a generator",
+          "portable generator",
+          "generator safely",
+          "my generator",
+          "the generator",
+          "our generator",
+          "generac",
+          "honda eu"
+        ],
+        "weight": 5
+      },
+      {
+        "all": [
+          [
+            "generator",
+            "genny",
+            "genset"
+          ],
+          [
+            "where",
+            "how far",
+            "feet",
+            "refuel",
+            "gas",
+            "extension cord",
+            "cord",
+            "rain",
+            "outside",
+            "porch",
+            "garage",
+            "plug",
+            "safe",
+            "carport",
+            "shed",
+            "run"
+          ]
+        ],
+        "weight": 4
+      },
+      {
+        "all": [
+          [
+            "fumes"
+          ],
+          [
+            "portable",
+            "generator",
+            "gas"
+          ]
+        ],
+        "weight": 4
+      },
+      {
+        "any": [
+          "the gen",
+          "my gen",
+          "genny"
+        ],
+        "weight": 4
+      }
+    ]
+  },
+  "co_alarms": {
+    "signals": [
+      {
+        "any": [
+          "co alarms",
+          "co detector",
+          "co detectors",
+          "carbon monoxide alarm",
+          "carbon monoxide detector",
+          "carbon monoxide detectors",
+          "carbon monoxide alarms",
+          "monoxide detector",
+          "monoxide alarm",
+          "where do i put a co",
+          "dryer vent",
+          "furnace vent",
+          "furnace flue",
+          "blocked vent",
+          "vent is blocked",
+          "clear the vents",
+          "chimney inspected",
+          "chimney checked",
+          "chimney cleaned",
+          "chimney swept",
+          "furnace serviced",
+          "carbon monoxide prevent",
+          "co alarm",
+          "carbon monoxide alarm",
+          "monoxide detector",
+          "co detector"
+        ],
+        "weight": 5
+      },
+      {
+        "all": [
+          [
+            "carbon monoxide",
+            "monoxide",
+            "co"
+          ],
+          [
+            "install",
+            "buy",
+            "replace",
+            "where",
+            "how many",
+            "how often",
+            "every level",
+            "battery",
+            "batteries",
+            "old",
+            "expire*",
+            "prevent*",
+            "check"
+          ]
+        ],
+        "weight": 4
+      },
+      {
+        "all": [
+          [
+            "co"
+          ],
+          [
+            "building up",
+            "build up",
+            "wood stove"
+          ]
+        ],
+        "weight": 4
+      }
+    ]
+  },
+  "winter_car_stuck": {
+    "signals": [
+      {
+        "any": [
+          "stuck in a snow",
+          "stuck in snow",
+          "stuck in the snow",
+          "snowed in on",
+          "stranded in snow",
+          "stranded in the snow",
+          "stranded in a blizzard",
+          "stuck in a blizzard",
+          "stuck in a winter storm",
+          "car in a snowbank",
+          "in a snow drift",
+          "in a snowdrift",
+          "in a snowbank",
+          "stranded in my car",
+          "stranded in the car",
+          "stuck in my car",
+          "stuck in the car",
+          "slid off the road",
+          "slid into a ditch",
+          "ditch in the snow"
+        ],
+        "weight": 5
+      },
+      {
+        "all": [
+          [
+            "car",
+            "truck",
+            "vehicle",
+            "suv",
+            "van",
+            "highway",
+            "interstate",
+            "ditch",
+            "shoulder",
+            "road"
+          ],
+          [
+            "stuck",
+            "stranded",
+            "stalled",
+            "slid",
+            "snowed in",
+            "spun out",
+            "cant move",
+            "cant get out",
+            "off the road",
+            "ran off",
+            "car died",
+            "broke down",
+            "broken down",
+            "tow",
+            "in a ditch"
+          ],
+          [
+            "snow",
+            "snowing",
+            "blizzard",
+            "winter",
+            "ice",
+            "icy",
+            "whiteout",
+            "storm",
+            "freezing",
+            "cold"
+          ]
+        ],
+        "weight": 5
+      }
+    ]
+  },
+  "winter_car_ready": {
+    "signals": [
+      {
+        "any": [
+          "winterize my car",
+          "winterize the car",
+          "winterize my truck",
+          "winterizing my car",
+          "winterize my vehicle",
+          "car ready for winter",
+          "get my car ready",
+          "prep my car for winter",
+          "winter car kit",
+          "car emergency kit",
+          "emergency kit for the car",
+          "emergency kit for my car",
+          "kit for my car",
+          "kit in my car",
+          "kit in the car",
+          "winter driving kit",
+          "what to keep in my car",
+          "what to keep in the car",
+          "keep in my trunk",
+          "keep in the trunk"
+        ],
+        "weight": 5
+      },
+      {
+        "all": [
+          [
+            "car",
+            "truck",
+            "suv",
+            "vehicle",
+            "trunk",
+            "van",
+            "pickup"
+          ],
+          [
+            "winter",
+            "winterize",
+            "snow season",
+            "first snow",
+            "cold season",
+            "cold snap",
+            "snow"
+          ],
+          [
+            "ready",
+            "prepare",
+            "prep*",
+            "check",
+            "kit",
+            "carry",
+            "keep",
+            "pack",
+            "wipers",
+            "coolant",
+            "antifreeze",
+            "battery",
+            "before",
+            "maintenance",
+            "set my car up",
+            "set up my car",
+            "set my"
+          ]
+        ],
+        "weight": 5
+      },
+      {
+        "all": [
+          [
+            "battery"
+          ],
+          [
+            "before the cold",
+            "cold hits",
+            "before winter"
+          ]
+        ],
+        "weight": 4
+      },
+      {
+        "any": [
+          "snow tire",
+          "winter tire"
+        ],
+        "weight": 4
+      },
+      {
+        "all": [
+          [
+            "winter",
+            "snow"
+          ],
+          [
+            "bag",
+            "kit"
+          ],
+          [
+            "car",
+            "truck",
+            "suv",
+            "trunk"
+          ]
+        ],
+        "weight": 4
+      },
+      {
+        "all": [
+          [
+            "keep",
+            "carry",
+            "pack"
+          ],
+          [
+            "in the car",
+            "in my car"
+          ],
+          [
+            "blanket*",
+            "shovel",
+            "snack*",
+            "freezing",
+            "winter",
+            "snow"
+          ]
+        ],
+        "weight": 4
+      }
+    ]
+  },
+  "tire_check": {
+    "signals": [
+      {
+        "any": [
+          "check my tires",
+          "check the tires",
+          "checking my tires",
+          "checking tires",
+          "penny test",
+          "tire tread",
+          "tread depth",
+          "tread on my tires",
+          "tire pressure",
+          "tires bald",
+          "bald tires",
+          "bald tire",
+          "worn tires",
+          "worn tire",
+          "psi for my tires",
+          "how much air",
+          "uneven tire",
+          "tires worn",
+          "tires wearing"
+        ],
+        "weight": 5
+      },
+      {
+        "all": [
+          [
+            "tire",
+            "tires"
+          ],
+          [
+            "tread",
+            "pressure",
+            "psi",
+            "air",
+            "inflate",
+            "worn",
+            "wear",
+            "bald",
+            "replace",
+            "check",
+            "penny",
+            "new"
+          ]
+        ],
+        "weight": 4
+      },
+      {
+        "any": [
+          "tread"
+        ],
+        "weight": 4
+      }
+    ],
+    "unless": [
+      "tire pressure light",
+      "tpms",
+      "flat tire",
+      "blowout",
+      "change a tire",
+      "changing a tire"
+    ]
+  },
+  "emergency_kit": {
+    "signals": [
+      {
+        "any": [
+          "emergency kit",
+          "supply kit",
+          "disaster kit",
+          "go bag",
+          "bug out bag",
+          "grab and go",
+          "emergency supplies",
+          "disaster supplies",
+          "survival kit",
+          "prepper list",
+          "72 hour kit",
+          "emergency bag",
+          "go kit",
+          "preparedness kit",
+          "hurricane season",
+          "emergency bin"
+        ],
+        "weight": 5
+      },
+      {
+        "all": [
+          [
+            "kit",
+            "supplies",
+            "stock up",
+            "stockpile",
+            "bag",
+            "checklist",
+            "list"
+          ],
+          [
+            "emergency",
+            "emergencies",
+            "disaster",
+            "hurricane",
+            "earthquake",
+            "prepared",
+            "prepping",
+            "preparedness",
+            "evacuate",
+            "evacuation",
+            "shtf",
+            "storm season"
+          ]
+        ],
+        "weight": 4
+      },
+      {
+        "all": [
+          [
+            "hurricane",
+            "storm season",
+            "earthquake"
+          ],
+          [
+            "on hand",
+            "what do i need",
+            "stock"
+          ]
+        ],
+        "weight": 4
+      },
+      {
+        "all": [
+          [
+            "stash",
+            "stock",
+            "bunch of stuff",
+            "supplies",
+            "list",
+            "box"
+          ],
+          [
+            "canned",
+            "survival",
+            "power goes out",
+            "non perishable",
+            "batteries",
+            "flashlight"
+          ]
+        ],
+        "weight": 4
+      },
+      {
+        "all": [
+          [
+            "supply box",
+            "supplies",
+            "supply"
+          ],
+          [
+            "emergencies",
+            "emergency",
+            "what should be in"
+          ]
+        ],
+        "weight": 4
+      }
+    ],
+    "unless": [
+      "car kit",
+      "my car",
+      "the car",
+      "my trunk",
+      "the trunk",
+      "first aid kit for my"
+    ]
+  },
+  "household_plan": {
+    "signals": [
+      {
+        "any": [
+          "emergency plan",
+          "family plan",
+          "household plan",
+          "disaster plan",
+          "family emergency",
+          "meeting place",
+          "meeting spot",
+          "communication plan",
+          "out of state contact",
+          "family contact",
+          "if we get separated",
+          "reunite",
+          "reconnect"
+        ],
+        "weight": 5
+      },
+      {
+        "all": [
+          [
+            "plan",
+            "planning",
+            "prepare",
+            "prepared",
+            "where to meet",
+            "how will we",
+            "what do we do"
+          ],
+          [
+            "family",
+            "household",
+            "kids",
+            "roommates",
+            "wife",
+            "husband",
+            "partner",
+            "everyone",
+            "parents"
+          ],
+          [
+            "disaster",
+            "emergency",
+            "emergencies",
+            "hurricane",
+            "earthquake",
+            "evacuate",
+            "evacuation",
+            "separated",
+            "tornado",
+            "wildfire"
+          ]
+        ],
+        "weight": 5
+      },
+      {
+        "all": [
+          [
+            "work",
+            "school"
+          ],
+          [
+            "get back together",
+            "find each other",
+            "meet up",
+            "reconnect"
+          ]
+        ],
+        "weight": 4
+      },
+      {
+        "any": [
+          "plan for her",
+          "plan for him",
+          "plan for them",
+          "real plan",
+          "where we meet",
+          "where do we meet",
+          "where to meet"
+        ],
+        "weight": 4
+      },
+      {
+        "all": [
+          [
+            "kids",
+            "children"
+          ],
+          [
+            "at school"
+          ],
+          [
+            "roads",
+            "emergency",
+            "disaster",
+            "shut",
+            "storm"
+          ]
+        ],
+        "weight": 4
+      }
+    ],
+    "unless": [
+      "fire escape",
+      "escape plan",
+      "fire drill"
+    ]
+  },
+  "utility_shutoff": {
+    "signals": [
+      {
+        "any": [
+          "shut off the gas",
+          "shut off gas",
+          "turn off the gas",
+          "gas shutoff",
+          "gas shut off",
+          "gas meter",
+          "water shutoff",
+          "water shut off",
+          "main water valve",
+          "main shutoff",
+          "main shut off",
+          "water main valve",
+          "shut off the water",
+          "shut off water",
+          "turn off the water",
+          "turn off water",
+          "shut off the electricity",
+          "shut off the power",
+          "shut off electricity",
+          "turn off the power",
+          "turn off the electricity",
+          "main breaker",
+          "breaker box",
+          "circuit box",
+          "electrical panel",
+          "fuse box",
+          "shutoff valve",
+          "shut off valve",
+          "shut off utilities",
+          "turn off utilities",
+          "shut off my utilities"
+        ],
+        "weight": 5
+      },
+      {
+        "all": [
+          [
+            "where",
+            "find",
+            "locate",
+            "learn",
+            "how do i",
+            "how to",
+            "teach",
+            "show",
+            "know"
+          ],
+          [
+            "shutoff",
+            "shut off",
+            "turn off",
+            "main valve",
+            "breaker",
+            "water main",
+            "gas valve",
+            "utilities"
+          ]
+        ],
+        "weight": 3
+      },
+      {
+        "all": [
+          [
+            "shut",
+            "turn"
+          ],
+          [
+            "supply off",
+            "gas off",
+            "off the gas"
+          ]
+        ],
+        "weight": 4
+      }
+    ]
+  },
+  "thunder_lightning": {
+    "signals": [
+      {
+        "any": [
+          "thunderstorm",
+          "thunder storm",
+          "lightning",
+          "thunder",
+          "severe storm warning",
+          "severe thunderstorm"
+        ],
+        "weight": 5
+      },
+      {
+        "all": [
+          [
+            "boat",
+            "lake",
+            "golf",
+            "field",
+            "hiking",
+            "camping",
+            "beach"
+          ],
+          [
+            "storm",
+            "sky went black",
+            "sky just went black",
+            "black clouds"
+          ]
+        ],
+        "weight": 4
+      }
+    ],
+    "unless": [
+      "thunder beat",
+      "oklahoma city thunder",
+      "okc thunder",
+      "thunder game",
+      "thunder roster"
+    ]
+  }
+}

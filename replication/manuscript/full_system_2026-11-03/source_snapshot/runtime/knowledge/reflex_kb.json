@@ -1,0 +1,62 @@
+{
+  "fluid_leak": {
+    "required_knowns": [
+      "fluid_type",
+      "pressure_level",
+      "temperature_level"
+    ],
+    "quick_guidance": [
+      "Do not open hot pressurized caps or radiators.",
+      "Stop using the affected system if safe. Confirm fluid, temperature, and pressure before considering any option.",
+      "Reflex does not select a repair; Core must check the confirmed conditions and available materials."
+    ],
+    "do_not_do": [
+      "Do not trust adhesive tape alone on hot surfaces.",
+      "Do not ignore steam, rising temperature, or spray development."
+    ],
+    "escalation_reasons": [
+      "thermal_margin_needs_confirmation",
+      "resource_match_needed"
+    ]
+  },
+  "mechanical_binding": {
+    "required_knowns": [],
+    "quick_guidance": [
+      "Do not force a binding mechanism with leverage you cannot control.",
+      "Identify what is bound and whether it carries load before applying any improvised tool."
+    ],
+    "do_not_do": [
+      "Do not use improvised tools on load-bearing or spring-loaded parts."
+    ],
+    "escalation_reasons": [
+      "load_requirement_needs_confirmation"
+    ]
+  },
+  "cold_exposure": {
+    "required_knowns": [],
+    "quick_guidance": [
+      "Layer dry insulation and block wind first; wet clothing loses most of its insulating value.",
+      "Move out of wind and rain before attempting anything else."
+    ],
+    "do_not_do": [
+      "Do not use alcohol to warm up.",
+      "Do not remove wet clothing in strong wind without shelter or cover."
+    ],
+    "escalation_reasons": [
+      "shelter_and_duration_needs_confirmation"
+    ]
+  },
+  "electrical": {
+    "required_knowns": [],
+    "quick_guidance": [
+      "Treat every unknown electrical system as live until proven de-energized.",
+      "Shut off the breaker if it can be done safely from a distance."
+    ],
+    "do_not_do": [
+      "Do not touch exposed conductors or attempt improvised electrical repairs."
+    ],
+    "escalation_reasons": [
+      "electrical_state_must_be_confirmed"
+    ]
+  }
+}

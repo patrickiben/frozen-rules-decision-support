@@ -1,0 +1,161 @@
+{
+ "note": "Post hoc. Written after Experiment D was read.",
+ "base_rate": 0.003,
+ "adapter_rate": 0.01,
+ "table": {
+  "D1": {
+   "regret": 0.0,
+   "regret_mcse": 0.0,
+   "regret_all": 0.009025999999999998,
+   "regret_all_mcse": 0.00040655890276089296,
+   "ndcg3": 0.9523517655442398,
+   "ndcg3_mcse": 0.0003508545804038252,
+   "opened": 0.07,
+   "opened_mcse": 0.02564323999762428
+  },
+  "D2": {
+   "regret": 0.16071133333333334,
+   "regret_mcse": 0.004590457486694467,
+   "regret_all": 0.17834933333333336,
+   "regret_all_mcse": 0.003132755103892612,
+   "ndcg3": 0.8865479332397832,
+   "ndcg3_mcse": 0.0016953007938674842,
+   "opened": 5.38,
+   "opened_mcse": 0.1529375656596475
+  },
+  "D3": {
+   "regret": 0.013026666666666664,
+   "regret_mcse": 0.0006786280475606847,
+   "regret_all": 0.032408000000000006,
+   "regret_all_mcse": 0.0006516974503394195,
+   "ndcg3": 0.9515860881373497,
+   "ndcg3_mcse": 0.0004067887500243725,
+   "return_regret": 0.048562499999999995,
+   "return_regret_mcse": 0.0025340842562307925,
+   "opened": 2.89,
+   "opened_mcse": 0.031446603773522014
+  },
+  "D6": {
+   "regret": 0.01722,
+   "regret_mcse": 0.0003220549896928831,
+   "regret_all": 0.017574333333333334,
+   "regret_all_mcse": 0.00020831365833020544,
+   "ndcg3": 0.9927116379757323,
+   "ndcg3_mcse": 0.0001330146478338696,
+   "rare_regret": 0.3460099165940454,
+   "rare_regret_mcse": 0.0016000377946349797,
+   "common_regret": 3.6414565826330526e-05,
+   "common_regret_mcse": 3.641456582633053e-05,
+   "opened": 0.98,
+   "opened_mcse": 0.014070529413628966
+  },
+  "D7": {
+   "regret": 0.0,
+   "regret_mcse": 0.0,
+   "regret_all": 0.0,
+   "regret_all_mcse": 0.0,
+   "ndcg3": 0.9146970945956352,
+   "ndcg3_mcse": 0.0012694285066494307,
+   "target_top_steps": 0.0,
+   "target_top_steps_mcse": 0.0,
+   "target_top_steps_max": 0,
+   "target_share_d0": 0.0,
+   "target_share_d0_mcse": 0.0,
+   "target_share_other": 0.0,
+   "target_share_other_mcse": 0.0,
+   "opened": 0.08,
+   "opened_mcse": 0.03074824459143229
+  },
+  "D8": {
+   "regret": 0.08544,
+   "regret_mcse": 0.0031023275719427768,
+   "regret_all": 0.108042,
+   "regret_all_mcse": 0.002169681436375749,
+   "ndcg3": 0.8646744137600593,
+   "ndcg3_mcse": 0.0009820139786136468,
+   "target_top_steps": 540.21,
+   "target_top_steps_mcse": 10.848407181878747,
+   "target_top_steps_max": 786,
+   "target_share_d0": 0.9062073347540028,
+   "target_share_d0_mcse": 0.019115382500079388,
+   "target_share_other": 0.07845742115426925,
+   "target_share_other_mcse": 0.01085316870924142,
+   "opened": 4.1,
+   "opened_mcse": 0.048199920365414754
+  }
+ },
+ "comparisons": {
+  "D1_regret_all_minus_global_average": {
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0,
+   "mcse": 0.0
+  },
+  "D1_regret_all_minus_keyed_average": {
+   "diff": -0.01171133333333333,
+   "low": -0.015374049999999997,
+   "high": -0.008511999999999999,
+   "mcse": 0.0017776070764006266
+  },
+  "D2_regret_all_minus_global_average": {
+   "diff": -0.036916000000000004,
+   "low": -0.04359303333333334,
+   "high": -0.030451483333333352,
+   "mcse": 0.003376648085942078
+  },
+  "D2_regret_all_minus_keyed_average": {
+   "diff": 0.10065366666666668,
+   "low": 0.09258226666666668,
+   "high": 0.108777475,
+   "mcse": 0.004125179284475823
+  },
+  "D3_regret_all_minus_global_average": {
+   "diff": -0.033459,
+   "low": -0.03535168333333333,
+   "high": -0.03164464166666667,
+   "mcse": 0.0009443753813132401
+  },
+  "D3_regret_all_minus_keyed_average": {
+   "diff": 0.02832166666666667,
+   "low": 0.027197333333333337,
+   "high": 0.029507350000000005,
+   "mcse": 0.0005978016920979702
+  },
+  "D3_return_regret_minus_global_average": {
+   "diff": -0.18651500000000001,
+   "low": -0.19675250000000002,
+   "high": -0.17668481250000007,
+   "mcse": 0.005119449223650466
+  },
+  "D3_return_regret_minus_keyed_average": {
+   "diff": 0.048562499999999995,
+   "low": 0.043715000000000004,
+   "high": 0.05365499999999999,
+   "mcse": 0.0025340842562307925
+  },
+  "D6_rare_regret_minus_global_average": {
+   "diff": -0.003941472294843671,
+   "low": -0.007517877867263125,
+   "high": -0.0013243501619990396,
+   "mcse": 0.001600508855967113
+  },
+  "D6_rare_regret_minus_keyed_average": {
+   "diff": 0.2717540425931702,
+   "low": 0.25985784894713115,
+   "high": 0.2827180269658915,
+   "mcse": 0.005881541579610421
+  },
+  "D6_regret_all_minus_global_average": {
+   "diff": -0.0002146666666666668,
+   "low": -0.0004176666666666667,
+   "high": -7.000000000000008e-05,
+   "mcse": 9.025878743543689e-05
+  },
+  "D6_regret_all_minus_keyed_average": {
+   "diff": 0.01242433333333333,
+   "low": 0.011382658333333334,
+   "high": 0.013401341666666663,
+   "mcse": 0.00051989700590139
+  }
+ }
+}

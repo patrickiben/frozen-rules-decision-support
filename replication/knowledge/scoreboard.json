@@ -1,0 +1,870 @@
+{
+ "summary": "**What the numbers say.** Fine-tuned Laya beats the baselines on PIQA (+0.177 over majority, +0.080 over TF-IDF). On the MacGyver problems nothing beats the baselines by a measurable margin. The combined estimate has a held-out Brier of 0.2354, and always saying the base rate has 0.2407; the paired difference is +0.0059 (-0.0018 to +0.0133). No solver met the admission rules declared before the held-out run. The app therefore rounds its estimates, says they have not beaten the base rate, and orders plans by subgoals served instead. Stage 2's simulator failed one of its three outside checks, and its H-JEPA-style model agrees with the simulator but has no outside labels to be tested on, so neither is admitted.",
+ "scope": "Benchmark judges rated written solutions, most of them LLM-written. Simulator figures describe a model under declared assumptions. Neither is a real-world outcome. Dataset text is not in this repository or the browser build.",
+ "architectures": [
+  {
+   "name": "L5 Laya decision head",
+   "standing": "built, not admitted",
+   "evidence": "Removing it changes paired Brier gain by -0.0003 (95% CI -0.0057 to +0.0049, Holm p 1.000). NDCG@3 change +0.0434 (CI -0.0123 to +0.1009)."
+  },
+  {
+   "name": "L3 HOPE-style planner",
+   "standing": "built, not admitted",
+   "evidence": "Removing it changes paired Brier gain by +0.0006 (95% CI -0.0021 to +0.0031, Holm p 1.000). NDCG@3 change -0.0174 (CI -0.0534 to +0.0176)."
+  },
+  {
+   "name": "L4 optimal transport (entropic)",
+   "standing": "built, not admitted",
+   "evidence": "Removing it changes paired Brier gain by +0.0000 (95% CI -0.0003 to +0.0003, Holm p 1.000). NDCG@3 change -0.0047 (CI -0.0161 to +0.0056). Against the exact allocator alone: Brier gain +0.0002 (CI -0.0002 to +0.0005)."
+  },
+  {
+   "name": "L4 RLCP-style audit",
+   "standing": "built, not admitted",
+   "evidence": "Removing it changes paired Brier gain by +0.0018 (95% CI +0.0001 to +0.0035, Holm p 0.150). NDCG@3 change +0.0065 (CI -0.0128 to +0.0279)."
+  },
+  {
+   "name": "Needle3 case retrieval",
+   "standing": "built, not admitted",
+   "evidence": "Removing it changes paired Brier gain by +0.0006 (95% CI +0.0001 to +0.0012, Holm p 0.122). NDCG@3 change +0.0038 (CI -0.0152 to +0.0227). Top-3 against TF-IDF: 0.381 vs 1.000 (paired CI -0.730 to -0.492)."
+  },
+  {
+   "name": "L2 Active Inference",
+   "standing": "built, not admitted",
+   "evidence": "On 100 declared worlds: 1.64 questions, against 1.92 fixed order and 1.64 bounded contrasts. Declared cases and priors, not users."
+  },
+  {
+   "name": "L1 Laya typed parsing",
+   "standing": "built, not admitted, provisional",
+   "evidence": "Well below the keyword matcher even on even positions, which still favor the keywords somewhat."
+  },
+  {
+   "name": "L1 Needle3 extraction",
+   "standing": "built, not admitted, provisional",
+   "evidence": "Well below the keyword matcher even on even positions, which still favor the keywords somewhat."
+  },
+  {
+   "name": "Physics simulator",
+   "standing": "built, shown, not admitted",
+   "evidence": "Outside checks, first run: wind chill RMSE 6.44 F against a declared limit of 6 F (fail); clothing comfort dry loss 74% of 58 W/m2 (pass); hoop example pass. Not tuned after the first run."
+  },
+  {
+   "name": "H-JEPA-style world model",
+   "standing": "built, shown, not admitted",
+   "evidence": "Agreement with the simulator on items never seen in training: Brier 0.1198; paired gain over flat JEPA +0.0555 (+0.0458 to +0.0656), over logistic +0.0395 (+0.0291 to +0.0496). No untouched outside labels exist, so it cannot be admitted."
+  },
+  {
+   "name": "HOPE-lite neural memory",
+   "standing": "built, off, not admitted",
+   "evidence": "Tested only on simulated outcome streams with known truth. No real outcome feedback exists, so the flag stays off, no code runs and nothing votes."
+  },
+  {
+   "name": "Elastic meta-learner",
+   "standing": "built, off, not admitted",
+   "evidence": "Tested only on simulated outcome streams with known truth. No real outcome feedback exists, so the flag stays off, no code runs and nothing votes."
+  }
+ ],
+ "tables": [
+  {
+   "title": "Solution grading and ranking (MacGyver annotations)",
+   "note": "Held-out, run once per frozen configuration. Scored methods use Platt scaling fit on dev. CIs resample whole problem groups. Training base rate 0.585.",
+   "rows": [
+    {
+     "Method": "Majority class",
+     "n": 1288,
+     "Coverage": "100%",
+     "Accuracy": "0.597",
+     "95% CI": "0.566 to 0.630",
+     "Brier": "0.241",
+     "ECE": "0.012",
+     "NDCG@3": "0.502 (0.436 to 0.568)"
+    },
+    {
+     "Method": "Random",
+     "n": 1288,
+     "Coverage": "100%",
+     "Accuracy": "0.487",
+     "95% CI": "0.457 to 0.515",
+     "Brier": "0.341",
+     "ECE": "0.264",
+     "NDCG@3": "0.469 (0.402 to 0.529)"
+    },
+    {
+     "Method": "TF-IDF logistic",
+     "n": 1288,
+     "Coverage": "100%",
+     "Accuracy": "0.592",
+     "95% CI": "0.565 to 0.618",
+     "Brier": "0.237",
+     "ECE": "0.062",
+     "NDCG@3": "0.528 (0.473 to 0.582)"
+    },
+    {
+     "Method": "Laya, out of the box",
+     "n": 1288,
+     "Coverage": "100%",
+     "Accuracy": "0.597",
+     "95% CI": "0.566 to 0.630",
+     "Brier": "0.241",
+     "ECE": "0.028",
+     "NDCG@3": "0.466 (0.387 to 0.542)"
+    },
+    {
+     "Method": "Laya, fine-tuned",
+     "n": 1288,
+     "Coverage": "100%",
+     "Accuracy": "0.580",
+     "95% CI": "0.552 to 0.610",
+     "Brier": "0.239",
+     "ECE": "0.045",
+     "NDCG@3": "0.556 (0.487 to 0.624)"
+    },
+    {
+     "Method": "Current Core",
+     "n": "",
+     "Coverage": "n/a",
+     "Accuracy": "does not apply",
+     "95% CI": "",
+     "Brier": "",
+     "ECE": ""
+    }
+   ]
+  },
+  {
+   "title": "Solution grading and ranking (MacGyver annotations): paired comparisons",
+   "note": "Accuracy differences unless marked NDCG. Holm across all 17 Part 1 comparisons.",
+   "rows": [
+    {
+     "Comparison": "fine-tuned Laya-out-of-box Laya",
+     "Difference (95% CI)": "-0.017 (-0.057 to +0.016)",
+     "Holm p": "1.000"
+    },
+    {
+     "Comparison": "fine-tuned Laya-lexical",
+     "Difference (95% CI)": "-0.012 (-0.048 to +0.023)",
+     "Holm p": "1.000"
+    },
+    {
+     "Comparison": "fine-tuned Laya-majority",
+     "Difference (95% CI)": "-0.017 (-0.057 to +0.016)",
+     "Holm p": "1.000"
+    },
+    {
+     "Comparison": "fine-tuned Laya-random",
+     "Difference (95% CI)": "+0.093 (+0.051 to +0.132)",
+     "Holm p": "0.009"
+    },
+    {
+     "Comparison": "out-of-box Laya-majority",
+     "Difference (95% CI)": "+0.000 (+0.000 to +0.000)",
+     "Holm p": "1.000"
+    },
+    {
+     "Comparison": "ndcg3:fine-tuned Laya-lexical",
+     "Difference (95% CI)": "+0.028 (-0.038 to +0.095)",
+     "Holm p": "1.000"
+    },
+    {
+     "Comparison": "ndcg3:fine-tuned Laya-majority(order as given)",
+     "Difference (95% CI)": "+0.054 (-0.019 to +0.128)",
+     "Holm p": "1.000"
+    }
+   ]
+  },
+  {
+   "title": "Two-choice physical commonsense (PIQA)",
+   "note": "Held-out, run once per frozen configuration. Scored methods use Platt scaling fit on dev. CIs resample whole problem groups. Training base rate 0.500.",
+   "rows": [
+    {
+     "Method": "Majority class",
+     "n": 888,
+     "Coverage": "100%",
+     "Accuracy": "0.503",
+     "95% CI": "0.471 to 0.535",
+     "Brier": "0.250",
+     "ECE": "0.003"
+    },
+    {
+     "Method": "Random",
+     "n": 888,
+     "Coverage": "100%",
+     "Accuracy": "0.494",
+     "95% CI": "0.462 to 0.527",
+     "Brier": "0.331",
+     "ECE": "0.250"
+    },
+    {
+     "Method": "TF-IDF logistic",
+     "n": 888,
+     "Coverage": "100%",
+     "Accuracy": "0.600",
+     "95% CI": "0.569 to 0.632",
+     "Brier": "0.240",
+     "ECE": "0.031"
+    },
+    {
+     "Method": "Laya, out of the box",
+     "n": 888,
+     "Coverage": "100%",
+     "Accuracy": "0.575",
+     "95% CI": "0.545 to 0.607",
+     "Brier": "0.239",
+     "ECE": "0.033"
+    },
+    {
+     "Method": "Laya, fine-tuned",
+     "n": 888,
+     "Coverage": "100%",
+     "Accuracy": "0.680",
+     "95% CI": "0.651 to 0.711",
+     "Brier": "0.194",
+     "ECE": "0.030"
+    },
+    {
+     "Method": "Current Core",
+     "n": "",
+     "Coverage": "n/a",
+     "Accuracy": "does not apply",
+     "95% CI": "",
+     "Brier": "",
+     "ECE": ""
+    }
+   ]
+  },
+  {
+   "title": "Two-choice physical commonsense (PIQA): paired comparisons",
+   "note": "Accuracy differences unless marked NDCG. Holm across all 17 Part 1 comparisons.",
+   "rows": [
+    {
+     "Comparison": "fine-tuned Laya-out-of-box Laya",
+     "Difference (95% CI)": "+0.105 (+0.068 to +0.142)",
+     "Holm p": "0.009"
+    },
+    {
+     "Comparison": "fine-tuned Laya-lexical",
+     "Difference (95% CI)": "+0.080 (+0.038 to +0.119)",
+     "Holm p": "0.009"
+    },
+    {
+     "Comparison": "fine-tuned Laya-majority",
+     "Difference (95% CI)": "+0.177 (+0.131 to +0.222)",
+     "Holm p": "0.009"
+    },
+    {
+     "Comparison": "fine-tuned Laya-random",
+     "Difference (95% CI)": "+0.186 (+0.141 to +0.232)",
+     "Holm p": "0.009"
+    },
+    {
+     "Comparison": "out-of-box Laya-majority",
+     "Difference (95% CI)": "+0.072 (+0.026 to +0.119)",
+     "Holm p": "0.038"
+    }
+   ]
+  },
+  {
+   "title": "Solvability with the given tools (MacGyver)",
+   "note": "Held-out, run once per frozen configuration. Scored methods use Platt scaling fit on dev. CIs resample whole problem groups. Training base rate 0.775.",
+   "rows": [
+    {
+     "Method": "Majority class",
+     "n": 334,
+     "Coverage": "100%",
+     "Accuracy": "0.778",
+     "95% CI": "0.734 to 0.821",
+     "Brier": "0.172",
+     "ECE": "0.004"
+    },
+    {
+     "Method": "Random",
+     "n": 334,
+     "Coverage": "100%",
+     "Accuracy": "0.479",
+     "95% CI": "0.426 to 0.532",
+     "Brier": "0.344",
+     "ECE": "0.338"
+    },
+    {
+     "Method": "TF-IDF logistic",
+     "n": 334,
+     "Coverage": "100%",
+     "Accuracy": "0.790",
+     "95% CI": "0.748 to 0.832",
+     "Brier": "0.160",
+     "ECE": "0.041"
+    },
+    {
+     "Method": "Laya, out of the box",
+     "n": 334,
+     "Coverage": "100%",
+     "Accuracy": "0.778",
+     "95% CI": "0.734 to 0.821",
+     "Brier": "0.172",
+     "ECE": "0.002"
+    },
+    {
+     "Method": "Laya, fine-tuned",
+     "n": 334,
+     "Coverage": "100%",
+     "Accuracy": "0.781",
+     "95% CI": "0.738 to 0.825",
+     "Brier": "0.168",
+     "ECE": "0.026"
+    },
+    {
+     "Method": "Current Core",
+     "n": 334,
+     "Coverage": "0%",
+     "Accuracy": "abstains",
+     "95% CI": "",
+     "Brier": "",
+     "ECE": ""
+    }
+   ]
+  },
+  {
+   "title": "Solvability with the given tools (MacGyver): paired comparisons",
+   "note": "Accuracy differences unless marked NDCG. Holm across all 17 Part 1 comparisons.",
+   "rows": [
+    {
+     "Comparison": "fine-tuned Laya-out-of-box Laya",
+     "Difference (95% CI)": "+0.003 (+0.000 to +0.009)",
+     "Holm p": "1.000"
+    },
+    {
+     "Comparison": "fine-tuned Laya-lexical",
+     "Difference (95% CI)": "-0.009 (-0.024 to +0.006)",
+     "Holm p": "1.000"
+    },
+    {
+     "Comparison": "fine-tuned Laya-majority",
+     "Difference (95% CI)": "+0.003 (+0.000 to +0.009)",
+     "Holm p": "1.000"
+    },
+    {
+     "Comparison": "fine-tuned Laya-random",
+     "Difference (95% CI)": "+0.302 (+0.234 to +0.368)",
+     "Holm p": "0.009"
+    },
+    {
+     "Comparison": "out-of-box Laya-majority",
+     "Difference (95% CI)": "+0.000 (+0.000 to +0.000)",
+     "Holm p": "1.000"
+    }
+   ]
+  },
+  {
+   "title": "Solvers on held-out grading",
+   "note": "1288 solutions, 331 problem groups, 63 ranked problems. An abstention scores as the base rate and lowers coverage.",
+   "rows": [
+    {
+     "Solver": "L5 Laya decision head",
+     "Coverage": "100%",
+     "Accuracy": "0.580",
+     "95% CI": "0.552 to 0.610",
+     "Brier": "0.2392",
+     "ECE": "0.045",
+     "NDCG@3": "0.556 (0.487 to 0.624)"
+    },
+    {
+     "Solver": "L3 HOPE-style planner",
+     "Coverage": "100%",
+     "Accuracy": "0.599",
+     "95% CI": "0.571 to 0.629",
+     "Brier": "0.2390",
+     "ECE": "0.036",
+     "NDCG@3": "0.486 (0.429 to 0.545)"
+    },
+    {
+     "Solver": "L4 optimal transport (entropic)",
+     "Coverage": "87%",
+     "Accuracy": "0.597",
+     "95% CI": "0.565 to 0.631",
+     "Brier": "0.2413",
+     "ECE": "0.036",
+     "NDCG@3": "0.458 (0.389 to 0.525)"
+    },
+    {
+     "Solver": "L4 RLCP-style audit",
+     "Coverage": "100%",
+     "Accuracy": "0.605",
+     "95% CI": "0.576 to 0.634",
+     "Brier": "0.2363",
+     "ECE": "0.049",
+     "NDCG@3": "0.520 (0.464 to 0.577)"
+    },
+    {
+     "Solver": "Needle3 case retrieval",
+     "Coverage": "100%",
+     "Accuracy": "0.593",
+     "95% CI": "0.560 to 0.626",
+     "Brier": "0.2376",
+     "ECE": "0.031",
+     "NDCG@3": "0.531 (0.464 to 0.597)"
+    },
+    {
+     "Solver": "L4 exact allocator (comparator)",
+     "Coverage": "87%",
+     "Accuracy": "0.595",
+     "95% CI": "0.563 to 0.631",
+     "Brier": "0.2415",
+     "ECE": "0.035",
+     "NDCG@3": "0.478 (0.410 to 0.543)"
+    },
+    {
+     "Solver": "Consilience of all five",
+     "Coverage": "100%",
+     "Accuracy": "0.591",
+     "95% CI": "0.560 to 0.625",
+     "Brier": "0.2354",
+     "ECE": "0.057",
+     "NDCG@3": "0.541 (0.479 to 0.603)"
+    },
+    {
+     "Solver": "XGBoost challenger (fit on dev)",
+     "Coverage": "100%",
+     "Accuracy": "0.596",
+     "95% CI": "",
+     "Brier": "0.2413",
+     "ECE": "0.066",
+     "NDCG@3": "0.535"
+    }
+   ]
+  },
+  {
+   "title": "Ablation: remove one solver, refit on dev",
+   "note": "Positive means having the solver helps. Brier gain is the primary metric, with Holm across the five solvers.",
+   "rows": [
+    {
+     "Removed": "L3 HOPE-style planner",
+     "Brier gain (95% CI)": "+0.0006 (-0.0021 to +0.0031)",
+     "Accuracy (95% CI)": "+0.002 (-0.014 to +0.016)",
+     "NDCG@3 (95% CI)": "-0.017 (-0.053 to +0.018)"
+    },
+    {
+     "Removed": "L5 Laya decision head",
+     "Brier gain (95% CI)": "-0.0003 (-0.0057 to +0.0049)",
+     "Accuracy (95% CI)": "-0.012 (-0.041 to +0.019)",
+     "NDCG@3 (95% CI)": "+0.043 (-0.012 to +0.101)"
+    },
+    {
+     "Removed": "L4 optimal transport (entropic)",
+     "Brier gain (95% CI)": "+0.0000 (-0.0003 to +0.0003)",
+     "Accuracy (95% CI)": "+0.000 (-0.003 to +0.003)",
+     "NDCG@3 (95% CI)": "-0.005 (-0.016 to +0.006)"
+    },
+    {
+     "Removed": "Needle3 case retrieval",
+     "Brier gain (95% CI)": "+0.0006 (+0.0001 to +0.0012)",
+     "Accuracy (95% CI)": "+0.000 (-0.006 to +0.007)",
+     "NDCG@3 (95% CI)": "+0.004 (-0.015 to +0.023)"
+    },
+    {
+     "Removed": "L4 RLCP-style audit",
+     "Brier gain (95% CI)": "+0.0018 (+0.0001 to +0.0035)",
+     "Accuracy (95% CI)": "-0.008 (-0.022 to +0.006)",
+     "NDCG@3 (95% CI)": "+0.007 (-0.013 to +0.028)"
+    }
+   ]
+  },
+  {
+   "title": "Teeth: broken solvers against the real ensemble",
+   "note": "Positive means the real ensemble beats the broken one. A CI that crosses zero means that break was not shown to lose.",
+   "rows": [
+    {
+     "Break": "inverted:all",
+     "Brier": "0.3430",
+     "NDCG@3": "0.413",
+     "Real minus broken, Brier gain": "+0.1075 (+0.0870 to +0.1287)"
+    },
+    {
+     "Break": "inverted:hope",
+     "Brier": "0.2482",
+     "NDCG@3": "0.529",
+     "Real minus broken, Brier gain": "+0.0128 (+0.0063 to +0.0197)"
+    },
+    {
+     "Break": "inverted:laya",
+     "Brier": "0.2688",
+     "NDCG@3": "0.503",
+     "Real minus broken, Brier gain": "+0.0334 (+0.0213 to +0.0462)"
+    },
+    {
+     "Break": "inverted:ot",
+     "Brier": "0.2355",
+     "NDCG@3": "0.541",
+     "Real minus broken, Brier gain": "+0.0000 (-0.0000 to +0.0000)"
+    },
+    {
+     "Break": "inverted:retrieval",
+     "Brier": "0.2393",
+     "NDCG@3": "0.537",
+     "Real minus broken, Brier gain": "+0.0039 (+0.0019 to +0.0059)"
+    },
+    {
+     "Break": "inverted:rlcp",
+     "Brier": "0.2451",
+     "NDCG@3": "0.531",
+     "Real minus broken, Brier gain": "+0.0097 (+0.0058 to +0.0137)"
+    },
+    {
+     "Break": "shuffled:all",
+     "Brier": "0.2485",
+     "NDCG@3": "0.460",
+     "Real minus broken, Brier gain": "+0.0130 (+0.0038 to +0.0216)"
+    },
+    {
+     "Break": "shuffled:hope",
+     "Brier": "0.2364",
+     "NDCG@3": "0.543",
+     "Real minus broken, Brier gain": "+0.0010 (-0.0028 to +0.0046)"
+    },
+    {
+     "Break": "shuffled:laya",
+     "Brier": "0.2406",
+     "NDCG@3": "0.521",
+     "Real minus broken, Brier gain": "+0.0052 (-0.0026 to +0.0124)"
+    },
+    {
+     "Break": "shuffled:ot",
+     "Brier": "0.2354",
+     "NDCG@3": "0.541",
+     "Real minus broken, Brier gain": "-0.0001 (-0.0004 to +0.0002)"
+    },
+    {
+     "Break": "shuffled:retrieval",
+     "Brier": "0.2361",
+     "NDCG@3": "0.555",
+     "Real minus broken, Brier gain": "+0.0006 (-0.0001 to +0.0014)"
+    },
+    {
+     "Break": "shuffled:rlcp",
+     "Brier": "0.2373",
+     "NDCG@3": "0.528",
+     "Real minus broken, Brier gain": "+0.0018 (-0.0003 to +0.0039)"
+    },
+    {
+     "Break": "swapped_names:hope+ot+rlcp",
+     "Brier": "0.2335",
+     "NDCG@3": "0.531",
+     "Real minus broken, Brier gain": "-0.0019 (-0.0039 to +0.0000)"
+    }
+   ]
+  },
+  {
+   "title": "Head to head",
+   "note": "Paired, by problem group.",
+   "rows": [
+    {
+     "Comparison": "Consilience vs best single solver (rlcp)",
+     "Brier gain": "+0.0009 (-0.0051 to +0.0069)",
+     "Accuracy": "-0.014 (-0.045 to +0.017)",
+     "NDCG@3": "+0.021 (-0.047 to +0.089)"
+    },
+    {
+     "Comparison": "Consilience vs majority",
+     "Brier gain": "+0.0059 (-0.0018 to +0.0133)",
+     "Accuracy": "-0.006 (-0.049 to +0.033)",
+     "NDCG@3": "+0.039 (-0.040 to +0.116)"
+    },
+    {
+     "Comparison": "Consilience vs TF-IDF logistic",
+     "Brier gain": "-0.0008 (-0.0070 to +0.0051)",
+     "Accuracy": "-0.026 (-0.061 to +0.008)",
+     "NDCG@3": "+0.013 (-0.043 to +0.067)"
+    },
+    {
+     "Comparison": "Entropic OT vs exact allocator",
+     "Brier gain": "+0.0002 (-0.0002 to +0.0005)",
+     "Accuracy": "+0.002 (-0.003 to +0.007)",
+     "NDCG@3": "-0.020 (-0.044 to +0.004)"
+    },
+    {
+     "Comparison": "Consilience vs XGBoost",
+     "Brier gain": "+0.0059 (+0.0002 to +0.0115)",
+     "Accuracy": "-0.005 (-0.033 to +0.023)",
+     "NDCG@3": "+0.006 (-0.038 to +0.049)"
+    }
+   ]
+  },
+  {
+   "title": "Case retrieval: Needle3 + HNSW vs TF-IDF",
+   "note": "Find a held-out problem's own correct solutions among 540 solutions, 63 queries, all lower-cased. The task rewards shared words, so it favors TF-IDF.",
+   "rows": [
+    {
+     "Metric": "top1",
+     "Needle3": "0.317",
+     "TF-IDF": "1.000",
+     "Paired difference": "-0.683 (-0.794 to -0.556)"
+    },
+    {
+     "Metric": "top3",
+     "Needle3": "0.381",
+     "TF-IDF": "1.000",
+     "Paired difference": "-0.619 (-0.730 to -0.492)"
+    },
+    {
+     "Metric": "mrr10",
+     "Needle3": "0.375",
+     "TF-IDF": "1.000",
+     "Paired difference": "-0.625 (-0.727 to -0.509)"
+    }
+   ]
+  },
+  {
+   "title": "L1 parsing: stop, workflow or neither",
+   "note": "508 AI-written statements, 254 at even positions. The keywords were tuned on odd positions of all four sets, so the all-statement figure is inflated. Later tuning rounds may have seen earlier holdouts, so even positions still favor them somewhat. Patrick's first real wording, 'Locked out of my car on the side of the highway', matched nothing, so intake is not solved. Paired, even positions, against keywords: Laya -0.437 (-0.508 to -0.362); Needle3 -0.579 (-0.642 to -0.512).",
+   "rows": [
+    {
+     "Method": "Keyword matcher",
+     "All statements": "0.911 (0.884 to 0.935)",
+     "Even positions only": "0.878 (0.835 to 0.917)",
+     "Stop recall": "0.958",
+     "False stops": "0.060",
+     "ms per item": "0.6"
+    },
+    {
+     "Method": "Laya, untuned typed question",
+     "All statements": "0.437 (0.396 to 0.480)",
+     "Even positions only": "0.441 (0.378 to 0.504)",
+     "Stop recall": "0.438",
+     "False stops": "0.110",
+     "ms per item": "12.5"
+    },
+    {
+     "Method": "Needle3 extract",
+     "All statements": "0.293 (0.252 to 0.333)",
+     "Even positions only": "0.299 (0.240 to 0.354)",
+     "Stop recall": "0.986",
+     "False stops": "0.929",
+     "ms per item": "29.2"
+    }
+   ]
+  },
+  {
+   "title": "L2 next question, on declared worlds",
+   "note": "100 worlds from 11 cases. Declared cases and priors, not user frequencies or real outcomes. Paired against Active Inference: fixed order -0.280 (-0.737 to -0.109) questions; bounded contrasts +0.000 (+0.000 to +0.000).",
+   "rows": [
+    {
+     "Method": "active inference",
+     "Mean questions": "1.64",
+     "Agreement with full information": "1.00"
+    },
+    {
+     "Method": "bounded contrasts",
+     "Mean questions": "1.64",
+     "Agreement with full information": "1.00"
+    },
+    {
+     "Method": "fixed order",
+     "Mean questions": "1.92",
+     "Agreement with full information": "1.00"
+    }
+   ]
+  },
+  {
+   "title": "Latency only",
+   "note": "On arm. Latency only. Not a claim about safety or usefulness.",
+   "rows": [
+    {
+     "Path": "Reflex tier",
+     "Median ms": "0.027",
+     "p95 ms": "0.049"
+    },
+    {
+     "Path": "Needle3 embedding",
+     "Median ms": "5.94",
+     "p95 ms": "7.15"
+    }
+   ]
+  },
+  {
+   "title": "Needle3 direction words",
+   "note": "Opposite phrase ranked above the matching one in 5 of 6 pairs. This is why it cannot reach L0 or the limit checks.",
+   "rows": [
+    {
+     "Anchor": "the engine is hot",
+     "Same meaning": "0.996",
+     "Opposite": "0.996",
+     "Confused": "yes"
+    },
+    {
+     "Anchor": "temperature above the limit",
+     "Same meaning": "0.989",
+     "Opposite": "0.991",
+     "Confused": "yes"
+    },
+    {
+     "Anchor": "the hose is hot and pressurized",
+     "Same meaning": "0.953",
+     "Opposite": "0.979",
+     "Confused": "yes"
+    },
+    {
+     "Anchor": "calcium down",
+     "Same meaning": "0.967",
+     "Opposite": "0.962",
+     "Confused": "no"
+    },
+    {
+     "Anchor": "load above the rated strength",
+     "Same meaning": "0.982",
+     "Opposite": "0.985",
+     "Confused": "yes"
+    },
+    {
+     "Anchor": "the system has cooled down",
+     "Same meaning": "0.968",
+     "Opposite": "0.969",
+     "Confused": "yes"
+    }
+   ]
+  },
+  {
+   "title": "Physics simulator: outside checks",
+   "note": "Limits were declared before the first run, and nothing was tuned after it. Passing would not show a whole plan works in the world.",
+   "rows": [
+    {
+     "Check": "NWS wind chill formula",
+     "Result": "RMSE 6.44 F, mean error -4.45 F, worst 11.9 F, over 156 points",
+     "Limit": "RMSE at most 6 F",
+     "Passes": "no"
+    },
+    {
+     "Check": "Clothing comfort: 1 clo, 21 C, seated",
+     "Result": "Dry loss 43.0 W/m2, 74% of the 58 W/m2 metabolic rate",
+     "Limit": "60% to 110%",
+     "Passes": "yes"
+    },
+    {
+     "Check": "Hoop formula, worked example",
+     "Result": "150 MPa against 150 MPa",
+     "Limit": "within 1%",
+     "Passes": "yes"
+    }
+   ]
+  },
+  {
+   "title": "H-JEPA-style against the simulator: held-out worlds",
+   "note": "5000 simulated worlds, 2034 plan configurations, 51.9% hold. Labels come from the simulator, so this is agreement with it and nothing more.",
+   "rows": [
+    {
+     "Method": "H-JEPA-style",
+     "Brier": "0.0876",
+     "Accuracy": "0.879",
+     "95% CI": "0.868 to 0.889",
+     "H-JEPA-style paired Brier gain": ""
+    },
+    {
+     "Method": "Flat JEPA",
+     "Brier": "0.1141",
+     "Accuracy": "0.842",
+     "95% CI": "0.830 to 0.854",
+     "H-JEPA-style paired Brier gain": "+0.0265 (+0.0211 to +0.0325)"
+    },
+    {
+     "Method": "Direct MLP",
+     "Brier": "0.0641",
+     "Accuracy": "0.910",
+     "95% CI": "0.901 to 0.919",
+     "H-JEPA-style paired Brier gain": "-0.0235 (-0.0282 to -0.0191)"
+    },
+    {
+     "Method": "Logistic",
+     "Brier": "0.0922",
+     "Accuracy": "0.877",
+     "95% CI": "0.867 to 0.887",
+     "H-JEPA-style paired Brier gain": "+0.0046 (-0.0000 to +0.0089)"
+    },
+    {
+     "Method": "Majority",
+     "Brier": "0.2496",
+     "Accuracy": "0.519",
+     "95% CI": "0.502 to 0.536",
+     "H-JEPA-style paired Brier gain": "+0.1620 (+0.1556 to +0.1684)"
+    },
+    {
+     "Method": "Teeth: shuffled actions",
+     "Brier": "0.2083",
+     "Accuracy": "0.742",
+     "95% CI": "0.727 to 0.758",
+     "H-JEPA-style paired Brier gain": "+0.1207 (+0.1092 to +0.1324)"
+    },
+    {
+     "Method": "Teeth: untrained encoder",
+     "Brier": "0.0943",
+     "Accuracy": "0.865",
+     "95% CI": "0.853 to 0.876",
+     "H-JEPA-style paired Brier gain": "+0.0067 (+0.0024 to +0.0112)"
+    }
+   ]
+  },
+  {
+   "title": "H-JEPA-style against the simulator: items never seen in training",
+   "note": "5000 simulated worlds, 1952 plan configurations, 65.1% hold. Labels come from the simulator, so this is agreement with it and nothing more.",
+   "rows": [
+    {
+     "Method": "H-JEPA-style",
+     "Brier": "0.1198",
+     "Accuracy": "0.841",
+     "95% CI": "0.828 to 0.854",
+     "H-JEPA-style paired Brier gain": ""
+    },
+    {
+     "Method": "Flat JEPA",
+     "Brier": "0.1753",
+     "Accuracy": "0.724",
+     "95% CI": "0.710 to 0.738",
+     "H-JEPA-style paired Brier gain": "+0.0555 (+0.0458 to +0.0656)"
+    },
+    {
+     "Method": "Direct MLP",
+     "Brier": "0.0855",
+     "Accuracy": "0.872",
+     "95% CI": "0.861 to 0.884",
+     "H-JEPA-style paired Brier gain": "-0.0342 (-0.0434 to -0.0255)"
+    },
+    {
+     "Method": "Logistic",
+     "Brier": "0.1593",
+     "Accuracy": "0.776",
+     "95% CI": "0.760 to 0.793",
+     "H-JEPA-style paired Brier gain": "+0.0395 (+0.0291 to +0.0496)"
+    },
+    {
+     "Method": "Majority",
+     "Brier": "0.2457",
+     "Accuracy": "0.651",
+     "95% CI": "0.633 to 0.668",
+     "H-JEPA-style paired Brier gain": "+0.1259 (+0.1159 to +0.1353)"
+    },
+    {
+     "Method": "Teeth: shuffled actions",
+     "Brier": "0.2007",
+     "Accuracy": "0.753",
+     "95% CI": "0.738 to 0.767",
+     "H-JEPA-style paired Brier gain": "+0.0810 (+0.0722 to +0.0899)"
+    },
+    {
+     "Method": "Teeth: untrained encoder",
+     "Brier": "0.1738",
+     "Accuracy": "0.761",
+     "95% CI": "0.745 to 0.777",
+     "H-JEPA-style paired Brier gain": "+0.0540 (+0.0454 to +0.0630)"
+    }
+   ]
+  }
+ ],
+ "headline": {
+  "base_rate": 0.5853722704551434,
+  "consilience_brier": 0.23544263550264025,
+  "majority_brier": 0.24071771989357776,
+  "brier_gain": {
+   "diff": 0.005896016800723968,
+   "high": 0.013286927693739436,
+   "low": -0.001806528244493184,
+   "n_clusters": 331,
+   "n_units": 1288,
+   "p": 0.1425
+  }
+ }
+}

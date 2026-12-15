@@ -1,0 +1,59 @@
+{
+ "kind": "hope",
+ "optimizer": "m3",
+ "iterations": 400,
+ "lr": 0.003,
+ "batch": 16,
+ "length": 160,
+ "val_loss": 0.2780342996120453,
+ "val_baseline": 0.2631051210479604,
+ "loss_minus_baseline": 0.014929178564084905,
+ "low": 0.010305970037976906,
+ "high": 0.020107302690545725,
+ "val_regret": 0.1723593954824739,
+ "seconds": 310,
+ "skipped_gradients": 0,
+ "history": [
+  {
+   "iteration": 100,
+   "train_loss": 0.24949601292610168,
+   "val_loss": 0.2501196935772896,
+   "val_baseline": 0.26120719206002024,
+   "val_gain": 0.011087498482730654,
+   "val_regret": 0.16503250567863387,
+   "seconds": 81,
+   "skipped": 0
+  },
+  {
+   "iteration": 200,
+   "train_loss": 0.2603204846382141,
+   "val_loss": 0.2522495786348979,
+   "val_baseline": 0.2624651810775201,
+   "val_gain": 0.01021560244262218,
+   "val_regret": 0.17405609629220434,
+   "seconds": 160,
+   "skipped": 0
+  },
+  {
+   "iteration": 300,
+   "train_loss": 0.2598387897014618,
+   "val_loss": 0.26157354315121967,
+   "val_baseline": 0.2622207832833131,
+   "val_gain": 0.0006472401320934315,
+   "val_regret": 0.16826279103342032,
+   "seconds": 225,
+   "skipped": 0
+  },
+  {
+   "iteration": 400,
+   "train_loss": 0.2925029397010803,
+   "val_loss": 0.2780342996120453,
+   "val_baseline": 0.2631051210479604,
+   "val_gain": -0.014929178564084905,
+   "val_regret": 0.1723593954824739,
+   "seconds": 307,
+   "skipped": 0
+  }
+ ],
+ "parameters": 21859
+}

@@ -1,0 +1,612 @@
+{
+ "_note": "Service limits come from the named sheets in evidence_claims.json or are marked assumed. Capability numbers are declared judgments, not measurements.",
+ "items": {
+  "duct_tape": {
+   "display": "Duct tape",
+   "aliases": [
+    "duct tape",
+    "gaffer tape",
+    "cloth tape"
+   ],
+   "max_service": {
+    "value_c": 93,
+    "status": "class_inference",
+    "claim_id": "mat_3m_1900_3m_1900_duct_tape_max_service_temp",
+    "product": "3M Value Duct Tape 1900",
+    "note": "Class-level inference from the most conservative named sheet found.",
+    "uncertainty_c": 15
+   },
+   "capabilities_assumed": {
+    "bind": 0.9,
+    "wrap": 0.7,
+    "seal_low_pressure": 0.5,
+    "create_tension": 0.35,
+    "water_resistant": 0.6,
+    "fasten": 0.8
+   }
+  },
+  "electrical_tape": {
+   "display": "Electrical tape",
+   "aliases": [
+    "electrical tape",
+    "vinyl tape",
+    "insulating tape"
+   ],
+   "max_service": {
+    "value_c": 105,
+    "status": "class_inference",
+    "claim_id": "mat_3m_super33_3m_super33_tape_max_service_temp",
+    "product": "Scotch Super 33+",
+    "note": "Class-level inference from the most conservative named sheet found. A 2020 EU sheet reportedly lists 80 °C and could not be read, so the margin is wide.",
+    "uncertainty_c": 25
+   },
+   "capabilities_assumed": {
+    "bind": 0.7,
+    "wrap": 0.8,
+    "seal_low_pressure": 0.4,
+    "create_tension": 0.3,
+    "water_resistant": 0.7,
+    "fasten": 0.5
+   }
+  },
+  "silicone_tape": {
+   "display": "Self-fusing silicone tape",
+   "aliases": [
+    "self-fusing silicone tape",
+    "silicone tape",
+    "rescue tape",
+    "self fusing tape",
+    "self-fusing tape"
+   ],
+   "max_service": {
+    "value_c": 200,
+    "status": "class_inference",
+    "claim_id": "mat_rescue_tape_rescue_tape_max_service_temp",
+    "product": "Rescue Tape (LeakSeal also lists 200 °C continuous)",
+    "note": "Class-level inference from the most conservative named sheet found.",
+    "uncertainty_c": 20
+   },
+   "capabilities_assumed": {
+    "seal_low_pressure": 0.9,
+    "wrap": 0.9,
+    "bind": 0.7,
+    "create_tension": 0.6,
+    "water_resistant": 0.9,
+    "heat_resistance": 0.8
+   }
+  },
+  "zip_tie": {
+   "display": "Zip tie",
+   "aliases": [
+    "zip tie",
+    "zip ties",
+    "cable tie",
+    "cable ties"
+   ],
+   "max_service": {
+    "value_c": 85,
+    "status": "class_inference",
+    "claim_id": "mat_panduit_plt1m_panduit_plt1m_tie_max_service_temp",
+    "product": "Panduit PLT1M-M",
+    "note": "Class-level inference from the most conservative named sheet found.",
+    "uncertainty_c": 15
+   },
+   "capabilities_assumed": {
+    "fasten": 0.9,
+    "bind": 0.8,
+    "create_tension": 0.8,
+    "load_path": 0.5
+   }
+  },
+  "hose_clamp": {
+   "display": "Hose clamp",
+   "aliases": [
+    "hose clamp",
+    "hose clamps",
+    "worm clamp",
+    "jubilee clip"
+   ],
+   "max_service": {
+    "value_c": 260,
+    "status": "class_inference",
+    "claim_id": "mat_ideal_clamp_ideal_5406_clamp_max_service_temp",
+    "product": "Ideal 5406 (distributor listing)",
+    "note": "Class-level inference from the most conservative named sheet found. Distributor listing only.",
+    "uncertainty_c": 40
+   },
+   "capabilities_assumed": {
+    "create_tension": 0.95,
+    "fasten": 0.8,
+    "bind": 0.7,
+    "heat_resistance": 0.8,
+    "load_path": 0.4
+   }
+  },
+  "epoxy_putty": {
+   "display": "Epoxy putty",
+   "aliases": [
+    "epoxy putty",
+    "steelstik",
+    "putty stick"
+   ],
+   "max_service": {
+    "value_c": 177,
+    "status": "class_inference",
+    "claim_id": "mat_jb_steelstik_jb_steelstik_max_service_temp",
+    "product": "J-B Weld SteelStik",
+    "note": "Class-level inference from the most conservative named sheet found. Needs a dry surface until cured.",
+    "uncertainty_c": 25
+   },
+   "capabilities_assumed": {
+    "seal_low_pressure": 0.8,
+    "bond": 0.9,
+    "heat_resistance": 0.6,
+    "needs_dry": 1.0
+   }
+  },
+  "cyanoacrylate_glue": {
+   "display": "Cyanoacrylate glue",
+   "aliases": [
+    "super glue",
+    "superglue",
+    "cyanoacrylate",
+    "instant glue",
+    "krazy glue"
+   ],
+   "max_service": {
+    "value_c": 80,
+    "status": "assumed",
+    "claim_id": null,
+    "product": null,
+    "note": "Assumed: no source was found. Wider uncertainty. LOCTITE 401's sheet gives strength but no single service limit.",
+    "uncertainty_c": 30
+   },
+   "capabilities_assumed": {
+    "bond": 0.8,
+    "fasten": 0.5
+   }
+  },
+  "rtv_silicone": {
+   "display": "RTV silicone",
+   "aliases": [
+    "rtv silicone",
+    "silicone sealant",
+    "silicone caulk",
+    "rtv"
+   ],
+   "max_service": {
+    "value_c": 232,
+    "status": "class_inference",
+    "claim_id": "mat_permatex_81158_permatex_81158_max_service_temp",
+    "product": "Permatex 81158",
+    "note": "Class-level inference from the most conservative named sheet found. Needs 24 hours to cure fully.",
+    "uncertainty_c": 40
+   },
+   "capabilities_assumed": {
+    "seal_low_pressure": 0.7,
+    "bond": 0.6,
+    "heat_resistance": 0.7
+   }
+  },
+  "paracord": {
+   "display": "Paracord",
+   "aliases": [
+    "paracord",
+    "parachute cord",
+    "550 cord"
+   ],
+   "max_service": {
+    "value_c": 160,
+    "status": "class_inference",
+    "claim_id": "mat_southern_ropes_southern_ropes_nylon_max_service_temp",
+    "product": "Southern Ropes nylon rope fiber",
+    "note": "Class-level inference from the most conservative named sheet found. Strength from Atwood's 550 lb minimum.",
+    "uncertainty_c": 30
+   },
+   "capabilities_assumed": {
+    "bind": 0.9,
+    "create_tension": 0.8,
+    "load_path": 0.8,
+    "fasten": 0.8,
+    "reach": 0.7
+   }
+  },
+  "nylon_rope": {
+   "display": "Rope",
+   "aliases": [
+    "rope",
+    "nylon rope",
+    "cord",
+    "twine"
+   ],
+   "max_service": {
+    "value_c": 100,
+    "status": "class_inference",
+    "claim_id": "mat_southern_ropes_southern_ropes_cotton_max_service_temp",
+    "product": "Southern Ropes cotton rope (lowest natural fiber row, since the fiber is often unknown)",
+    "note": "Class-level inference from the most conservative named sheet found.",
+    "uncertainty_c": 30
+   },
+   "capabilities_assumed": {
+    "bind": 0.9,
+    "create_tension": 0.7,
+    "load_path": 0.7,
+    "fasten": 0.7,
+    "reach": 0.8
+   }
+  },
+  "copper_wire": {
+   "display": "Wire",
+   "aliases": [
+    "wire",
+    "copper wire",
+    "baling wire",
+    "steel wire",
+    "coat hanger",
+    "wire hanger",
+    "hanger"
+   ],
+   "max_service": {
+    "value_c": 1084,
+    "status": "class_inference",
+    "claim_id": "mat_etool_melting_copper_melting_point",
+    "product": "Generic copper",
+    "note": "Class-level inference from the most conservative named sheet found. Melting point, not a working limit. Wire is conductive.",
+    "uncertainty_c": 500
+   },
+   "capabilities_assumed": {
+    "bind": 0.8,
+    "create_tension": 0.7,
+    "fasten": 0.8,
+    "heat_resistance": 0.9,
+    "reach": 0.6,
+    "conductive": 1.0,
+    "load_path": 0.5
+   }
+  },
+  "aluminum_foil": {
+   "display": "Aluminum foil",
+   "aliases": [
+    "aluminum foil",
+    "aluminium foil",
+    "tin foil",
+    "foil"
+   ],
+   "max_service": {
+    "value_c": 660,
+    "status": "class_inference",
+    "claim_id": "mat_etool_melting_aluminum_melting_point",
+    "product": "Generic aluminum",
+    "note": "Class-level inference from the most conservative named sheet found. Melting point, not a working limit. Tears easily and conducts.",
+    "uncertainty_c": 200
+   },
+   "capabilities_assumed": {
+    "reflect_heat": 0.9,
+    "wrap": 0.6,
+    "heat_resistance": 0.9,
+    "windproof": 0.5,
+    "conductive": 1.0
+   }
+  },
+  "cotton_cloth": {
+   "display": "Cotton cloth",
+   "aliases": [
+    "cotton t-shirt",
+    "cotton shirt",
+    "t-shirt",
+    "tshirt",
+    "shirt",
+    "cotton sock",
+    "sock",
+    "socks",
+    "towel",
+    "rag",
+    "cloth",
+    "cotton",
+    "bandana"
+   ],
+   "max_service": {
+    "value_c": 100,
+    "status": "class_inference",
+    "claim_id": "mat_southern_ropes_southern_ropes_cotton_max_service_temp",
+    "product": "Southern Ropes cotton rope fiber",
+    "note": "Class-level inference from the most conservative named sheet found. Cotton loses warmth when wet (assumed from common guidance, no sheet).",
+    "uncertainty_c": 20
+   },
+   "capabilities_assumed": {
+    "wrap": 0.9,
+    "padding": 0.9,
+    "insulate": 0.5,
+    "absorb": 0.9,
+    "bind": 0.3,
+    "create_tension": 0.2,
+    "fasten": 0.3
+   }
+  },
+  "wool": {
+   "display": "Wool",
+   "aliases": [
+    "wool",
+    "wool sock",
+    "wool blanket",
+    "wool sweater",
+    "wool socks"
+   ],
+   "max_service": {
+    "value_c": 100,
+    "status": "assumed",
+    "claim_id": null,
+    "product": null,
+    "note": "Assumed: no source was found. Wider uncertainty. Woolmark's 570-600 °C is an ignition value, not a working limit.",
+    "uncertainty_c": 30
+   },
+   "capabilities_assumed": {
+    "wrap": 0.9,
+    "padding": 0.9,
+    "insulate": 0.9,
+    "bind": 0.2
+   }
+  },
+  "cardboard": {
+   "display": "Cardboard",
+   "aliases": [
+    "cardboard",
+    "cardboard box",
+    "corrugated box",
+    "newspaper",
+    "paper"
+   ],
+   "max_service": {
+    "value_c": 218,
+    "status": "class_inference",
+    "claim_id": "mat_etool_ignition_paper_ignition_low",
+    "product": "Generic paper",
+    "note": "Class-level inference from the most conservative named sheet found. Ignition, not a working limit; no load rating read. Weak when wet.",
+    "uncertainty_c": 60
+   },
+   "capabilities_assumed": {
+    "insulate": 0.6,
+    "padding": 0.6,
+    "windproof": 0.6,
+    "load_path": 0.1,
+    "wrap": 0.3
+   }
+  },
+  "plastic_sheeting": {
+   "display": "Plastic sheeting",
+   "aliases": [
+    "plastic sheeting",
+    "plastic sheet",
+    "tarp",
+    "plastic wrap"
+   ],
+   "max_service": {
+    "value_c": 60,
+    "status": "assumed",
+    "claim_id": null,
+    "product": null,
+    "note": "Assumed: no source was found. Wider uncertainty. Assumed for polyethylene film.",
+    "uncertainty_c": 25
+   },
+   "capabilities_assumed": {
+    "waterproof": 0.9,
+    "windproof": 0.9,
+    "wrap": 0.6,
+    "seal_low_pressure": 0.15,
+    "water_resistant": 0.9
+   }
+  },
+  "plastic_bag": {
+   "display": "Plastic bag",
+   "aliases": [
+    "plastic bag",
+    "trash bag",
+    "garbage bag",
+    "bin bag",
+    "grocery bag",
+    "bag"
+   ],
+   "max_service": {
+    "value_c": 60,
+    "status": "assumed",
+    "claim_id": null,
+    "product": null,
+    "note": "Assumed: no source was found. Wider uncertainty. Assumed for polyethylene film.",
+    "uncertainty_c": 25
+   },
+   "capabilities_assumed": {
+    "waterproof": 0.8,
+    "windproof": 0.8,
+    "contain": 0.7,
+    "wrap": 0.5,
+    "water_resistant": 0.8,
+    "seal_low_pressure": 0.1
+   }
+  },
+  "pet_bottle": {
+   "display": "PET bottle",
+   "aliases": [
+    "pet bottle",
+    "plastic bottle",
+    "water bottle",
+    "soda bottle",
+    "bottle"
+   ],
+   "max_service": {
+    "value_c": 70,
+    "status": "class_inference",
+    "claim_id": "mat_xometry_pet_generic_pet_glass_transition",
+    "product": "Generic PET (RAMAPET R1 melts at 247 °C)",
+    "note": "Class-level inference from the most conservative named sheet found. Glass transition, where a bottle softens.",
+    "uncertainty_c": 15
+   },
+   "capabilities_assumed": {
+    "contain": 0.9,
+    "create_tension": 0.3,
+    "bind": 0.2,
+    "water_resistant": 0.9
+   }
+  },
+  "mylar_blanket": {
+   "display": "Emergency blanket",
+   "aliases": [
+    "emergency blanket",
+    "space blanket",
+    "mylar blanket",
+    "mylar",
+    "foil blanket"
+   ],
+   "max_service": {
+    "value_c": 149,
+    "status": "class_inference",
+    "claim_id": "mat_mylar_a_mylar_a_film_max_service_temp",
+    "product": "Mylar A base film",
+    "note": "Class-level inference from the most conservative named sheet found. Base film, not a rating of any blanket.",
+    "uncertainty_c": 40
+   },
+   "capabilities_assumed": {
+    "reflect_heat": 0.95,
+    "windproof": 0.8,
+    "waterproof": 0.8,
+    "wrap": 0.7
+   }
+  },
+  "chewing_gum": {
+   "display": "Chewing gum",
+   "aliases": [
+    "chewing gum",
+    "gum",
+    "bubble gum"
+   ],
+   "max_service": {
+    "value_c": 37,
+    "status": "class_inference",
+    "claim_id": "mat_gum_patent_finished_chewing_gum_softening_temp",
+    "product": "Finished gum in general (patent statement, 'about body temperature')",
+    "note": "Class-level inference from the most conservative named sheet found. Softens near body temperature, so it cannot hold a seal in a hot place.",
+    "uncertainty_c": 5
+   },
+   "capabilities_assumed": {
+    "seal_low_pressure": 0.1,
+    "bond": 0.1
+   }
+  },
+  "shoelace": {
+   "display": "Shoelace",
+   "aliases": [
+    "shoelace",
+    "shoe lace",
+    "bootlace",
+    "lace"
+   ],
+   "max_service": {
+    "value_c": 100,
+    "status": "assumed",
+    "claim_id": null,
+    "product": null,
+    "note": "Assumed: no source was found. Wider uncertainty. Fiber unknown.",
+    "uncertainty_c": 30
+   },
+   "capabilities_assumed": {
+    "bind": 0.8,
+    "create_tension": 0.5,
+    "fasten": 0.7,
+    "load_path": 0.4,
+    "reach": 0.3
+   }
+  },
+  "rubber_band": {
+   "display": "Rubber band",
+   "aliases": [
+    "rubber band",
+    "rubber bands",
+    "elastic band",
+    "bungee cord",
+    "bungee"
+   ],
+   "max_service": {
+    "value_c": 60,
+    "status": "assumed",
+    "claim_id": null,
+    "product": null,
+    "note": "Assumed: no source was found. Wider uncertainty.",
+    "uncertainty_c": 25
+   },
+   "capabilities_assumed": {
+    "create_tension": 0.8,
+    "bind": 0.5,
+    "fasten": 0.4
+   }
+  },
+  "knife": {
+   "display": "Knife",
+   "aliases": [
+    "knife",
+    "pocket knife",
+    "box cutter",
+    "scissors",
+    "blade",
+    "multitool",
+    "multi-tool"
+   ],
+   "max_service": {
+    "value_c": 300,
+    "status": "assumed",
+    "claim_id": null,
+    "product": null,
+    "note": "Assumed: no source was found. Wider uncertainty. A cutting tool; the limit does not matter here.",
+    "uncertainty_c": 100
+   },
+   "capabilities_assumed": {
+    "cut": 1.0
+   }
+  },
+  "stick": {
+   "display": "Stick",
+   "aliases": [
+    "stick",
+    "branch",
+    "pole",
+    "dowel",
+    "broom",
+    "ruler"
+   ],
+   "max_service": {
+    "value_c": 150,
+    "status": "assumed",
+    "claim_id": null,
+    "product": null,
+    "note": "Assumed: no source was found. Wider uncertainty.",
+    "uncertainty_c": 50
+   },
+   "capabilities_assumed": {
+    "rigid_support": 0.8,
+    "reach": 0.8,
+    "load_path": 0.5,
+    "lever": 0.7
+   }
+  },
+  "bucket": {
+   "display": "Bucket",
+   "aliases": [
+    "bucket",
+    "pail",
+    "cup",
+    "jar",
+    "basin",
+    "container"
+   ],
+   "max_service": {
+    "value_c": 60,
+    "status": "assumed",
+    "claim_id": null,
+    "product": null,
+    "note": "Assumed: no source was found. Wider uncertainty.",
+    "uncertainty_c": 25
+   },
+   "capabilities_assumed": {
+    "contain": 0.9
+   }
+  }
+ }
+}

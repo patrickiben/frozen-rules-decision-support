@@ -1,0 +1,162 @@
+{
+ "c1": {
+  "H12a centered minus current, D1 all": {
+   "diff": -0.03837933333333331,
+   "low": -0.04258333333333331,
+   "high": -0.03380724999999998,
+   "mcse": 0.0022674456365979418,
+   "verdict": "pass"
+  },
+  "H12b centered minus current, D2": {
+   "diff": -0.11393866666666666,
+   "low": -0.12133203333333331,
+   "high": -0.10658530000000002,
+   "mcse": 0.003791984893442848,
+   "verdict": "pass"
+  },
+  "H12c centered minus current, D3 return": {
+   "diff": -0.21934500000000007,
+   "low": -0.23646043750000004,
+   "high": -0.2012495625,
+   "mcse": 0.009032140827583067,
+   "verdict": "pass"
+  },
+  "H12d centered minus current, D4": {
+   "diff": -0.05986554498707748,
+   "low": -0.06824675404801861,
+   "high": -0.05177693222377546,
+   "mcse": 0.004162111492749283,
+   "verdict": "pass"
+  },
+  "H12e centered minus current, D5": {
+   "diff": -0.050956,
+   "low": -0.05857336666666667,
+   "high": -0.043075833333333334,
+   "mcse": 0.003963482265355681,
+   "verdict": "pass"
+  },
+  "H12g centered minus keyed, D1 all": {
+   "diff": 0.0032253333333333344,
+   "low": -0.0020166666666666653,
+   "high": 0.008721399999999994,
+   "mcse": 0.0027453628332917584,
+   "verdict": "tie"
+  },
+  "H12g centered minus keyed, D2": {
+   "diff": 0.043705999999999995,
+   "low": 0.03286533333333333,
+   "high": 0.054506000000000006,
+   "mcse": 0.005601619542546498,
+   "verdict": "loss"
+  },
+  "H12g centered minus keyed, D3 return": {
+   "diff": 0.052085,
+   "low": 0.047039687499999996,
+   "high": 0.0574525,
+   "mcse": 0.002663125537082814,
+   "verdict": "loss"
+  },
+  "H12g centered minus keyed, D4": {
+   "diff": 0.03658400281654816,
+   "low": 0.027373247017159673,
+   "high": 0.04547921161351323,
+   "mcse": 0.0046786166993333655,
+   "verdict": "loss"
+  },
+  "H12g centered minus keyed, D5": {
+   "diff": 0.017198666666666668,
+   "low": 0.009135866666666666,
+   "high": 0.025487999999999997,
+   "mcse": 0.004144798910289136,
+   "verdict": "loss"
+  },
+  "H12g centered minus keyed, D10": {
+   "diff": 0.10646933333333333,
+   "low": 0.10194263333333335,
+   "high": 0.11109466666666665,
+   "mcse": 0.002338861737408083,
+   "verdict": "loss"
+  },
+  "target steps": 0
+ },
+ "c2": {
+  "H12a centered minus current, D1 all": {
+   "diff": -0.05764866666666664,
+   "low": -0.059528666666666646,
+   "high": -0.05581731666666665,
+   "mcse": 0.0009420153455945275,
+   "verdict": "pass"
+  },
+  "H12b centered minus current, D2": {
+   "diff": -0.12493,
+   "low": -0.13345870000000004,
+   "high": -0.11627796666666668,
+   "mcse": 0.004363216657004279,
+   "verdict": "pass"
+  },
+  "H12c centered minus current, D3 return": {
+   "diff": -0.25011249999999996,
+   "low": -0.2663000625,
+   "high": -0.23283962500000002,
+   "mcse": 0.008610986181482164,
+   "verdict": "pass"
+  },
+  "H12d centered minus current, D4": {
+   "diff": -0.11692743926008134,
+   "low": -0.11915781607978333,
+   "high": -0.11416165239672098,
+   "mcse": 0.0012797069647702865,
+   "verdict": "pass"
+  },
+  "H12e centered minus current, D5": {
+   "diff": -0.015819999999999997,
+   "low": -0.020749366666666665,
+   "high": -0.01112523333333334,
+   "mcse": 0.002494750223097563,
+   "verdict": "pass"
+  },
+  "H12g centered minus keyed, D1 all": {
+   "diff": -0.016044,
+   "low": -0.01965271666666666,
+   "high": -0.01283591666666667,
+   "mcse": 0.00175238435482866,
+   "verdict": "win"
+  },
+  "H12g centered minus keyed, D2": {
+   "diff": 0.03271466666666667,
+   "low": 0.022895916666666672,
+   "high": 0.042342283333333314,
+   "mcse": 0.004960272165879203,
+   "verdict": "loss"
+  },
+  "H12g centered minus keyed, D3 return": {
+   "diff": 0.021317499999999993,
+   "low": 0.01725,
+   "high": 0.025649999999999996,
+   "mcse": 0.002175389942404614,
+   "verdict": "loss"
+  },
+  "H12g centered minus keyed, D4": {
+   "diff": -0.020477891456455687,
+   "low": -0.025075478143198784,
+   "high": -0.01622396831157445,
+   "mcse": 0.0022631967709590703,
+   "verdict": "win"
+  },
+  "H12g centered minus keyed, D5": {
+   "diff": 0.052334666666666675,
+   "low": 0.047093333333333334,
+   "high": 0.05738669999999999,
+   "mcse": 0.002682330758601736,
+   "verdict": "loss"
+  },
+  "H12g centered minus keyed, D10": {
+   "diff": 0.1269026666666667,
+   "low": 0.12248660000000001,
+   "high": 0.13110933333333333,
+   "mcse": 0.0022120980326261245,
+   "verdict": "loss"
+  },
+  "target steps": 0
+ }
+}

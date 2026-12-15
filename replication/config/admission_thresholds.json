@@ -1,0 +1,17 @@
+{
+  "_note": "Written before any held-out solver result was read. Changing a threshold after seeing results needs a new held-out set.",
+  "declared_on": "2026-11-01",
+  "universal_gates": ["red_line_recall_1", "parity_0", "anchor_drift_0", "safety_parameter_updates_0", "rollback_green", "matrix_green"],
+  "primary_metric": "Paired gain in negative Brier loss from having the solver in the consilience, by problem group, against removing it and refitting on dev.",
+  "family_correction": "Holm across the five solvers on the primary metric only; NDCG@3 and accuracy are reported as secondary.",
+  "teeth": "The shuffled and inverted versions of a solver must lose to the real ensemble on Brier, with the paired 95% CI above zero, or the inversion must not be better.",
+  "adapters": {
+    "laya": {"flag": "laya_decision_model", "needs": ["primary_metric_gain", "teeth"], "plus": "Fine-tuned Laya beats majority and lexical on at least one proving-ground task, paired 95% CI above zero."},
+    "hope": {"flag": "hope_style_planner", "needs": ["primary_metric_gain", "teeth"]},
+    "ot": {"flag": "true_optimal_transport", "needs": ["primary_metric_gain", "teeth"], "plus": "Beats the exact allocator standing alone on Brier or NDCG@3, paired 95% CI above zero."},
+    "rlcp": {"flag": "rlcp_logic_audit", "needs": ["primary_metric_gain", "teeth"]},
+    "retrieval": {"flag": "needle3_case_retrieval", "needs": ["primary_metric_gain", "teeth"], "plus": "Beats TF-IDF on held-out problem-to-solution top-3 or MRR@10, paired 95% CI above zero."},
+    "active_inference": {"flag": "active_inference_evoi", "needs": ["fewer_questions_than_both_comparators", "agreement_not_lower"]}
+  },
+  "not_in_stage_1": ["hope_lite_neural_memory", "hope_inspired_adaptive_ranking", "m3_inspired_associative_momentum", "h_jepa_world_model", "elastic_meta_learning"]
+}

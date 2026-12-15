@@ -1,0 +1,1405 @@
+{
+  "summary_sha256": "bdb8430aefad08e599800f789e7abd112afe1910b340918d08fec18d932449d3",
+  "rows": [
+    {
+      "study": "K",
+      "arm": "full",
+      "family": "shared",
+      "metric": "net_value",
+      "mean": 0.6974228337915133,
+      "mcse": 0.003907174366846981,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "full",
+      "family": "shared",
+      "metric": "expected_value",
+      "mean": 0.71848012545818,
+      "mcse": 0.0038839943185094775,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "full",
+      "family": "shared",
+      "metric": "realized_value",
+      "mean": 0.7194227430555555,
+      "mcse": 0.005184220333011852,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "full",
+      "family": "shared",
+      "metric": "realized_net",
+      "mean": 0.698365451388889,
+      "mcse": 0.005213301891257239,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "full",
+      "family": "shared",
+      "metric": "questions",
+      "mean": 1.0528645833333334,
+      "mcse": 0.008902300373319835,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "full",
+      "family": "shared",
+      "metric": "quality",
+      "mean": 0.5342571948074616,
+      "mcse": 0.002936350200778494,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "full",
+      "family": "shared",
+      "metric": "resource_units",
+      "mean": 0.950553095292536,
+      "mcse": 0.005613084660584151,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "full",
+      "family": "null",
+      "metric": "net_value",
+      "mean": 0.5938697916666668,
+      "mcse": 0.0019695691712187284,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "full",
+      "family": "null",
+      "metric": "expected_value",
+      "mean": 0.614748263888889,
+      "mcse": 0.0019447672175691756,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "full",
+      "family": "null",
+      "metric": "realized_value",
+      "mean": 0.612087673611111,
+      "mcse": 0.004029316274423133,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "full",
+      "family": "null",
+      "metric": "realized_net",
+      "mean": 0.5912092013888889,
+      "mcse": 0.0040266945349787765,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "full",
+      "family": "null",
+      "metric": "questions",
+      "mean": 1.0439236111111112,
+      "mcse": 0.009747222531710079,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "full",
+      "family": "null",
+      "metric": "quality",
+      "mean": 0.5292498347599968,
+      "mcse": 0.002815955192731894,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "full",
+      "family": "null",
+      "metric": "resource_units",
+      "mean": 0.9379317768448469,
+      "mcse": 0.005675829418365043,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "full",
+      "family": "context",
+      "metric": "net_value",
+      "mean": 0.6645762498742096,
+      "mcse": 0.0033776234317319203,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "full",
+      "family": "context",
+      "metric": "expected_value",
+      "mean": 0.6855866665408762,
+      "mcse": 0.0033756381226082034,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "full",
+      "family": "context",
+      "metric": "realized_value",
+      "mean": 0.6797092013888889,
+      "mcse": 0.005356113920444241,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "full",
+      "family": "context",
+      "metric": "realized_net",
+      "mean": 0.6586987847222222,
+      "mcse": 0.005347677540730975,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "full",
+      "family": "context",
+      "metric": "questions",
+      "mean": 1.0505208333333333,
+      "mcse": 0.006302264970615746,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "full",
+      "family": "context",
+      "metric": "quality",
+      "mean": 0.5349448240173965,
+      "mcse": 0.0027235210040073635,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "full",
+      "family": "context",
+      "metric": "resource_units",
+      "mean": 0.9491647926860659,
+      "mcse": 0.005217863634246965,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "full",
+      "family": "drift",
+      "metric": "net_value",
+      "mean": 0.6261481486484654,
+      "mcse": 0.0025899140916202375,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "full",
+      "family": "drift",
+      "metric": "expected_value",
+      "mean": 0.646767940315132,
+      "mcse": 0.0026135147795839824,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "full",
+      "family": "drift",
+      "metric": "realized_value",
+      "mean": 0.6450954861111111,
+      "mcse": 0.00456418165138763,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "full",
+      "family": "drift",
+      "metric": "realized_net",
+      "mean": 0.6244756944444445,
+      "mcse": 0.004554565286864186,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "full",
+      "family": "drift",
+      "metric": "questions",
+      "mean": 1.0309895833333333,
+      "mcse": 0.008280441494499186,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "full",
+      "family": "drift",
+      "metric": "quality",
+      "mean": 0.5314872017207678,
+      "mcse": 0.0033757223965499915,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "full",
+      "family": "drift",
+      "metric": "resource_units",
+      "mean": 0.9409701584937372,
+      "mcse": 0.005504458865559087,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "full",
+      "family": "primary_mean",
+      "metric": "net_value",
+      "mean": 0.6281980633964472,
+      "mcse": 0.001286319785310034,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "full",
+      "family": "primary_mean",
+      "metric": "expected_value",
+      "mean": 0.6490342902482991,
+      "mcse": 0.0012799783576512619,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "full",
+      "family": "primary_mean",
+      "metric": "realized_value",
+      "mean": 0.645630787037037,
+      "mcse": 0.002296655246003171,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "full",
+      "family": "primary_mean",
+      "metric": "realized_net",
+      "mean": 0.6247945601851853,
+      "mcse": 0.002286472706064682,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "full",
+      "family": "primary_mean",
+      "metric": "questions",
+      "mean": 1.0418113425925926,
+      "mcse": 0.004921463342162003,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "full",
+      "family": "primary_mean",
+      "metric": "quality",
+      "mean": 0.5318939534993871,
+      "mcse": 0.0017475071936157258,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "full",
+      "family": "primary_mean",
+      "metric": "resource_units",
+      "mean": 0.94268890934155,
+      "mcse": 0.003198547238324063,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "j_keyed_reference",
+      "family": "shared",
+      "metric": "net_value",
+      "mean": 0.6737142026286627,
+      "mcse": 0.006027084690415514,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "j_keyed_reference",
+      "family": "shared",
+      "metric": "expected_value",
+      "mean": 0.6947714942953294,
+      "mcse": 0.0060417048431510275,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "j_keyed_reference",
+      "family": "shared",
+      "metric": "realized_value",
+      "mean": 0.6937282986111111,
+      "mcse": 0.006545707363676026,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "j_keyed_reference",
+      "family": "shared",
+      "metric": "realized_net",
+      "mean": 0.6726710069444445,
+      "mcse": 0.006542621968527488,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "j_keyed_reference",
+      "family": "shared",
+      "metric": "questions",
+      "mean": 1.0528645833333334,
+      "mcse": 0.008902300373319835,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "j_keyed_reference",
+      "family": "shared",
+      "metric": "quality",
+      "mean": 0.5356817724783755,
+      "mcse": 0.0028132523109631433,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "j_keyed_reference",
+      "family": "shared",
+      "metric": "resource_units",
+      "mean": 0.950546875,
+      "mcse": 0.00565380882588192,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "j_keyed_reference",
+      "family": "null",
+      "metric": "net_value",
+      "mean": 0.5938697916666668,
+      "mcse": 0.0019695691712187284,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "j_keyed_reference",
+      "family": "null",
+      "metric": "expected_value",
+      "mean": 0.614748263888889,
+      "mcse": 0.0019447672175691756,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "j_keyed_reference",
+      "family": "null",
+      "metric": "realized_value",
+      "mean": 0.6097439236111112,
+      "mcse": 0.004211386601722129,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "j_keyed_reference",
+      "family": "null",
+      "metric": "realized_net",
+      "mean": 0.588865451388889,
+      "mcse": 0.004233248904596482,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "j_keyed_reference",
+      "family": "null",
+      "metric": "questions",
+      "mean": 1.0439236111111112,
+      "mcse": 0.009747222531710079,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "j_keyed_reference",
+      "family": "null",
+      "metric": "quality",
+      "mean": 0.5300282543987688,
+      "mcse": 0.0029012860177178496,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "j_keyed_reference",
+      "family": "null",
+      "metric": "resource_units",
+      "mean": 0.9396440972222222,
+      "mcse": 0.0054654402145631045,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "j_keyed_reference",
+      "family": "context",
+      "metric": "net_value",
+      "mean": 0.678731307292136,
+      "mcse": 0.006015046041503567,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "j_keyed_reference",
+      "family": "context",
+      "metric": "expected_value",
+      "mean": 0.6997417239588027,
+      "mcse": 0.006003039030874681,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "j_keyed_reference",
+      "family": "context",
+      "metric": "realized_value",
+      "mean": 0.6942057291666667,
+      "mcse": 0.006791041674876616,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "j_keyed_reference",
+      "family": "context",
+      "metric": "realized_net",
+      "mean": 0.6731953125,
+      "mcse": 0.006801900692314858,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "j_keyed_reference",
+      "family": "context",
+      "metric": "questions",
+      "mean": 1.0505208333333333,
+      "mcse": 0.006302264970615746,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "j_keyed_reference",
+      "family": "context",
+      "metric": "quality",
+      "mean": 0.5360499420580075,
+      "mcse": 0.002830987744775983,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "j_keyed_reference",
+      "family": "context",
+      "metric": "resource_units",
+      "mean": 0.9479644097222222,
+      "mcse": 0.005216627702501782,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "j_keyed_reference",
+      "family": "drift",
+      "metric": "net_value",
+      "mean": 0.6323582064080823,
+      "mcse": 0.003651783101175178,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "j_keyed_reference",
+      "family": "drift",
+      "metric": "expected_value",
+      "mean": 0.6529779980747489,
+      "mcse": 0.003633211661463013,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "j_keyed_reference",
+      "family": "drift",
+      "metric": "realized_value",
+      "mean": 0.6506510416666667,
+      "mcse": 0.004984730400102356,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "j_keyed_reference",
+      "family": "drift",
+      "metric": "realized_net",
+      "mean": 0.63003125,
+      "mcse": 0.005010296250205638,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "j_keyed_reference",
+      "family": "drift",
+      "metric": "questions",
+      "mean": 1.0309895833333333,
+      "mcse": 0.008280441494499186,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "j_keyed_reference",
+      "family": "drift",
+      "metric": "quality",
+      "mean": 0.5319032136333774,
+      "mcse": 0.0034001213039341785,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "j_keyed_reference",
+      "family": "drift",
+      "metric": "resource_units",
+      "mean": 0.9413975694444444,
+      "mcse": 0.0053299770691735155,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "j_keyed_reference",
+      "family": "primary_mean",
+      "metric": "net_value",
+      "mean": 0.634986435122295,
+      "mcse": 0.002238836099829536,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "j_keyed_reference",
+      "family": "primary_mean",
+      "metric": "expected_value",
+      "mean": 0.6558226619741468,
+      "mcse": 0.002238468564174515,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "j_keyed_reference",
+      "family": "primary_mean",
+      "metric": "realized_value",
+      "mean": 0.6515335648148148,
+      "mcse": 0.0031721485317218186,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "j_keyed_reference",
+      "family": "primary_mean",
+      "metric": "realized_net",
+      "mean": 0.630697337962963,
+      "mcse": 0.003186637741694988,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "j_keyed_reference",
+      "family": "primary_mean",
+      "metric": "questions",
+      "mean": 1.0418113425925926,
+      "mcse": 0.004921463342162003,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "j_keyed_reference",
+      "family": "primary_mean",
+      "metric": "quality",
+      "mean": 0.5326604700300512,
+      "mcse": 0.0017844913116800752,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "j_keyed_reference",
+      "family": "primary_mean",
+      "metric": "resource_units",
+      "mean": 0.9430020254629629,
+      "mcse": 0.0030829153612836092,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "keyed",
+      "family": "shared",
+      "metric": "net_value",
+      "mean": 0.6737142026286627,
+      "mcse": 0.006027084690415514,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "keyed",
+      "family": "shared",
+      "metric": "expected_value",
+      "mean": 0.6947714942953294,
+      "mcse": 0.0060417048431510275,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "keyed",
+      "family": "shared",
+      "metric": "realized_value",
+      "mean": 0.6937282986111111,
+      "mcse": 0.006545707363676026,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "keyed",
+      "family": "shared",
+      "metric": "realized_net",
+      "mean": 0.6726710069444445,
+      "mcse": 0.006542621968527488,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "keyed",
+      "family": "shared",
+      "metric": "questions",
+      "mean": 1.0528645833333334,
+      "mcse": 0.008902300373319835,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "keyed",
+      "family": "shared",
+      "metric": "quality",
+      "mean": 0.5356817724783755,
+      "mcse": 0.0028132523109631433,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "keyed",
+      "family": "shared",
+      "metric": "resource_units",
+      "mean": 0.950546875,
+      "mcse": 0.00565380882588192,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "keyed",
+      "family": "null",
+      "metric": "net_value",
+      "mean": 0.5938697916666668,
+      "mcse": 0.0019695691712187284,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "keyed",
+      "family": "null",
+      "metric": "expected_value",
+      "mean": 0.614748263888889,
+      "mcse": 0.0019447672175691756,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "keyed",
+      "family": "null",
+      "metric": "realized_value",
+      "mean": 0.6097439236111112,
+      "mcse": 0.004211386601722129,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "keyed",
+      "family": "null",
+      "metric": "realized_net",
+      "mean": 0.588865451388889,
+      "mcse": 0.004233248904596482,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "keyed",
+      "family": "null",
+      "metric": "questions",
+      "mean": 1.0439236111111112,
+      "mcse": 0.009747222531710079,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "keyed",
+      "family": "null",
+      "metric": "quality",
+      "mean": 0.5300282543987688,
+      "mcse": 0.0029012860177178496,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "keyed",
+      "family": "null",
+      "metric": "resource_units",
+      "mean": 0.9396440972222222,
+      "mcse": 0.0054654402145631045,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "keyed",
+      "family": "context",
+      "metric": "net_value",
+      "mean": 0.678731307292136,
+      "mcse": 0.006015046041503567,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "keyed",
+      "family": "context",
+      "metric": "expected_value",
+      "mean": 0.6997417239588027,
+      "mcse": 0.006003039030874681,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "keyed",
+      "family": "context",
+      "metric": "realized_value",
+      "mean": 0.6942057291666667,
+      "mcse": 0.006791041674876616,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "keyed",
+      "family": "context",
+      "metric": "realized_net",
+      "mean": 0.6731953125,
+      "mcse": 0.006801900692314858,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "keyed",
+      "family": "context",
+      "metric": "questions",
+      "mean": 1.0505208333333333,
+      "mcse": 0.006302264970615746,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "keyed",
+      "family": "context",
+      "metric": "quality",
+      "mean": 0.5360499420580075,
+      "mcse": 0.002830987744775983,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "keyed",
+      "family": "context",
+      "metric": "resource_units",
+      "mean": 0.9479644097222222,
+      "mcse": 0.005216627702501782,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "keyed",
+      "family": "drift",
+      "metric": "net_value",
+      "mean": 0.6323582064080823,
+      "mcse": 0.003651783101175178,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "keyed",
+      "family": "drift",
+      "metric": "expected_value",
+      "mean": 0.6529779980747489,
+      "mcse": 0.003633211661463013,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "keyed",
+      "family": "drift",
+      "metric": "realized_value",
+      "mean": 0.6506510416666667,
+      "mcse": 0.004984730400102356,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "keyed",
+      "family": "drift",
+      "metric": "realized_net",
+      "mean": 0.63003125,
+      "mcse": 0.005010296250205638,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "keyed",
+      "family": "drift",
+      "metric": "questions",
+      "mean": 1.0309895833333333,
+      "mcse": 0.008280441494499186,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "keyed",
+      "family": "drift",
+      "metric": "quality",
+      "mean": 0.5319032136333774,
+      "mcse": 0.0034001213039341785,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "keyed",
+      "family": "drift",
+      "metric": "resource_units",
+      "mean": 0.9413975694444444,
+      "mcse": 0.0053299770691735155,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "keyed",
+      "family": "primary_mean",
+      "metric": "net_value",
+      "mean": 0.634986435122295,
+      "mcse": 0.002238836099829536,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "keyed",
+      "family": "primary_mean",
+      "metric": "expected_value",
+      "mean": 0.6558226619741468,
+      "mcse": 0.002238468564174515,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "keyed",
+      "family": "primary_mean",
+      "metric": "realized_value",
+      "mean": 0.6515335648148148,
+      "mcse": 0.0031721485317218186,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "keyed",
+      "family": "primary_mean",
+      "metric": "realized_net",
+      "mean": 0.630697337962963,
+      "mcse": 0.003186637741694988,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "keyed",
+      "family": "primary_mean",
+      "metric": "questions",
+      "mean": 1.0418113425925926,
+      "mcse": 0.004921463342162003,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "keyed",
+      "family": "primary_mean",
+      "metric": "quality",
+      "mean": 0.5326604700300512,
+      "mcse": 0.0017844913116800752,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "keyed",
+      "family": "primary_mean",
+      "metric": "resource_units",
+      "mean": 0.9430020254629629,
+      "mcse": 0.0030829153612836092,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "pooled",
+      "family": "shared",
+      "metric": "net_value",
+      "mean": 0.7013367106468708,
+      "mcse": 0.0038889081782144397,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "pooled",
+      "family": "shared",
+      "metric": "expected_value",
+      "mean": 0.7223940023135375,
+      "mcse": 0.003877306060140696,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "pooled",
+      "family": "shared",
+      "metric": "realized_value",
+      "mean": 0.7228081597222222,
+      "mcse": 0.0049228457215943645,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "pooled",
+      "family": "shared",
+      "metric": "realized_net",
+      "mean": 0.7017508680555556,
+      "mcse": 0.0049410431898391,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "pooled",
+      "family": "shared",
+      "metric": "questions",
+      "mean": 1.0528645833333334,
+      "mcse": 0.008902300373319835,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "pooled",
+      "family": "shared",
+      "metric": "quality",
+      "mean": 0.5352244124796045,
+      "mcse": 0.002860763832404813,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "pooled",
+      "family": "shared",
+      "metric": "resource_units",
+      "mean": 0.9512109375,
+      "mcse": 0.0057121552469513205,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "pooled",
+      "family": "null",
+      "metric": "net_value",
+      "mean": 0.5938697916666668,
+      "mcse": 0.0019695691712187284,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "pooled",
+      "family": "null",
+      "metric": "expected_value",
+      "mean": 0.614748263888889,
+      "mcse": 0.0019447672175691756,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "pooled",
+      "family": "null",
+      "metric": "realized_value",
+      "mean": 0.6117404513888889,
+      "mcse": 0.0038042281466953193,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "pooled",
+      "family": "null",
+      "metric": "realized_net",
+      "mean": 0.5908619791666667,
+      "mcse": 0.003820103805429884,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "pooled",
+      "family": "null",
+      "metric": "questions",
+      "mean": 1.0439236111111112,
+      "mcse": 0.009747222531710079,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "pooled",
+      "family": "null",
+      "metric": "quality",
+      "mean": 0.52910077692744,
+      "mcse": 0.0029633737760962433,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "pooled",
+      "family": "null",
+      "metric": "resource_units",
+      "mean": 0.9391710069444444,
+      "mcse": 0.0053798784316535005,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "pooled",
+      "family": "context",
+      "metric": "net_value",
+      "mean": 0.6099854529508317,
+      "mcse": 0.001972086949289562,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "pooled",
+      "family": "context",
+      "metric": "expected_value",
+      "mean": 0.6309958696174983,
+      "mcse": 0.0019867173730796672,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "pooled",
+      "family": "context",
+      "metric": "realized_value",
+      "mean": 0.6290147569444444,
+      "mcse": 0.0038194011568542874,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "pooled",
+      "family": "context",
+      "metric": "realized_net",
+      "mean": 0.6080043402777778,
+      "mcse": 0.0038280006864119536,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "pooled",
+      "family": "context",
+      "metric": "questions",
+      "mean": 1.0505208333333333,
+      "mcse": 0.006302264970615746,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "pooled",
+      "family": "context",
+      "metric": "quality",
+      "mean": 0.5370528279424157,
+      "mcse": 0.0026920589756062397,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "pooled",
+      "family": "context",
+      "metric": "resource_units",
+      "mean": 0.9472612847222223,
+      "mcse": 0.005506128905066339,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "pooled",
+      "family": "drift",
+      "metric": "net_value",
+      "mean": 0.6119613509726439,
+      "mcse": 0.002245627659268413,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "pooled",
+      "family": "drift",
+      "metric": "expected_value",
+      "mean": 0.6325811426393105,
+      "mcse": 0.002232997412354668,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "pooled",
+      "family": "drift",
+      "metric": "realized_value",
+      "mean": 0.6316406250000001,
+      "mcse": 0.004602449561235196,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "pooled",
+      "family": "drift",
+      "metric": "realized_net",
+      "mean": 0.6110208333333335,
+      "mcse": 0.004624944425474894,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "pooled",
+      "family": "drift",
+      "metric": "questions",
+      "mean": 1.0309895833333333,
+      "mcse": 0.008280441494499186,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "pooled",
+      "family": "drift",
+      "metric": "quality",
+      "mean": 0.5335302879269136,
+      "mcse": 0.0031858674612279697,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "pooled",
+      "family": "drift",
+      "metric": "resource_units",
+      "mean": 0.9399826388888889,
+      "mcse": 0.005707563346636994,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "pooled",
+      "family": "primary_mean",
+      "metric": "net_value",
+      "mean": 0.6052721985300474,
+      "mcse": 0.0012982513307632614,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "pooled",
+      "family": "primary_mean",
+      "metric": "expected_value",
+      "mean": 0.6261084253818993,
+      "mcse": 0.0012863642696603467,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "pooled",
+      "family": "primary_mean",
+      "metric": "realized_value",
+      "mean": 0.6241319444444444,
+      "mcse": 0.002163269762958865,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "pooled",
+      "family": "primary_mean",
+      "metric": "realized_net",
+      "mean": 0.6032957175925927,
+      "mcse": 0.002185144749050611,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "pooled",
+      "family": "primary_mean",
+      "metric": "questions",
+      "mean": 1.0418113425925926,
+      "mcse": 0.004921463342162003,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "pooled",
+      "family": "primary_mean",
+      "metric": "quality",
+      "mean": 0.5332279642655898,
+      "mcse": 0.0017479853813662728,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    },
+    {
+      "study": "K",
+      "arm": "pooled",
+      "family": "primary_mean",
+      "metric": "resource_units",
+      "mean": 0.9421383101851851,
+      "mcse": 0.003151947418144617,
+      "independent_replicates": 48,
+      "unit": "complete paired seed history; families averaged within seed"
+    }
+  ]
+}

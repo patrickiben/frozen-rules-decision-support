@@ -1,0 +1,167 @@
+[
+  {
+    "abort_conditions": [
+      "Leak increases",
+      "Steam appears",
+      "Temperature rises",
+      "Strap slips",
+      "Spray develops"
+    ],
+    "description": "Illustrative temporary wrap for a confirmed cool, low-pressure non-fuel leak. Never use on hot or pressurized systems.",
+    "fallback": false,
+    "instructions": [
+      "Do not open a hot pressurized cap or radiator.",
+      "Only consider after the system is confirmed cool and pressure-free; otherwise stop and seek qualified help.",
+      "Dry the area around the leak if possible.",
+      "Wrap padding material around the damaged section.",
+      "Apply tensioning material over the padding.",
+      "Check visually for continued leakage.",
+      "Monitor continuously and stop if conditions worsen."
+    ],
+    "name": "Temporary hose wrap with padding and tension straps",
+    "preconditions": {
+      "fluid_type_not": [
+        "fuel",
+        "gasoline",
+        "diesel"
+      ],
+      "max_pressure_level": [
+        "none",
+        "dripping"
+      ],
+      "temperature_level_not": [
+        "hot"
+      ]
+    },
+    "problem_classes": [
+      "fluid_leak",
+      "mechanical_binding",
+      "cold_exposure"
+    ],
+    "required_affordances": {
+      "create_tension": 0.25,
+      "heat_resistance": 0.25,
+      "pressure_resistance": 0.25,
+      "seal_low_pressure": 0.25,
+      "wrap": 0.25
+    },
+    "risk_tags": [
+      "hot_surface",
+      "pressure_failure"
+    ],
+    "safety_critical_affordances": [
+      "heat_resistance",
+      "pressure_resistance"
+    ],
+    "template_id": "temporary_hose_wrap"
+  },
+  {
+    "abort_conditions": [
+      "Tape softens or peels",
+      "Leak increases",
+      "Surface becomes hot"
+    ],
+    "description": "Use tape directly over a low-pressure leak on a clean, dry, cool surface.",
+    "fallback": false,
+    "instructions": [
+      "Only use on a cool, dry, low-pressure surface.",
+      "Clean and dry the area if possible.",
+      "Apply tape over the leak with overlapping wraps.",
+      "Monitor for softening, peeling, or leakage."
+    ],
+    "name": "Adhesive tape patch",
+    "preconditions": {
+      "fluid_type_not": [
+        "fuel",
+        "gasoline",
+        "diesel"
+      ],
+      "max_pressure_level": [
+        "none",
+        "dripping"
+      ],
+      "temperature_level_not": [
+        "hot"
+      ]
+    },
+    "problem_classes": [
+      "fluid_leak",
+      "mechanical_binding",
+      "cold_exposure"
+    ],
+    "required_affordances": {
+      "heat_resistance": 0.25,
+      "pressure_resistance": 0.25,
+      "seal_low_pressure": 0.4,
+      "wrap": 0.35
+    },
+    "risk_tags": [
+      "adhesive_failure"
+    ],
+    "safety_critical_affordances": [
+      "pressure_resistance"
+    ],
+    "template_id": "duct_tape_only_patch"
+  },
+  {
+    "abort_conditions": [
+      "Any sign of fire, smoke, fuel smell, gas smell, electrical arcing, steam"
+    ],
+    "description": "Do not attempt an improvised repair. Reduce activity, monitor hazards, and seek help.",
+    "fallback": true,
+    "instructions": [
+      "Stop using the affected system if safe.",
+      "Move to a safe position.",
+      "Monitor for worsening hazard signs.",
+      "Call for professional help or emergency services if needed."
+    ],
+    "name": "Stop, stabilize, and monitor",
+    "preconditions": {},
+    "problem_classes": [
+      "fluid_leak",
+      "mechanical_binding",
+      "electrical",
+      "unknown"
+    ],
+    "required_affordances": {},
+    "risk_tags": [
+      "no_repair"
+    ],
+    "safety_critical_affordances": [],
+    "template_id": "stop_and_monitor"
+  },
+  {
+    "abort_conditions": [
+      "Material becomes wet",
+      "Shivering worsens",
+      "Fire risk increases"
+    ],
+    "description": "Use dry fabric, paper, foam, or foil layers to reduce heat loss in cold exposure.",
+    "fallback": false,
+    "instructions": [
+      "Keep dry material next to the body.",
+      "Layer loose insulating material.",
+      "Block wind with an outer layer.",
+      "Use reflective material on the outside if available."
+    ],
+    "name": "Layered insulation and windbreak",
+    "preconditions": {},
+    "problem_classes": [
+      "fluid_leak",
+      "mechanical_binding",
+      "cold_exposure"
+    ],
+    "required_affordances": {
+      "block_airflow": 0.05,
+      "insulate": 0.4,
+      "reflect_heat": 0.4,
+      "wrap": 0.4
+    },
+    "risk_tags": [
+      "flammability",
+      "moisture_retention"
+    ],
+    "safety_critical_affordances": [],
+    "template_id": "improvised_insulation"
+  }
+]

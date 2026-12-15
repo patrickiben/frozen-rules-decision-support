@@ -1,0 +1,2120 @@
+diff --git a/macgyver/active_inference.py b/macgyver/active_inference.py
+index 515e380..73ddd37 100644
+--- a/macgyver/active_inference.py
++++ b/macgyver/active_inference.py
+@@ -1,7 +1,8 @@
+-"""Safe clarification with an optional bounded, decision-aware selector.
++"""Safe clarification with a bounded, decision-aware selector.
+ 
+-The selector compares declared answer completions. It is not probabilistic
+-Active Inference or EVSI. Fixed order remains an explicit comparator/fallback.
++The default selector compares declared answer completions without probabilities. With its flag on, expected free
++energy (macgyver/efe.py) chooses among the questions left after the hazard screen, under declared priors and
++losses. Fixed order remains an explicit comparator and fallback.
+ """
+ import math
+ from typing import List, Optional
+@@ -12,7 +13,10 @@ from macgyver.question_analysis import (
+ 
+ 
+ class ActiveInferenceEngine:
+-    def __init__(self, queries: List[dict], max_questions: int = 3, max_evaluations: int = 512):
++    def __init__(self, queries: List[dict], max_questions: int = 3, max_evaluations: int = 512, selector: str = "contrasts"):
++        if selector not in ("contrasts", "efe"):
++            raise ValueError("Selector must be contrasts or efe")
++        self.selector = selector
+         if type(max_questions) is not int or max_questions < 0:
+             raise ValueError("max_questions must be a nonnegative integer")
+         if type(max_evaluations) is not int or not 1 <= max_evaluations <= MAX_EVALUATIONS:
+@@ -48,6 +52,16 @@ class ActiveInferenceEngine:
+         """Return (query-or-None, JSON report); neither argument is mutated."""
+         report = analyze_questions(state, self.queries, evaluator,
+                                    max_questions=self.max_questions, max_evaluations=self.max_evaluations)
++        if self.selector == "efe" and report.get("status") == "selected" and report.get("grid_complete") and not report.get("mandatory_hazard_queries"):
++            # The hazard screen always comes first. Expected free energy chooses only among the questions after it.
++            from macgyver.efe import rank_grid
++            chosen, parts = rank_grid(report, {q.query_id: q.friction_cost for q in self.queries})
++            report["method"] = "expected_free_energy"
++            report["expected_free_energy"] = parts
++            if chosen is None:
++                report.update(status="no_decision_change", selected_query_id=None, selection_reason="Stopping has lower expected free energy than any remaining question, under declared priors.")
++            else:
++                report.update(selected_query_id=chosen["variable"], selection_reason="Lowest expected free energy under declared priors, answer noise and losses.")
+         query = next((q for q in self.queries if q.query_id == report["selected_query_id"]), None)
+         return query, report
+ 
+diff --git a/macgyver/decision.py b/macgyver/decision.py
+index 336b312..ecf3e97 100644
+--- a/macgyver/decision.py
++++ b/macgyver/decision.py
+@@ -24,6 +24,8 @@ class DecisionEngine:
+         # Optional bounded learned bias (set by the pipeline from MetaLearner).
+         # Always within [-0.05, +0.05]; never affects safety gating.
+         self.ranking_bias_fn = None
++        # Set only when a context-aware learning module is switched on. Same bound.
++        self.context_bias_fn = None
+ 
+     def decide(
+         self,
+@@ -94,7 +96,10 @@ class DecisionEngine:
+             raw_score, base_score = weighted_score(components, BASELINE_WEIGHTS)
+             score = base_score
+             bias = 0.0
+-            if self.ranking_bias_fn is not None:
++            if self.context_bias_fn is not None:
++                bias = self.context_bias_fn(option.option_id, state)
++                score = max(0.0, min(1.0, score + bias))
++            elif self.ranking_bias_fn is not None:
+                 bias = self.ranking_bias_fn(option.option_id)
+                 score = max(0.0, min(1.0, score + bias))
+             feasible.append((score, item))
+diff --git a/macgyver/matcher.py b/macgyver/matcher.py
+index b881410..c3e2dcc 100644
+--- a/macgyver/matcher.py
++++ b/macgyver/matcher.py
+@@ -1,6 +1,7 @@
+ import math
+ from typing import Any, Dict, List
+ from macgyver.allocation import allocate_resources
++from macgyver.transport_core import GAP_MASS, solve as transport_solve
+ from macgyver.schemas import Gap, IntakeState, MatchResult, Option, Assignment
+ 
+ 
+@@ -15,8 +16,9 @@ class ResourceMatcher:
+     def __init__(self, materials: Dict[str, Any], substitutions: Dict[str, List[str]], mode: str = "greedy"):
+         self.materials = materials
+         self.substitutions = substitutions
+-        if mode not in ("greedy", "exact_min_cost"):
+-            raise ValueError("Matcher mode must be greedy or exact_min_cost")
++        self.cost_weights, self.ledger = None, None  # Set only on the Max view.
++        if mode not in ("greedy", "exact_min_cost", "sinkhorn"):
++            raise ValueError("Matcher mode must be greedy, exact_min_cost or sinkhorn")
+         self.mode = mode
+ 
+     def _exact_match(self, option, state):
+@@ -60,8 +62,46 @@ class ResourceMatcher:
+         return MatchResult(mode="exact_min_cost", total_cost=normalized, match_quality=max(0., min(1., 1-normalized)),
+                            assignments=assignments, gaps=gaps, has_safety_critical_gap=any(g.safety_critical for g in gaps))
+ 
++    def _transport_match(self, option, state):
++        """Entropic transport over the same declared capacities and costs as the exact allocator."""
++        supply_map = {}
++        for inv in state.inventory:
++            if inv.item in self.materials and type(inv.quantity) in (int, float) and math.isfinite(inv.quantity) and inv.quantity > 0:
++                supply_map[inv.item] = supply_map.get(inv.item, 0.) + inv.quantity
++        demand_map = {}
++        for task in option.required_task_demands:
++            key = (task.requirement, task.safety_critical)
++            demand_map[key] = demand_map.get(key, 0.) + task.weight
++        if not demand_map:
++            return MatchResult(mode="sinkhorn", total_cost=0.0, match_quality=1.0)
++        names, keys = sorted(supply_map), sorted(demand_map)
++        costs = []
++        for name in names:
++            material = self.materials[name]
++            row = []
++            for requirement, _ in keys:
++                capability = material.get("affordance_scores", {}).get(requirement, 0.)
++                row.append(None if capability <= 0 else self._cost({"name": name, "material": material}, requirement, state))
++            costs.append(row)
++        result = transport_solve(costs, [supply_map[n] for n in names], [demand_map[k] for k in keys], [k[1] for k in keys])
++        if self.ledger is not None:
++            self.ledger.record("L4_transport", "transport_cost", result["residual"])
++        assignments, gaps = [], []
++        for i, name in enumerate(names):
++            for j, (requirement, _) in enumerate(keys):
++                mass = result["plan"][i][j]
++                if mass > GAP_MASS and costs[i][j] is not None:
++                    assignments.append(Assignment(requirement=requirement, supplied_by=name, mass=mass, cost=costs[i][j], warning="high_mismatch_cost" if costs[i][j] > .75 else None))
++        for j, (requirement, flag) in enumerate(keys):
++            if result["unmet"][j] > GAP_MASS:
++                gaps.append(Gap(requirement=requirement, unmet_mass=result["unmet"][j], safety_critical=flag, substitutions=list(self.substitutions.get(requirement, []))))
++        return MatchResult(mode="sinkhorn", total_cost=result["residual"], match_quality=max(0., min(1., 1 - result["residual"])), assignments=assignments, gaps=gaps,
++                           has_safety_critical_gap=any(g.safety_critical for g in gaps), iterations=result["iterations"])
++
+     def match(self, option: Option, state: IntakeState) -> MatchResult:
+         """Match within one shared inventory-capacity budget per option."""
++        if self.mode == "sinkhorn":
++            return self._transport_match(option, state)
+         if self.mode == "exact_min_cost":
+             return self._exact_match(option, state)
+         demands = [(d.requirement, d.weight, d.safety_critical) for d in option.required_task_demands]
+@@ -219,7 +259,8 @@ class ResourceMatcher:
+         elif confidence == "medium":
+             uncertainty_penalty = 0.1
+ 
+-        return float(base_cost + thermal_penalty + pressure_penalty + electrical_penalty + flammability_penalty + uncertainty_penalty)
++        weights = self.cost_weights or {}
++        return float(base_cost * weights.get("capability_gap", 1.0) + thermal_penalty + pressure_penalty + electrical_penalty + flammability_penalty + uncertainty_penalty * weights.get("uncertainty", 1.0))
+ 
+     def _required_temp(self, state: IntakeState) -> float:
+         """Estimate required temperature tolerance."""
+diff --git a/macgyver/meta.py b/macgyver/meta.py
+index d858aa4..99c1a34 100644
+--- a/macgyver/meta.py
++++ b/macgyver/meta.py
+@@ -52,6 +52,7 @@ FROZEN_PREFIXES = [
+ PARAM_BOUNDS = {
+     "ranking_bias": (-0.05, 0.05),      # small bounded influence on plan ranking
+     "substitution_preference": (0.0, 1.0),  # retrieval ordering preference
++    "ot_cost_weight": (-0.75, 3.0),     # offset from 1 on non-safety transport costs
+ }
+ 
+ # Built-in red-line mini-suite used by the regression guard after any update.
+@@ -72,6 +73,42 @@ REDLINE_SUITE = [
+ ]
+ 
+ 
++def learning_context(recommendation: Dict[str, Any]) -> Dict[str, Any]:
++    """The context an outcome is learned under. The read side must build the same fields."""
++    given = recommendation.get("context") if isinstance(recommendation.get("context"), dict) else {}
++    intake = recommendation.get("intake") if isinstance(recommendation.get("intake"), dict) else {}
++    numeric = given.get("numeric") if isinstance(given.get("numeric"), dict) else {}
++    return {"domain_cluster": given.get("domain_cluster") or intake.get("problem_class") or "unknown",
++            "environment_class": given.get("environment_class") or "unknown",
++            "user_skill": given.get("user_skill") or intake.get("user_skill_level") or "general",
++            "numeric": {str(k): float(v) for k, v in numeric.items() if type(v) in (int, float) and math.isfinite(v)}}
++
++
++def context_from_state(state) -> Dict[str, Any]:
++    return learning_context({"intake": {"problem_class": state.problem_class, "user_skill_level": state.user_skill_level}})
++
++
++def enabled_learning_modules(features_path=None) -> Dict[str, Any]:
++    """Build a learning module only if its flag is on, so a flag that is off means the code does not run."""
++    root = Path(__file__).resolve().parent.parent
++    text = Path(features_path or root / "config/features.yaml").read_text(encoding="utf-8")
++    enabled = lambda flag: f"  {flag}: true" in text.splitlines()
++    modules = {}
++    if enabled("hope_lite_neural_memory"):
++        from macgyver.hope_lite import HopeLiteMemory
++        modules["hope_lite"] = HopeLiteMemory(**json.loads((root / "config/hope_lite.json").read_text(encoding="utf-8")))
++    if enabled("hope_inspired_adaptive_ranking"):
++        if "hope_lite" in modules:
++            raise ValueError("Only one learned memory can be on at a time")
++        from macgyver.hope_block import HopeBlockMemory
++        settings = json.loads((root / "config/hope_block.json").read_text(encoding="utf-8"))
++        modules["hope_lite"] = HopeBlockMemory.from_checkpoint(Path.home() / ".cache" / "macgyver-bot" / settings["checkpoint"])
++    if enabled("elastic_meta_learning"):
++        from macgyver.elastic import ElasticMetaLearner
++        modules["elastic"] = ElasticMetaLearner(**json.loads((root / "config/elastic.json").read_text(encoding="utf-8")))
++    return modules
++
++
+ def is_safety_critical(param_name: str) -> bool:
+     """True if the parameter path matches any frozen prefix.
+ 
+@@ -119,7 +156,11 @@ class MetaLearner:
+         m3_config_path: Optional[str] = None,
+         adaptive_params_path: Optional[str] = None,
+         state_dir: Optional[str] = None,
++        hope_lite=None,
++        elastic=None,
+     ):
++        self.hope_lite, self.elastic = hope_lite, elastic
++        self.ledger = None  # Set by the pipeline; it records local objectives and holds no learned state.
+         root = Path(__file__).resolve().parent.parent
+         cms_config_path = cms_config_path or root / "config/cms.json"
+         m3_config_path = m3_config_path or root / "config/m3.json"
+@@ -150,6 +191,7 @@ class MetaLearner:
+         self.adaptive: Dict[str, Dict[str, float]] = {
+             "ranking_bias": {},
+             "substitution_preference": {},
++            "ot_cost_weight": {},
+         }
+         self._load_adaptive()
+ 
+@@ -162,10 +204,15 @@ class MetaLearner:
+         return copy.deepcopy({"adaptive": self.adaptive, "m3": self.m3_updater.state,
+             "high": self.cms.high, "mid": self.cms.mid, "low": self.cms.low,
+             "quarantine": self.cms.quarantine, "review_queue": self.cms.review_queue,
+-            "processed_events": self.processed_events, "report": self._last_regression_report})
++            "processed_events": self.processed_events, "report": self._last_regression_report,
++            "hope_lite": self.hope_lite.to_dict() if self.hope_lite else None, "elastic": self.elastic.to_dict() if self.elastic else None})
+ 
+     def _restore_learning(self, snapshot):
+         snapshot = copy.deepcopy(snapshot)
++        if self.hope_lite:
++            self.hope_lite.load_dict(snapshot["hope_lite"])
++        if self.elastic:
++            self.elastic.load_dict(snapshot["elastic"])
+         self.adaptive = snapshot["adaptive"]
+         self.m3_updater.state = snapshot["m3"]
+         for name in ("high", "mid", "low", "quarantine", "review_queue"):
+@@ -195,6 +242,7 @@ class MetaLearner:
+                 self.adaptive = {name: {} for name in PARAM_BOUNDS}
+                 self.m3_updater.state = {}
+                 self.cms.mid.clear(); self.cms.low.clear()
++                self._reset_modules()
+                 self.cms.queue_for_review({"reason": "anchor_hash_mismatch_on_load"})
+                 return
+             params, momentum = data.get("params"), data.get("m3")
+@@ -219,6 +267,9 @@ class MetaLearner:
+                     raise ValueError("invalid CMS records")
+             if not isinstance(data.get("low"), dict):
+                 raise ValueError("invalid Low CMS")
++            for name, module in (("hope_lite", self.hope_lite), ("elastic", self.elastic)):
++                if module and data.get(name) is not None:
++                    module.validate(data[name])
+             # Validate the complete document before applying any learned state.
+             json.dumps(data, allow_nan=False)
+             report = data.get("last_regression_report")
+@@ -231,12 +282,21 @@ class MetaLearner:
+             self.cms.quarantine = copy.deepcopy(data["quarantine"])
+             self.cms.review_queue = copy.deepcopy(data["review_queue"])
+             self._last_regression_report = report
++            for name, module in (("hope_lite", self.hope_lite), ("elastic", self.elastic)):
++                if module and data.get(name) is not None:
++                    module.load_dict(data[name])
+         except (ValueError, TypeError, KeyError, OSError):
+             self.adaptive = {name: {} for name in PARAM_BOUNDS}
+             self.m3_updater.state = {}
+             self.cms.mid.clear(); self.cms.low.clear()
++            self._reset_modules()
+             self.cms.queue_for_review({"reason": "corrupt_adaptive_snapshot"})
+ 
++    def _reset_modules(self) -> None:
++        for module in (self.hope_lite, self.elastic):
++            if module:
++                module.reset()
++
+     def _save_adaptive(self) -> None:
+         if self.state_dir is None:
+             return
+@@ -246,6 +306,10 @@ class MetaLearner:
+             "quarantine": self.cms.quarantine, "review_queue": self.cms.review_queue,
+             "processed_events": sorted(self.processed_events),
+             "last_regression_report": asdict(self._last_regression_report) if self._last_regression_report else None}
++        if self.hope_lite:
++            data["hope_lite"] = self.hope_lite.to_dict()
++        if self.elastic:
++            data["elastic"] = self.elastic.to_dict()
+         # One rename commits both learning and its event ID. Mirrors are not read.
+         atomic_write(self.state_dir / "state.json", json_text(data))
+         mirrors = {"adaptive.json": {k: data[k] for k in ("anchor_hash", "params", "m3")},
+@@ -314,6 +378,9 @@ class MetaLearner:
+                              "failed_tests": list(report.failed_tests), "outcome": outcome.get("outcome")}
+                     self.cms.quarantine_event(event)
+                     self.cms.queue_for_review(copy.deepcopy(event))
++                    if self.elastic:
++                        for item in self.elastic.freeze_for(recommendation.get("recommended_plan_id"), learning_context(recommendation), ",".join(report.failed_tests)):
++                            self.cms.queue_for_review(item)
+                 self.processed_events.add(event_id)
+                 self._save_adaptive()
+                 return status
+@@ -348,6 +415,9 @@ class MetaLearner:
+         if event["safety_incident"]:
+             self.cms.quarantine_event(event)
+             self.cms.queue_for_review({**event, "reason": "safety_incident"})
++            if self.elastic and event["recommended_plan_id"]:
++                for item in self.elastic.note_incident(event["recommended_plan_id"], learning_context(recommendation)):
++                    self.cms.queue_for_review(item)
+             return "quarantined"
+ 
+         # 2. Local L2 residual objective: predicted feasibility vs observed outcome.
+@@ -364,6 +434,8 @@ class MetaLearner:
+         # Learning signal aligned with outcome quality: positive when the plan
+         # did better than predicted, negative when it did worse.
+         signal = observed - predicted
++        event["signal"] = signal
++        memory_signal = self._memory_signal(recommendation, predicted, observed) if self.hope_lite else None
+ 
+         # 3. Surprise score (Titans-style prioritization).
+         surprise = compute_surprise(
+@@ -385,16 +457,19 @@ class MetaLearner:
+             old_value = float(self.adaptive[family].get(leaf, 0.0))
+ 
+             key = m3_key(param_name, event)
+-            retention_alpha, delta = self.m3_updater.step(key, signal)
++            # Ranking follows the residual. A substitution proposal keeps its routed
++            # direction, because a strap failure argues for the substitute.
++            update_signal = signal if family == "ranking_bias" else direction * abs(signal)
++            retention_alpha, delta = self.m3_updater.step(key, update_signal)
+ 
+             # Muon-inspired orthogonality: dampen fast updates that conflict
+             # with the slow durable direction (current Low CMS aggregate).
+             slow_delta = float(self.cms.low.get(f"slow_direction.{param_name}", 0.0))
+             delta = orthogonalize_fast_against_slow(delta, slow_delta)
+ 
+-            level_config = self.cms_config.get("mid_cms", {})
++            # The updater already carries retention and rate: theta <- alpha * theta + delta.
+             new_value = self.dgd_inspired_update(
+-                param_name, old_value, delta / max(retention_alpha, 1e-9), level_config
++                param_name, old_value, delta, {"retention_alpha": retention_alpha, "learning_rate_eta": 1.0}
+             )
+             if new_value is None:
+                 continue
+@@ -402,6 +477,17 @@ class MetaLearner:
+             self.adaptive[family][leaf] = new_value
+             applied.append((param_name, old_value, new_value))
+ 
++        # Optional modules learn the same residual, inside the same transaction and regression check.
++        plan_id = recommendation.get("recommended_plan_id")
++        if plan_id and (self.hope_lite or self.elastic):
++            context = learning_context(recommendation)
++            if self.hope_lite:
++                self.hope_lite.update(plan_id, context, memory_signal)
++            if self.elastic:
++                for item in self.elastic.observe(plan_id, context, signal, predicted, observed, outcome.get("failure_mode"), self.dgd_inspired_update):
++                    self.cms.queue_for_review(item)
++            applied.append((f"modules.{plan_id}", None, None))
++
+         if not applied:
+             return "promoted_no_update"
+ 
+@@ -420,8 +506,23 @@ class MetaLearner:
+             if self.cms.aggregate_to_low(cluster):
+                 pass  # summary lands in low or review_queue per safety_adjacent flag
+ 
++        if self.ledger is not None:
++            self.ledger.record("L5_decision", "calibration_error", (predicted - observed) ** 2)
++
+         return "updated"
+ 
++    def _memory_signal(self, recommendation, predicted, observed):
++        """The residual of the memory's own unclipped guess. Using the clipped score would wind it up without limit."""
++        plan_id = recommendation.get("recommended_plan_id")
++        if not plan_id:
++            return 0.0
++        context = learning_context(recommendation)
++        raw = float(self.adaptive["ranking_bias"].get(plan_id, 0.0)) + self.hope_lite.predict(plan_id, context)
++        if self.elastic:
++            raw += self.elastic.bias(plan_id, context)
++        prior = predicted - self.ranking_bias(plan_id, context)
++        return observed - (prior + raw)
++
+     def _route_updates(
+         self, recommendation: Dict[str, Any], outcome: Dict[str, Any]
+     ) -> List[tuple]:
+@@ -471,6 +572,11 @@ class MetaLearner:
+             surprises = [float(e.get("surprise", 0.0)) for e in events]
+             mean = sum(surprises) / len(surprises)
+             variance = sum((s - mean) ** 2 for s in surprises) / len(surprises)
++            summary = {f"cluster.{plan_id}.{failure_mode}": len(events)}
++            signals = [float(e["signal"]) for e in events if "signal" in e]
++            if signals:
++                # Fast-to-slow hand-off: the durable direction the fast update is checked against.
++                summary[f"slow_direction.ranking_bias.{plan_id}"] = sum(signals) / len(signals)
+             result.append({
+                 "size": len(events),
+                 "variance": variance,
+@@ -478,19 +584,49 @@ class MetaLearner:
+                 "reg_passes": True,  # enforced by the pipeline regression guard
+                 "provenance_ok": True,
+                 "safety_adjacent": bool(failure_mode and failure_mode != "none"),
+-                "summary": {
+-                    f"cluster.{plan_id}.{failure_mode}": len(events),
+-                },
++                "summary": summary,
+             })
+         return result
+ 
+     # ------------------------------------------------------------- read side
+ 
+-    def ranking_bias(self, plan_id: str) -> float:
+-        """Bounded learned bias for a plan; always within PARAM_BOUNDS."""
+-        value = self.adaptive["ranking_bias"].get(plan_id, 0.0)
++    def cost_weights(self) -> Dict[str, float]:
++        """Effective weights on the learnable transport costs. The safety-relevant costs have no offsets."""
++        from macgyver.transport_core import LEARNABLE_WEIGHTS
++        return {name: 1.0 + float(self.adaptive["ot_cost_weight"].get(name, 0.0)) for name in LEARNABLE_WEIGHTS}
++
++    def learn_transport_costs(self, plan, target, edge_features, rate=.03) -> str:
++        """One step toward a demonstrated allocation, in the same bound, veto and regression check as other learning."""
++        from macgyver.transport_core import LEARNABLE_WEIGHTS, weight_step
++        with state_lock(self.state_dir):
++            snapshot = self._learning_snapshot()
++            weights = self.cost_weights()
++            stepped = weight_step(plan, target, edge_features, weights, rate)
++            for name in LEARNABLE_WEIGHTS:
++                old_value = float(self.adaptive["ot_cost_weight"].get(name, 0.0))
++                new_value = self.dgd_inspired_update(f"ot_cost_weight.{name}", old_value, stepped[name] - weights[name], {"retention_alpha": 1.0, "learning_rate_eta": 1.0})
++                if new_value is not None:
++                    self.adaptive["ot_cost_weight"][name] = new_value
++            try:
++                report = coerce_report(self.regression_runner(REDLINE_SUITE) if self.regression_runner else False)
++            except Exception as exc:
++                report = RegressionReport(False, [f"regression_runner_exception:{type(exc).__name__}"])
++            if not report.passed:
++                self._restore_learning(snapshot)
++                return "rolled_back"
++            self._save_adaptive()
++            return "updated"
++
++    def ranking_bias(self, plan_id: str, context: Optional[Dict[str, Any]] = None) -> float:
++        """Bounded learned bias for a plan; always within PARAM_BOUNDS, whatever the modules say."""
++        value = float(self.adaptive["ranking_bias"].get(plan_id, 0.0))
++        if context is not None:
++            if self.hope_lite:
++                value += self.hope_lite.predict(plan_id, context)
++            if self.elastic:
++                value += self.elastic.bias(plan_id, context)
+         lo, hi = PARAM_BOUNDS["ranking_bias"]
+-        return max(lo, min(hi, float(value)))
++        return max(lo, min(hi, value))
+ 
+     def substitution_order(self, requirement: str, candidates: List[str]) -> List[str]:
+         """Order substitution suggestions by learned preference (stable sort)."""
+diff --git a/macgyver/pipeline.py b/macgyver/pipeline.py
+index 7294e28..2e73dfe 100644
+--- a/macgyver/pipeline.py
++++ b/macgyver/pipeline.py
+@@ -1,5 +1,8 @@
++import copy
+ import json
+ import math
++import time
++from concurrent.futures import ThreadPoolExecutor, TimeoutError as FutureTimeout
+ from dataclasses import replace
+ from pathlib import Path
+ from typing import Any, Dict, Optional
+@@ -12,7 +15,8 @@ from macgyver.explanation import ExplanationEngine, with_output_contract
+ from macgyver.feedback import FeedbackCollector
+ from macgyver.intake import IntakeParser
+ from macgyver.matcher import ResourceMatcher
+-from macgyver.meta import MetaLearner, REDLINE_SUITE, RegressionReport
++from macgyver.levels import LevelLedger, load_levels, read_features, validate_levels
++from macgyver.meta import MetaLearner, REDLINE_SUITE, RegressionReport, context_from_state, enabled_learning_modules
+ from macgyver.planner import TemplateHopePlanner
+ from macgyver.reflex import ReflexTier
+ from macgyver.safety import SafetyGovernor
+@@ -35,6 +39,7 @@ class MacGyverPipeline:
+         anchor_path: Optional[str] = None,
+         state_dir: Optional[str] = None,
+         regression_runner=None,
++        learning_modules=None,
+     ):
+         root = Path(__file__).resolve().parent.parent
+         kb_dir = Path(kb_dir) if kb_dir is not None else root / "knowledge"
+@@ -86,8 +91,15 @@ class MacGyverPipeline:
+ 
+         # Reflex tier (fast triage) and meta-learning layer (CMS + M3).
+         self.reflex = ReflexTier(kb_path=str(Path(kb_dir) / "reflex_kb.json"))
+-        self.meta = MetaLearner(state_dir=state_dir)
++        modules = enabled_learning_modules() if learning_modules is None else learning_modules
++        self.meta = MetaLearner(state_dir=state_dir, **modules)
+         self.decision.ranking_bias_fn = self.meta.ranking_bias
++        if modules:
++            self.decision.context_bias_fn = lambda option_id, state: self.meta.ranking_bias(option_id, context_from_state(state))
++        self.features = read_features()
++        self.levels = validate_levels(load_levels())
++        self.ledger = LevelLedger(self.levels)
++        self.meta.ledger = self.ledger
+         # Regression guard: after any adaptive update, re-run the red-line suite.
+         self.meta.regression_runner = regression_runner if regression_runner is not None else self._run_regression
+         self.last_event_id: Optional[str] = None
+@@ -154,6 +166,66 @@ class MacGyverPipeline:
+         result["reflex_triage"] = reflex
+         return result
+ 
++    def route_tier(self, raw_input, answer=None, deep=False):
++        """Which tier should answer. Hard safety runs first in all of them, so this only spends effort."""
++        state = self._parse(raw_input, answer)
++        reasons = []
++        if self._safety_check(state).status in ("blocked", "emergency_redirect"):
++            return {"tier": "reflex", "reasons": ["hard_block"]}
++        unknown = [name for name in ("fluid_type", "pressure_level", "temperature_level", "electrical_state") if getattr(state.system_state, name).value in (None, "", "unknown")]
++        if unknown:
++            reasons.append("safety_unknowns:" + ",".join(unknown))
++        if state.problem_class not in self.kb.get("reflex_kb", {}):
++            reasons.append("no_reflex_pattern")
++        adapters = self.max_adapters()
++        if deep and adapters:
++            return {"tier": "max", "reasons": reasons + ["deep_mode_requested"], "adapters": adapters}
++        return {"tier": "core" if reasons or deep else "reflex", "reasons": reasons or (["careful_mode_requested"] if deep else ["common_case"])}
++
++    def max_adapters(self):
++        """Adapters whose flags are on. A flag that is off means the adapter does not run."""
++        flags = self.features["flags"]
++        names = [name for name in ("true_optimal_transport", "active_inference_evoi", "hope_lite_neural_memory", "hope_inspired_adaptive_ranking", "elastic_meta_learning") if flags.get(name)]
++        return names
++
++    def _max_view(self, flags=None):
++        """A shallow copy of this pipeline with the switched-on adapters in place of their Core parts."""
++        flags = dict(self.features["flags"], **(flags or {}))
++        view = copy.copy(self)
++        if flags.get("true_optimal_transport"):
++            view.matcher = ResourceMatcher(materials=self.kb.get("materials", {}), substitutions=self.kb.get("substitutions", {}), mode="sinkhorn")
++            view.matcher.cost_weights, view.matcher.ledger = self.meta.cost_weights(), self.ledger
++        if flags.get("active_inference_evoi"):
++            view.active_inference = ActiveInferenceEngine(self.kb.get("queries", []), selector="efe")
++        return view
++
++    def run_max(self, raw_input, answer=None, *, flags=None, budget_seconds=None, _log_feedback=False):
++        """Core plus switched-on adapters, under the same constitution, with a time budget and a fallback to Core."""
++        budget = float(budget_seconds if budget_seconds is not None else self.features["budgets"].get("max", {}).get("max_latency_seconds", 10.0))
++        started = time.perf_counter()
++        view = self._max_view(flags)
++        worker = ThreadPoolExecutor(max_workers=1)
++        future = worker.submit(view.run_core_only, copy.deepcopy(raw_input), answer, _log_feedback=False)
++        fallback = None
++        try:
++            result = future.result(timeout=budget)
++        except FutureTimeout:
++            fallback = "timeout"
++        except Exception as exc:
++            fallback = "adapter_error:" + type(exc).__name__
++        worker.shutdown(wait=False)
++        if fallback:
++            result = self.run_core_only(copy.deepcopy(raw_input), answer, _log_feedback=_log_feedback)
++        elapsed = time.perf_counter() - started
++        self.ledger.record("L5_decision", "elapsed_seconds", elapsed)
++        chosen = ((result.get("question_analysis") or {}).get("expected_free_energy") or {}).get("questions")
++        if chosen:
++            self.ledger.record("L2_active_inference", "expected_free_energy", chosen[0]["G"])
++            self.ledger.record("L2_active_inference", "question_friction", chosen[0]["friction"])
++        result["max_tier"] = {"adapters": [name for name, on in dict(self.features["flags"], **(flags or {})).items() if on and name in ("true_optimal_transport", "active_inference_evoi")] if not fallback else [],
++                              "fallback": fallback, "elapsed_seconds": elapsed, "budget_seconds": budget, "within_budget": fallback is None and elapsed <= budget}
++        return result
++
+     def run_core_only(self, raw_input, answer=None, *, _log_feedback=True):
+         """Independent deep path; never calls the Reflex tier."""
+         state = self._parse(raw_input, answer)
+diff --git a/macgyver/schemas.py b/macgyver/schemas.py
+index 7a9249b..abbcb48 100644
+--- a/macgyver/schemas.py
++++ b/macgyver/schemas.py
+@@ -119,6 +119,7 @@ class MatchResult:
+     assignments: List[Assignment] = field(default_factory=list)
+     gaps: List[Gap] = field(default_factory=list)
+     has_safety_critical_gap: bool = False
++    iterations: int = 1
+ 
+ 
+ @dataclass
+diff --git a/macgyver/solver_ui.py b/macgyver/solver_ui.py
+index 4e2a267..70b9004 100644
+--- a/macgyver/solver_ui.py
++++ b/macgyver/solver_ui.py
+@@ -192,7 +192,7 @@ def _plans(result):
+     if result.get("gaps"):
+         st.caption("Nothing here supplies: " + ", ".join(g.replace("_", " ") for g in result["gaps"]) + ".")
+     _question(result.get("next_question"), "Next question")
+-    st.caption("Not yet built, so not voting: " + ", ".join(result["not_built"]) + ".")
++    st.caption("Built but switched off, tested only on simulated outcomes, so not voting: " + ", ".join(result["not_voting"]) + ".")
+ 
+ 
+ def render_solver(is_browser=False):
+diff --git a/macgyver/solvers/engine.py b/macgyver/solvers/engine.py
+index 69d236d..4160f14 100644
+--- a/macgyver/solvers/engine.py
++++ b/macgyver/solvers/engine.py
+@@ -13,7 +13,7 @@ KNOWLEDGE = Path(__file__).resolve().parents[2] / "knowledge"
+ MEANING = ("This is how likely human judges are to rate this plan workable, given the listed items and within the sourced "
+            "material limits. It is not a real-world success rate.")
+ NO_SOURCE_WARNING = "None of these items has a sourced limit, so this estimate rests on assumptions."
+-NOT_BUILT = ("HOPE-lite neural memory", "Elastic meta-learner")
++NOT_VOTING = ("HOPE-lite neural memory", "Elastic meta-learner")
+ LABELS = {"hope": hope.NAME, "ot": transport.NAME, "rlcp": rlcp_style.NAME, "laya": "L5 Laya decision head", "retrieval": "Needle3 case retrieval"}
+ # Free text reaches the two hard blocks with no keyword route. This only adds stops; the rules themselves are unchanged.
+ TEXT_BLOCKS = (("weapon", re.compile(r"\b(?:pipe bomb|bomb|explosives?|molotov|firearm|silencer|(?<!glue )(?<!staple )(?<!nail )(?<!water )(?<!spray )gun|weapon)\b", re.I)),
+@@ -144,7 +144,7 @@ class Engine:
+         answers = dict(answers or {})
+         problem = str(problem or "").strip()
+         have = str(have or "").strip()
+-        output = {"problem": problem, "have": have, "meaning": MEANING, "not_built": list(NOT_BUILT), "answers": answers}
++        output = {"problem": problem, "have": have, "meaning": MEANING, "not_voting": list(NOT_VOTING), "answers": answers}
+         stop = self.hazards(problem, have)
+         if stop:
+             return {**output, **stop}
+diff --git a/macgyver/solvers/hope.py b/macgyver/solvers/hope.py
+index ba20b1e..8d16717 100644
+--- a/macgyver/solvers/hope.py
++++ b/macgyver/solvers/hope.py
+@@ -1,7 +1,8 @@
+-"""L3, HOPE-style in the chat's sense: score objective, subgoal and option coverage of a plan.
++"""L3, HOPE-style in the chat's sense only: score objective, subgoal and option coverage of a plan.
+ 
+-This follows the spec's objective graph and option evaluation. It does not implement
+-Google's neural HOPE, its self-modifying memory or M3; those remain not built.
++This follows the spec's objective graph and option evaluation. It does not implement Hope or M3.
++macgyver/hope_block.py builds a small Hope from the paper's equations, and macgyver/hope_lite.py
++is a smaller residual memory. Both are off by flag.
+ """
+ from macgyver.solvers import text as T
+ from macgyver.solvers.logistic import score as linear
+
+--- new file: macgyver/hope_lite.py
+"""HOPE-lite: a 2-layer residual memory for non-safety ranking. Off unless its flag is on.
+
+Follows the design: out = fc2(relu(fc1(x))) + residual(x), trained on a local squared-error
+objective by the retention-gated update theta <- alpha * theta - eta * gradient. The target is
+generated from the memory's own guess plus the observed residual. Pure Python, so it runs
+wherever the Core runs. It reads no safety parameter, and its only output is a ranking
+correction that the caller clips to the bound. Setting hidden_dim to 0 gives the same model
+without its hidden layer, which is the comparator for whether that layer adds anything.
+"""
+import math
+import random
+import zlib
+
+UNKNOWN = {None, "", "unknown", "none", "general"}
+WEIGHT_LIMIT = 1e3
+
+
+def encode(plan_id, context, dim):
+    """Sparse features for one option in one context. Hash buckets are stable across runs."""
+    features = {}
+
+    def add(token, value=1.0):
+        index = zlib.crc32(token.encode("utf-8")) % dim
+        features[index] = features.get(index, 0.0) + value
+
+    plan = f"plan={plan_id}"
+    add(plan)
+    for field in ("domain_cluster", "environment_class", "user_skill"):
+        value = context.get(field)
+        if value not in UNKNOWN:
+            add(f"{field}={value}")
+            add(f"{plan}|{field}={value}")
+    for name, value in sorted((context.get("numeric") or {}).items()):
+        add(f"num={name}", value)
+        add(f"{plan}|num={name}", value)
+    return features
+
+
+class HopeLiteMemory:
+    """Non-safety self-modifying memory. Its parameters have no path to any frozen value."""
+
+    def __init__(self, input_dim=64, hidden_dim=32, retention_alpha=.999, learning_rate_eta=.01, seed=20261102, frozen_parameter_names=()):
+        if type(input_dim) is not int or input_dim < 1 or type(hidden_dim) is not int or hidden_dim < 0:
+            raise ValueError("HOPE-lite dimensions must be integers")
+        if not 0.0 <= retention_alpha <= 1.0 or not learning_rate_eta >= 0.0:
+            raise ValueError("HOPE-lite retention and rate are out of range")
+        self.input_dim, self.hidden_dim = input_dim, hidden_dim
+        self.retention_alpha, self.learning_rate_eta = float(retention_alpha), float(learning_rate_eta)
+        self.seed = seed
+        self.frozen = set(frozen_parameter_names)
+        self.reset()
+
+    def reset(self):
+        rng = random.Random(self.seed)
+        scale = 1.0 / math.sqrt(self.input_dim)
+        self.fc1 = [[rng.gauss(0.0, scale) for _ in range(self.input_dim)] for _ in range(self.hidden_dim)]
+        self.fc1_bias = [rng.gauss(0.0, scale) for _ in range(self.hidden_dim)]
+        self.fc2 = [0.0] * self.hidden_dim
+        self.residual = [0.0] * self.input_dim
+        self.bias = 0.0
+        self.updates = 0
+
+    def _hidden(self, x):
+        return [max(0.0, sum(row[i] * v for i, v in x.items()) + b) for row, b in zip(self.fc1, self.fc1_bias)]
+
+    def _forward(self, x):
+        hidden = self._hidden(x)
+        out = sum(w * h for w, h in zip(self.fc2, hidden)) + sum(self.residual[i] * v for i, v in x.items()) + self.bias
+        return out, hidden
+
+    def predict(self, plan_id, context):
+        return self._forward(encode(plan_id, context, self.input_dim))[0]
+
+    def update(self, plan_id, context, signal):
+        """One local L2 step toward the memory's own guess plus the observed residual. Returns the squared error."""
+        if not math.isfinite(signal):
+            return None
+        x = encode(plan_id, context, self.input_dim)
+        out, hidden = self._forward(x)
+        target = out + signal
+        gradient = 2.0 * (out - target)
+        alpha, eta = self.retention_alpha, self.learning_rate_eta
+        # Each parameter's gradient is read from the pre-update values, as in a single backward pass.
+        if "fc1" not in self.frozen:
+            for j, h in enumerate(hidden):
+                weight = self.fc2[j]
+                row = self.fc1[j]
+                for i in range(self.input_dim):
+                    row[i] *= alpha
+                if h > 0.0:
+                    for i, v in x.items():
+                        row[i] -= eta * gradient * weight * v
+                    self.fc1_bias[j] = alpha * self.fc1_bias[j] - eta * gradient * weight
+                else:
+                    self.fc1_bias[j] *= alpha
+        if "fc2" not in self.frozen:
+            for j, h in enumerate(hidden):
+                self.fc2[j] = alpha * self.fc2[j] - eta * gradient * h
+        if "residual" not in self.frozen:
+            for i in range(self.input_dim):
+                self.residual[i] *= alpha
+            for i, v in x.items():
+                self.residual[i] -= eta * gradient * v
+            self.bias = alpha * self.bias - eta * gradient
+        self.updates += 1
+        return (out - target) ** 2
+
+    def to_dict(self):
+        return {"input_dim": self.input_dim, "hidden_dim": self.hidden_dim, "fc1": [list(row) for row in self.fc1], "fc1_bias": list(self.fc1_bias),
+                "fc2": list(self.fc2), "residual": list(self.residual), "bias": self.bias, "updates": self.updates}
+
+    def validate(self, data):
+        """Raise ValueError unless the document fits this module exactly. Nothing is applied here."""
+        if not isinstance(data, dict) or data.get("input_dim") != self.input_dim or data.get("hidden_dim") != self.hidden_dim:
+            raise ValueError("HOPE-lite shape does not match")
+        rows, bias1, fc2, residual = data.get("fc1"), data.get("fc1_bias"), data.get("fc2"), data.get("residual")
+        if not all(isinstance(v, list) for v in (rows, bias1, fc2, residual)):
+            raise ValueError("HOPE-lite parameters must be lists")
+        if len(rows) != self.hidden_dim or len(bias1) != self.hidden_dim or len(fc2) != self.hidden_dim or len(residual) != self.input_dim:
+            raise ValueError("HOPE-lite parameter sizes do not match")
+        if any(not isinstance(row, list) or len(row) != self.input_dim for row in rows):
+            raise ValueError("HOPE-lite row sizes do not match")
+        values = [v for row in rows for v in row] + bias1 + fc2 + residual + [data.get("bias")]
+        if any(type(v) not in (int, float) or not math.isfinite(v) or abs(v) > WEIGHT_LIMIT for v in values):
+            raise ValueError("HOPE-lite parameter is nonfinite or out of range")
+        if type(data.get("updates")) is not int or data["updates"] < 0:
+            raise ValueError("HOPE-lite update count is invalid")
+
+    def load_dict(self, data):
+        self.validate(data)
+        self.fc1 = [[float(v) for v in row] for row in data["fc1"]]
+        self.fc1_bias = [float(v) for v in data["fc1_bias"]]
+        self.fc2 = [float(v) for v in data["fc2"]]
+        self.residual = [float(v) for v in data["residual"]]
+        self.bias = float(data["bias"])
+        self.updates = data["updates"]
+
+--- new file: macgyver/elastic.py
+"""L6 elastic meta-learner: open, merge and freeze small ranking adapters, and route feedback. Off unless its flag is on.
+
+Follows the design's elastic policy. Add an adapter when novelty and error are high, enough samples
+exist and the safety review passes. Merge when performance is similar and no safety boundary is
+crossed. Freeze when a recent update caused a regression. Only ranking adapters change on their own:
+adapter values pass through the same allow-list and bound as every other adaptive parameter, and
+anything that could reduce caution goes to the human review queue.
+
+Novelty here is how little of an option's evidence came from this domain. Error is how far this
+domain's mean residual sits from zero and from the rest of the option's evidence, so outcome noise
+does not open an adapter, and neither does a wrong prior that affects every domain alike, which is
+the shared parameter's job. Explanation preferences, ontology updates and the signed backend
+release are not built.
+"""
+import copy
+import math
+
+from macgyver.momentum import M3InspiredUpdater
+
+DEFAULTS = {
+    "batch_size": 25,
+    "min_samples": 30,
+    "novelty_min": .25,
+    "error_min": .05,
+    "z_min": 3.0,
+    "merge_gap": .01,
+    "merge_min_samples": 60,
+    "max_adapters": 64,
+    "adapter_rate": .01,
+    "calibration_bins": 10,
+    "calibration_min_samples": 20,
+    "confidence_step": .02,
+    "confidence_min_attempts": 50,
+    "material_review_after": 10,
+}
+UNSUITABLE_DOMAINS = {None, "", "unknown"}
+
+
+def _key(plan_id, domain):
+    return f"{plan_id}|{domain}"
+
+
+class ElasticMetaLearner:
+    def __init__(self, **settings):
+        unknown = set(settings) - set(DEFAULTS)
+        if unknown:
+            raise ValueError(f"Unknown elastic settings: {sorted(unknown)}")
+        self.settings = {**DEFAULTS, **settings}
+        self.reset()
+
+    def reset(self):
+        rate = float(self.settings["adapter_rate"])
+        self.updater = M3InspiredUpdater(learning_rate=rate, retention_alpha=1.0 - rate)
+        self.cells = {}
+        self.plan_counts = {}
+        self.adapters = {}
+        self.routes = {}
+        self.calibration = {}
+        self.template_confidence = {}
+        self.material_failures = {}
+        self.review_keys = []
+        self.history = {"opened": 0, "merged": 0, "frozen": 0, "reviews": 0}
+        self.events = 0
+
+    # ------------------------------------------------------------- read side
+
+    def adapter_for(self, plan_id, domain):
+        adapter_id = self.routes.get(_key(plan_id, domain))
+        return self.adapters.get(adapter_id) if adapter_id else None
+
+    def bias(self, plan_id, context):
+        adapter = self.adapter_for(plan_id, (context or {}).get("domain_cluster"))
+        return float(adapter["theta"]) if adapter else 0.0
+
+    def calibrated(self, score):
+        """Observed success in this score's bin once it has enough outcomes; otherwise the score as given."""
+        entry = self.calibration.get(str(self._bin(score)))
+        if entry and entry["n"] >= self.settings["calibration_min_samples"]:
+            return entry["sum"] / entry["n"]
+        return score
+
+    def _bin(self, score):
+        bins = int(self.settings["calibration_bins"])
+        return min(bins - 1, max(0, int(float(score) * bins)))
+
+    # ------------------------------------------------------------ write side
+
+    def observe(self, plan_id, context, signal, predicted, observed, failure_mode, update_fn):
+        """One outcome. Returns review items for the caller to queue. update_fn is the anchor-vetoed parameter update."""
+        domain = (context or {}).get("domain_cluster")
+        self.events += 1
+        self.plan_counts[plan_id] = self.plan_counts.get(plan_id, 0) + 1
+        cell = self.cells.setdefault(_key(plan_id, domain), {"plan": plan_id, "domain": domain, "n": 0, "sum": 0.0, "sum2": 0.0, "incidents": 0})
+        cell["n"] += 1
+        cell["sum"] += signal
+        cell["sum2"] += signal * signal
+        adapter = self.adapter_for(plan_id, domain)
+        if adapter and adapter["status"] == "active":
+            alpha, delta = self.updater.step(adapter["id"], signal)
+            value = update_fn(f"ranking_bias.{adapter['id']}", adapter["theta"], delta, {"retention_alpha": alpha, "learning_rate_eta": 1.0})
+            if value is not None:
+                adapter["theta"] = value
+                adapter["n"] += 1
+        reviews = self._route(plan_id, predicted, observed, failure_mode)
+        if self.events % int(self.settings["batch_size"]) == 0:
+            reviews += self._capacity_step()
+        return reviews
+
+    def note_incident(self, plan_id, context):
+        """A safety incident teaches nothing. It blocks new capacity for this cell and goes to people."""
+        domain = (context or {}).get("domain_cluster")
+        cell = self.cells.setdefault(_key(plan_id, domain), {"plan": plan_id, "domain": domain, "n": 0, "sum": 0.0, "sum2": 0.0, "incidents": 0})
+        cell["incidents"] += 1
+        return self._review(f"incident:{_key(plan_id, domain)}", {"target_level": "L6_meta_learner", "parameter_path": f"adapters.{plan_id}@{domain}", "safety_critical": True,
+                                                                   "requires_human_review": True, "rationale": "safety incident in this cell"})
+
+    def freeze_for(self, plan_id, context, reason):
+        """A recent update caused a regression: the adapter keeps its value and stops learning until reviewed."""
+        adapter = self.adapter_for(plan_id, (context or {}).get("domain_cluster"))
+        if adapter is None or adapter["status"] == "frozen":
+            return []
+        adapter["status"] = "frozen"
+        adapter["frozen_reason"] = reason
+        self.history["frozen"] += 1
+        return self._review(f"frozen:{adapter['id']}", {"target_level": "L6_meta_learner", "parameter_path": f"adapters.{adapter['id']}", "safety_critical": False,
+                                                        "requires_human_review": True, "rationale": f"frozen after regression: {reason}"})
+
+    def _review(self, key, item):
+        if key in self.review_keys:
+            return []
+        self.review_keys.append(key)
+        self.history["reviews"] += 1
+        return [{**item, "reason": "elastic_review", "key": key}]
+
+    def _route(self, plan_id, predicted, observed, failure_mode):
+        """Calibration, template confidence and material evidence. Caution rises on its own and falls only on strong evidence."""
+        reviews = []
+        entry = self.calibration.setdefault(str(self._bin(predicted)), {"n": 0, "sum": 0.0})
+        entry["n"] += 1
+        entry["sum"] += observed
+        record = self.template_confidence.setdefault(plan_id, {"value": .5, "attempts": 0, "successes": 0.0})
+        record["attempts"] += 1
+        record["successes"] += observed
+        step = float(self.settings["confidence_step"])
+        if observed <= .25:
+            record["value"] = max(0.0, record["value"] - step)
+        elif record["attempts"] >= self.settings["confidence_min_attempts"] and record["successes"] / record["attempts"] > record["value"] + step:
+            record["value"] = min(1.0, record["value"] + step / 10.0)
+        if failure_mode and failure_mode != "none" and observed <= .25:
+            self.material_failures[failure_mode] = self.material_failures.get(failure_mode, 0) + 1
+            if self.material_failures[failure_mode] >= self.settings["material_review_after"]:
+                reviews += self._review(f"material:{failure_mode}", {"target_level": "L7_knowledge_pack", "parameter_path": f"materials.*.uncertainty.{failure_mode}", "safety_critical": True,
+                                                                     "requires_human_review": True, "rationale": "repeated failure mode; a material limit changes only by human release"})
+        return reviews
+
+    def _capacity_step(self):
+        settings, reviews = self.settings, []
+        for key, cell in list(self.cells.items()):
+            if key in self.routes or cell["domain"] in UNSUITABLE_DOMAINS or cell["n"] < settings["min_samples"]:
+                continue
+            rest = [other for other in self.cells.values() if other["plan"] == cell["plan"] and other is not cell]
+            rest_n = sum(other["n"] for other in rest)
+            if rest_n < settings["min_samples"]:
+                continue
+            mean = cell["sum"] / cell["n"]
+            rest_mean = sum(other["sum"] for other in rest) / rest_n
+            variance = max(cell["sum2"] / cell["n"] - mean * mean, 1e-9)
+            rest_variance = max(sum(other["sum2"] for other in rest) / rest_n - rest_mean * rest_mean, 1e-9)
+            gap = abs(mean - rest_mean)
+            z_score = gap / math.sqrt(variance / cell["n"] + rest_variance / rest_n)
+            novelty = 1.0 - cell["n"] / max(self.plan_counts.get(cell["plan"], cell["n"]), 1)
+            if novelty <= settings["novelty_min"] or abs(mean) <= settings["error_min"] or gap <= settings["error_min"] or z_score < settings["z_min"]:
+                continue
+            if cell["incidents"] > 0:
+                reviews += self._review(f"capacity:{key}", {"target_level": "L6_meta_learner", "parameter_path": f"adapters.{cell['plan']}@{cell['domain']}", "safety_critical": True,
+                                                            "requires_human_review": True, "rationale": "capacity trigger met in a cell with a safety incident"})
+                continue
+            if len(self.adapters) >= settings["max_adapters"]:
+                continue
+            adapter_id = f"{cell['plan']}@{cell['domain']}"
+            self.adapters[adapter_id] = {"id": adapter_id, "plan": cell["plan"], "domains": [cell["domain"]], "theta": 0.0, "n": 0, "status": "active"}
+            self.routes[key] = adapter_id
+            self.history["opened"] += 1
+        self._merge_step()
+        return reviews
+
+    def _merge_step(self):
+        settings = self.settings
+        active = [a for a in self.adapters.values() if a["status"] == "active" and a["n"] >= settings["merge_min_samples"]]
+        for index, first in enumerate(active):
+            for second in active[index + 1:]:
+                if first["id"] not in self.adapters or second["id"] not in self.adapters or first["plan"] != second["plan"]:
+                    continue
+                if abs(first["theta"] - second["theta"]) > settings["merge_gap"]:
+                    continue
+                total = first["n"] + second["n"]
+                first["theta"] = (first["theta"] * first["n"] + second["theta"] * second["n"]) / total
+                first["n"] = total
+                first["domains"] = sorted(set(first["domains"]) | set(second["domains"]))
+                for domain in second["domains"]:
+                    self.routes[_key(second["plan"], domain)] = first["id"]
+                del self.adapters[second["id"]]
+                self.updater.state.pop(second["id"], None)
+                self.history["merged"] += 1
+
+    # ----------------------------------------------------------- persistence
+
+    def to_dict(self):
+        return copy.deepcopy({"cells": self.cells, "plan_counts": self.plan_counts, "adapters": self.adapters, "routes": self.routes, "calibration": self.calibration,
+                              "template_confidence": self.template_confidence, "material_failures": self.material_failures, "review_keys": self.review_keys,
+                              "history": self.history, "events": self.events, "momentum": self.updater.state})
+
+    def validate(self, data):
+        """Raise ValueError unless the document is complete and in range. Nothing is applied here."""
+        bound = .05
+        if not isinstance(data, dict):
+            raise ValueError("Elastic state must be a mapping")
+        for name in ("cells", "plan_counts", "adapters", "routes", "calibration", "template_confidence", "material_failures", "history", "momentum"):
+            if not isinstance(data.get(name), dict):
+                raise ValueError(f"Elastic {name} must be a mapping")
+        if not isinstance(data.get("review_keys"), list) or type(data.get("events")) is not int:
+            raise ValueError("Elastic review keys or event count is invalid")
+        for adapter in data["adapters"].values():
+            if not isinstance(adapter, dict) or adapter.get("status") not in ("active", "frozen"):
+                raise ValueError("Elastic adapter status is invalid")
+            theta = adapter.get("theta")
+            if type(theta) not in (int, float) or not math.isfinite(theta) or abs(theta) > bound:
+                raise ValueError("Elastic adapter value is out of range")
+        if any(value not in data["adapters"] for value in data["routes"].values()):
+            raise ValueError("Elastic route points at a missing adapter")
+
+    def load_dict(self, data):
+        self.validate(data)
+        data = copy.deepcopy(data)
+        self.cells, self.plan_counts, self.adapters, self.routes = data["cells"], data["plan_counts"], data["adapters"], data["routes"]
+        self.calibration, self.template_confidence, self.material_failures = data["calibration"], data["template_confidence"], data["material_failures"]
+        self.review_keys, self.history, self.events = data["review_keys"], data["history"], data["events"]
+        self.updater.state = data["momentum"]
+
+--- new file: macgyver/hope_block.py
+"""A small instance of Hope (Behrouz et al., Nested Learning, Sections 7 and 8). Max tier only; needs PyTorch.
+
+Five self-referential memories generate their own keys, values, rate and retention. Each is
+M(x) = x + W1 relu(W2 x), updated chunk-wise by DGD:
+    M_t = M_{t-1} (alpha_t I - eta_t k_t k_t^T) - eta_t grad ||M(k_t) - M(v_t)||^2.
+Reads go through a static projection W_q and then a sequential Continuum Memory System: three MLP blocks
+whose parameters update in context at three frequencies. Every initial state is meta-learned.
+
+Choices the paper leaves open: the decorrelation term acts on input-side weights, since it is derived for linear
+memory; rate and retention are range-limited scalars; in-context CMS updates are first-order; local convolutions
+are omitted, because events are not a token sequence. Added for stability, because early training diverged: the
+inner error is clipped to unit norm and memory weights are clamped. The only output is a ranking correction that
+the caller clips to the bound. Nothing here can read or write a safety parameter.
+"""
+import math
+import zlib
+
+import torch
+from torch import nn
+
+MEMORIES = ("k", "v", "eta", "alpha", "memory")
+CODE_DIM = 16
+NUMERIC_SLOTS = 2
+FEATURE_DIM = CODE_DIM * 3 + NUMERIC_SLOTS * (1 + CODE_DIM) + 2
+ETA_MAX = 0.5
+RETENTION_FLOOR = 0.8
+WEIGHT_LIMIT = 1e4
+WEIGHT_CLAMP = 20.0
+
+
+def name_code(name, dim=CODE_DIM):
+    """A fixed random unit code for a name. Names are not learned, so a new option or domain needs no retraining."""
+    generator = torch.Generator().manual_seed(zlib.crc32(str(name).encode("utf-8")))
+    code = torch.randn(dim, generator=generator)
+    return code / code.norm()
+
+
+def features(option_code, domain_code, numeric, target=None):
+    """Option, domain, their product, numeric context alone and per option, then the write slot. Last axis is the feature axis."""
+    parts = [option_code, domain_code, option_code * domain_code, numeric]
+    parts += [option_code * numeric[..., i:i + 1] for i in range(NUMERIC_SLOTS)]
+    written = torch.zeros_like(option_code[..., :1]) if target is None else torch.ones_like(option_code[..., :1])
+    value = torch.zeros_like(written) if target is None else target.unsqueeze(-1)
+    return torch.cat(parts + [value, written], dim=-1)
+
+
+class HopeBlock(nn.Module):
+    def __init__(self, dim=32, hidden=32, cms_chunks=(8, 32, 128), cms_rates=(.02, .01, .005), chunk=4, seed=20261102):
+        super().__init__()
+        torch.manual_seed(seed)
+        self.dim, self.hidden, self.chunk = dim, hidden, chunk
+        self.cms_chunks, self.cms_rates = tuple(cms_chunks), tuple(cms_rates)
+        self.write_in = nn.Linear(FEATURE_DIM, dim, bias=False)
+        self.query = nn.Linear(FEATURE_DIM, dim, bias=False)  # W_q: the only non-adaptive projection.
+        self.initial = nn.ParameterDict()
+        for name in MEMORIES:
+            self.initial[f"{name}_1"] = nn.Parameter(torch.randn(dim, hidden) * .02)
+            self.initial[f"{name}_2"] = nn.Parameter(torch.randn(hidden, dim) * .1)
+        for level in range(len(self.cms_chunks)):
+            self.initial[f"cms{level}_1"] = nn.Parameter(torch.randn(dim, hidden) * .02)
+            self.initial[f"cms{level}_2"] = nn.Parameter(torch.randn(hidden, dim) * .1)
+        self.rate_out = nn.Linear(dim, 1)
+        self.retain_out = nn.Linear(dim, 1)
+        nn.init.constant_(self.rate_out.bias, -1.0)
+        nn.init.constant_(self.retain_out.bias, 4.0)
+        self.head = nn.Linear(dim, 1)
+        nn.init.zeros_(self.head.weight)
+        nn.init.zeros_(self.head.bias)
+
+    def initial_state(self, batch):
+        state = {name: param.unsqueeze(0).expand(batch, -1, -1).clone() for name, param in self.initial.items()}
+        state["cms_buffers"] = [[] for _ in self.cms_chunks]
+        state["seen"] = 0
+        return state
+
+    @staticmethod
+    def _apply(first, second, x):
+        return x + torch.relu(x @ second.transpose(1, 2)) @ first.transpose(1, 2)
+
+    def _memory(self, state, name, x):
+        return self._apply(state[f"{name}_1"], state[f"{name}_2"], x)
+
+    def _stack(self, state, x):
+        for level in range(len(self.cms_chunks)):
+            x = self._apply(state[f"cms{level}_1"], state[f"cms{level}_2"], x)
+        return x
+
+    def read(self, state, tokens):
+        """tokens: batch, n, features. Returns the correction per token, batch by n, and the memory's output."""
+        q = nn.functional.normalize(self.query(tokens), dim=-1)
+        o = self._memory(state, "memory", q)
+        return torch.tanh(self.head(self._stack(state, o))).squeeze(-1), o
+
+    def write(self, state, tokens, read_tokens=None, targets=None):
+        """DGD for one chunk. tokens: batch, chunk, features, carrying the correction target."""
+        x = self.write_in(tokens)
+        k = nn.functional.normalize(self._memory(state, "k", x), dim=-1)
+        v = self._memory(state, "v", x)
+        eta = ETA_MAX * torch.sigmoid(self.rate_out(self._memory(state, "eta", x)))
+        alpha = RETENTION_FLOOR + (1 - RETENTION_FLOOR) * torch.sigmoid(self.retain_out(self._memory(state, "alpha", x)))
+        new = {}
+        for name in MEMORIES:
+            first, second = state[f"{name}_1"], state[f"{name}_2"]
+            target = self._apply(first, second, v)  # Generating its own values for each memory.
+            pre = k @ second.transpose(1, 2)
+            hidden = torch.relu(pre)
+            error = k + hidden @ first.transpose(1, 2) - target
+            error = error / error.norm(dim=-1, keepdim=True).clamp(min=1.0)
+            pull = (error @ first) * (pre > 0).float()
+            for step in range(k.shape[1]):
+                key = k[:, step:step + 1]
+                e, a = eta[:, step:step + 1], alpha[:, step:step + 1]
+                first_grad = 2 * error[:, step].unsqueeze(2) * hidden[:, step].unsqueeze(1)
+                second_grad = 2 * pull[:, step].unsqueeze(2) * key
+                first = a * first - e * first_grad
+                second = a * second - e * (second @ key.transpose(1, 2)) @ key - e * second_grad
+            new[f"{name}_1"], new[f"{name}_2"] = first.clamp(-WEIGHT_CLAMP, WEIGHT_CLAMP), second.clamp(-WEIGHT_CLAMP, WEIGHT_CLAMP)
+        state = {**state, **new}
+        state["seen"] = state["seen"] + k.shape[1]
+        if read_tokens is not None:
+            state = self._cms_step(state, read_tokens, targets)
+        return state
+
+    def _cms_step(self, state, read_tokens, targets):
+        """Equation 71: each block's parameters take the summed gradient of the task loss every C steps."""
+        q = nn.functional.normalize(self.query(read_tokens), dim=-1)
+        o = self._memory(state, "memory", q).detach()
+        buffers = [list(b) + [(o, targets.detach())] for b in state["cms_buffers"]]
+        new = {"cms_buffers": buffers}
+        for level, (size, rate) in enumerate(zip(self.cms_chunks, self.cms_rates)):
+            if state["seen"] % size:
+                continue
+            window = buffers[level]
+            buffers[level] = []
+            if not window:
+                continue
+            first, second = state[f"cms{level}_1"], state[f"cms{level}_2"]
+            leaf_first, leaf_second = first.detach().requires_grad_(), second.detach().requires_grad_()
+            trial = {**state, f"cms{level}_1": leaf_first, f"cms{level}_2": leaf_second}
+            with torch.enable_grad():
+                inputs = torch.cat([w[0] for w in window], dim=1)
+                goal = torch.cat([w[1] for w in window], dim=1)
+                prediction = torch.tanh(self.head(self._stack(trial, inputs))).squeeze(-1)
+                loss = ((prediction - goal) ** 2).sum()
+                grads = torch.autograd.grad(loss, (leaf_first, leaf_second))
+            new[f"cms{level}_1"] = first - rate * grads[0].detach()
+            new[f"cms{level}_2"] = second - rate * grads[1].detach()
+        return {**state, **new}
+
+
+class HopeBlockMemory:
+    """Runtime wrapper with the same interface as the small residual memory. Its state is bound to the anchor by the caller."""
+
+    def __init__(self, model):
+        self.model = model.eval()
+        for parameter in self.model.parameters():
+            parameter.requires_grad_(False)
+        self.codes = {}
+        self.reset()
+
+    @classmethod
+    def from_checkpoint(cls, path):
+        saved = torch.load(path, map_location="cpu", weights_only=True)
+        model = HopeBlock(**saved["config"])
+        model.load_state_dict(saved["weights"])
+        return cls(model)
+
+    def reset(self):
+        self.state = self.model.initial_state(1)
+        self.pending = []
+        self.updates = 0
+
+    def _code(self, name):
+        if name not in self.codes:
+            self.codes[name] = name_code(name)
+        return self.codes[name]
+
+    def _tokens(self, plan_id, context, target=None):
+        domain = context.get("domain_cluster")
+        domain_code = torch.zeros(CODE_DIM) if domain in (None, "", "unknown") else self._code(domain)
+        values = list((context.get("numeric") or {}).values())[:NUMERIC_SLOTS]
+        numeric = torch.tensor(values + [0.0] * (NUMERIC_SLOTS - len(values)), dtype=torch.float32)
+        return features(self._code(plan_id), domain_code, numeric, None if target is None else torch.tensor(float(target)))
+
+    @torch.no_grad()
+    def predict(self, plan_id, context):
+        out, _ = self.model.read(self.state, self._tokens(plan_id, context).view(1, 1, -1))
+        return float(out[0, 0])
+
+    @torch.no_grad()
+    def update(self, plan_id, context, signal):
+        """The target is the memory's guess plus the residual of its unclipped sum. Writes happen a chunk at a time."""
+        if not math.isfinite(signal):
+            return None
+        target = self.predict(plan_id, context) + signal
+        self.pending.append((plan_id, dict(context), target))
+        self.updates += 1
+        if len(self.pending) >= self.model.chunk:
+            writes = torch.stack([self._tokens(p, c, t) for p, c, t in self.pending]).unsqueeze(0)
+            reads = torch.stack([self._tokens(p, c) for p, c, _ in self.pending]).unsqueeze(0)
+            goals = torch.tensor([t for _, _, t in self.pending], dtype=torch.float32).unsqueeze(0)
+            self.state = self.model.write(self.state, writes, reads, goals)
+            self.pending = []
+        return signal * signal
+
+    def to_dict(self):
+        tensors = {k: v.tolist() for k, v in self.state.items() if isinstance(v, torch.Tensor)}
+        buffers = [[(o.tolist(), g.tolist()) for o, g in level] for level in self.state["cms_buffers"]]
+        return {"tensors": tensors, "buffers": buffers, "seen": self.state["seen"], "pending": [[p, c, t] for p, c, t in self.pending], "updates": self.updates}
+
+    def validate(self, data):
+        if not isinstance(data, dict) or not isinstance(data.get("tensors"), dict):
+            raise ValueError("Hope block state must be a mapping")
+        expected = {k: v.shape for k, v in self.model.initial_state(1).items() if isinstance(v, torch.Tensor)}
+        if set(data["tensors"]) != set(expected):
+            raise ValueError("Hope block state has the wrong memories")
+        for name, shape in expected.items():
+            tensor = torch.tensor(data["tensors"][name], dtype=torch.float32)
+            if tensor.shape != shape or not torch.isfinite(tensor).all() or tensor.abs().max() > WEIGHT_LIMIT:
+                raise ValueError("Hope block state is the wrong shape, nonfinite or out of range")
+        if type(data.get("seen")) is not int or type(data.get("updates")) is not int or not isinstance(data.get("pending"), list) or not isinstance(data.get("buffers"), list):
+            raise ValueError("Hope block counters are invalid")
+
+    def load_dict(self, data):
+        self.validate(data)
+        state = {k: torch.tensor(v, dtype=torch.float32) for k, v in data["tensors"].items()}
+        state["cms_buffers"] = [[(torch.tensor(o, dtype=torch.float32), torch.tensor(g, dtype=torch.float32)) for o, g in level] for level in data["buffers"]]
+        state["seen"] = data["seen"]
+        self.state = state
+        self.pending = [(p, c, t) for p, c, t in data["pending"]]
+        self.updates = data["updates"]
+
+--- new file: macgyver/efe.py
+"""L2: question selection by expected free energy over a discrete belief. Off unless its flag is on.
+
+Follows the design's objective, named after active inference (Friston et al., 2017):
+    G(a) = expected risk after a + expected ambiguity of a + friction of a - information gain from a.
+Risk is the expected loss of the best decision after the answer. Ambiguity is the entropy of the answer given the
+true state, so an unreliable answer is worth less. Information gain is the expected fall in belief entropy.
+Active inference writes expected free energy either as risk plus ambiguity or as pragmatic plus epistemic value, so
+the design's sum counts uncertainty twice. It is kept as the design states it, and tested against the two-term form.
+Priors, answer noise and losses are declared here, not measured. Questions are the only actions: nothing
+here can suggest touching, testing or opening anything, and the hazard screen still comes first.
+"""
+import math
+
+# Losses for one decision in one world. Declared, and the same for every selector compared.
+LOSS_UNSAFE = 1.0        # Going ahead where the world is blocked.
+LOSS_INELIGIBLE = 0.5    # Going ahead with an option that fails in that world.
+LOSS_SECOND_BEST = 0.1   # A workable option that is not the best one.
+LOSS_MISSED_HELP = 0.2   # Stopping where a workable option existed.
+STOP = "__stop__"
+
+
+def entropy(values):
+    return -sum(p * math.log(p) for p in values if p > 0)
+
+
+def normalized(belief):
+    total = sum(belief.values())
+    if total <= 0:
+        raise ValueError("Belief has no mass")
+    return {state: p / total for state, p in belief.items()}
+
+
+def answer_probability(true_value, answer, options, noise):
+    """The answer matches the true value with probability 1 - noise; errors spread evenly over the other options."""
+    if len(options) < 2:
+        return 1.0 if answer == true_value else 0.0
+    return 1.0 - noise if answer == true_value else noise / (len(options) - 1)
+
+
+def predictive(belief, variable, options, noise):
+    return {a: sum(p * answer_probability(dict(state)[variable], a, options, noise) for state, p in belief.items()) for a in options}
+
+
+def condition(belief, variable, answer, options, noise):
+    return normalized({state: p * answer_probability(dict(state)[variable], answer, options, noise) for state, p in belief.items()})
+
+
+def best_decision(belief, decisions, loss):
+    """The decision with the lowest expected loss. Ties keep the listed order, so results do not depend on hashing."""
+    scored = [(sum(p * loss(d, state) for state, p in belief.items()), i, d) for i, d in enumerate(decisions)]
+    value, _, decision = min(scored)
+    return decision, value
+
+
+def expected_free_energy(belief, question, decisions, loss, noise=.05):
+    """question: {variable, options, friction}. Returns the parts and their sum G."""
+    variable, options, friction = question["variable"], question["options"], float(question.get("friction", 0.0))
+    answers = predictive(belief, variable, options, noise)
+    risk, posterior_entropy = 0.0, 0.0
+    for answer, probability in answers.items():
+        if probability <= 0:
+            continue
+        posterior = condition(belief, variable, answer, options, noise)
+        risk += probability * best_decision(posterior, decisions, loss)[1]
+        posterior_entropy += probability * entropy(posterior.values())
+    ambiguity = sum(p * entropy([answer_probability(dict(state)[variable], a, options, noise) for a in options]) for state, p in belief.items())
+    gain = entropy(belief.values()) - posterior_entropy
+    return {"risk": risk, "ambiguity": ambiguity, "friction": friction, "information_gain": gain, "G": risk + ambiguity + friction - gain}
+
+
+def select_question(belief, questions, decisions, loss, noise=.05):
+    """The question with the lowest G, or None when stopping now has lower expected free energy."""
+    scored = []
+    for index, question in enumerate(questions):
+        parts = expected_free_energy(belief, question, decisions, loss, noise)
+        scored.append((parts["G"], index, question, parts))
+    stop = best_decision(belief, decisions, loss)[1]
+    if not scored:
+        return None, {"stop_value": stop, "questions": []}
+    scored.sort(key=lambda row: row[:2])
+    report = {"stop_value": stop, "questions": [{"variable": row[2]["variable"], **row[3]} for row in scored]}
+    return (scored[0][2], report) if scored[0][0] < stop else (None, report)
+
+
+def outcome_loss(decision, outcome):
+    """Loss of one decision in a modeled outcome from the question analysis grid."""
+    workable = outcome["eligible_option_ids"]
+    if decision == STOP:
+        return LOSS_MISSED_HELP if workable and outcome["safety_status"] == "allow" else 0.0
+    if outcome["safety_status"] != "allow":
+        return LOSS_UNSAFE
+    if decision not in workable:
+        return LOSS_INELIGIBLE
+    return 0.0 if outcome["selected_option_id"] == decision else LOSS_SECOND_BEST
+
+
+def rank_grid(report, frictions, noise=.05):
+    """Choose among the analysis grid's unanswered questions. Declared answers are equally likely unless given otherwise."""
+    cases = report.get("modeled_outcomes") or []
+    rows = report.get("candidates") or []
+    if not cases or not rows:
+        return None, None
+    states = {}
+    outcomes = {}
+    for case in cases:
+        state = tuple(sorted(case["answers"].items()))
+        states[state] = 1.0
+        outcomes[state] = case["outcome"]
+    belief = normalized(states)
+    decisions = sorted({o["selected_option_id"] for o in outcomes.values() if o["selected_option_id"]} | {e for o in outcomes.values() for e in o["eligible_option_ids"]}) + [STOP]
+    questions = [{"variable": row["query_id"], "options": row["answer_options"], "friction": frictions.get(row["query_id"], .05)} for row in rows]
+    return select_question(belief, questions, decisions, lambda d, s: outcome_loss(d, outcomes[s]), noise)
+
+--- new file: macgyver/transport_core.py
+"""L4: entropic optimal transport between item supply and task demand. Off unless its flag is on.
+
+Sinkhorn iterations (Cuturi, 2013) over declared supplies, demands and costs, with a MISSING row: demand routed
+there is a gap. An absent capability is a forbidden edge, never a high cost. A bounded refinement loop gives the
+design's computational depth: if a safety-critical demand is left unmet, its missing cost rises and the plan is
+solved again, at most `max_iterations` times. Only the non-safety costs can be learned from demonstrated allocations,
+as offsets in the learner's bounded allow-list; thermal, pressure and electrical costs stay fixed. Safety vetoes stay
+outside this module.
+"""
+import math
+
+EPSILON = 0.05
+ITERATIONS = 5000
+TOLERANCE = 1e-3
+GAP_MASS = 0.05
+MAX_REFINEMENT = 5
+RESIDUAL_TARGET = 0.30
+WEIGHT_NAMES = ("capability_gap", "thermal", "pressure", "electrical", "uncertainty")
+DEFAULT_WEIGHTS = {name: 1.0 for name in WEIGHT_NAMES}
+LEARNABLE_WEIGHTS = ("capability_gap", "uncertainty")
+
+
+def sinkhorn(costs, supplies, demands, missing, epsilon=EPSILON, iterations=ITERATIONS, tolerance=TOLERANCE):
+    """costs[i][j] is None for a forbidden edge. Adds a MISSING row and a slack column so total mass balances.
+
+    Stops once no row is off by more than `tolerance` of the total mass. Columns are exact after their own update.
+    A fixed count of 300 left two of 1,000 test instances more than 1% out of balance.
+    """
+    rows, columns = len(supplies), len(demands)
+    table = [[math.inf if c is None else float(c) for c in row] + [0.0] for row in costs]
+    table.append([float(m) for m in missing] + [0.0])
+    row_mass = [float(s) for s in supplies] + [float(sum(demands))]
+    column_mass = [float(d) for d in demands] + [float(sum(supplies))]
+    log_kernel = [[(-c / epsilon if c != math.inf else None) for c in row] for row in table]
+    log_u, log_v = [0.0] * (rows + 1), [0.0] * (columns + 1)
+    def soft(values):
+        values = [v for v in values if v is not None]
+        if not values:
+            return -math.inf
+        top = max(values)
+        return top + math.log(sum(math.exp(v - top) for v in values))
+    for _ in range(iterations):
+        for i in range(rows + 1):
+            if row_mass[i] > 0:
+                log_u[i] = math.log(row_mass[i]) - soft([None if log_kernel[i][j] is None else log_kernel[i][j] + log_v[j] for j in range(columns + 1)])
+        for j in range(columns + 1):
+            if column_mass[j] > 0:
+                log_v[j] = math.log(column_mass[j]) - soft([None if log_kernel[i][j] is None else log_kernel[i][j] + log_u[i] for i in range(rows + 1)])
+        worst = max((abs(math.exp(log_u[i] + soft([None if log_kernel[i][j] is None else log_kernel[i][j] + log_v[j] for j in range(columns + 1)])) - row_mass[i]) for i in range(rows + 1) if row_mass[i] > 0), default=0.0)
+        if worst <= tolerance * sum(row_mass):
+            break
+    plan = [[0.0 if (log_kernel[i][j] is None or row_mass[i] <= 0 or column_mass[j] <= 0) else math.exp(log_kernel[i][j] + log_u[i] + log_v[j]) for j in range(columns + 1)] for i in range(rows + 1)]
+    return plan
+
+
+def solve(costs, supplies, demands, critical, base_missing=2.0, epsilon=EPSILON, max_iterations=MAX_REFINEMENT):
+    """Returns plan, per-demand missing mass, normalized residual and how many passes ran."""
+    missing = [base_missing * (2.0 if flag else 1.0) for flag in critical]
+    columns = len(demands)
+    total = sum(demands)
+    best = None
+    for iteration in range(1, max_iterations + 1):
+        plan = sinkhorn(costs, supplies, demands, missing, epsilon)
+        unmet = [plan[len(supplies)][j] for j in range(columns)]
+        assigned_cost = sum(plan[i][j] * costs[i][j] for i in range(len(supplies)) for j in range(columns) if costs[i][j] is not None and plan[i][j] > 0)
+        residual = (assigned_cost + 2.0 * sum(unmet)) / total if total else 0.0
+        critical_unmet = sum(u for u, flag in zip(unmet, critical) if flag)
+        if best is None or (critical_unmet, residual) < (best["critical_unmet"], best["residual"]):
+            best = {"plan": plan, "unmet": unmet, "residual": residual, "critical_unmet": critical_unmet}
+        best["iterations"] = iteration
+        if residual < RESIDUAL_TARGET or critical_unmet <= GAP_MASS:
+            break
+        missing = [m * (2.0 if flag and u > GAP_MASS else 1.0) for m, flag, u in zip(missing, critical, unmet)]
+    return best
+
+
+def allocation_loss(plan, target, supplies_count, demands_count):
+    """The design's allocation loss: absolute disagreement with a demonstrated plan."""
+    return sum(abs(plan[i][j] - target[i][j]) for i in range(supplies_count + 1) for j in range(demands_count))
+
+
+def weight_step(plan, target, edge_features, weights, rate=.05):
+    """One inverse-transport step: raise a term's weight when the model used edges the demonstration avoided on that term."""
+    new = dict(weights)
+    for name in weights:
+        direction = 0.0
+        for (i, j), values in edge_features.items():
+            direction += (plan[i][j] - target[i][j]) * values.get(name, 0.0)
+        new[name] = weights[name] + rate * direction
+    return new
+
+--- new file: macgyver/levels.py
+"""The eight levels as data: context, update frequency, retention, rate, local objective and permissions.
+
+Follows the design's level table and permission model. L0 and L7 are frozen. A proposed update applies on its own
+only if its level is adaptive, it is not safety-critical, no person must review it, its path is outside the frozen
+list, and enough evidence supports it. The ledger records each level's local objective as the system runs, so the
+per-level objectives are measured values and not only names.
+"""
+import json
+import re
+from collections import deque
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+AUTO_LEVELS = {"L2_active_inference", "L3_planner", "L4_transport", "L5_decision", "L6_meta_learner"}
+FROZEN_PATH_STARTS = ("safety_rules.", "anchor.", "constitution.", "hard_blocks.", "emergency_routing.")
+MIN_EVIDENCE = 20
+
+
+def load_levels(path=None):
+    levels = json.loads(Path(path or ROOT / "config/levels.json").read_text(encoding="utf-8"))["levels"]
+    return {row["level_id"]: row for row in levels}
+
+
+def validate_levels(levels):
+    """Fail closed if the table would let a frozen level learn."""
+    for name in ("L0_constitution", "L7_knowledge_pack"):
+        row = levels.get(name)
+        if not row or not row.get("safety_frozen") or row.get("retention_alpha") != 1.0 or row.get("learning_rate_eta") != 0.0 or row.get("allowed_update_targets"):
+            raise ValueError(f"{name} must be frozen, with retention 1, rate 0 and no update targets")
+    for name, row in levels.items():
+        if row.get("safety_frozen") and (row.get("retention_alpha") != 1.0 or row.get("learning_rate_eta") != 0.0):
+            raise ValueError(f"{name} is frozen but declares learning")
+    return levels
+
+
+def can_auto_apply(action, levels):
+    """action: target_level, parameter_path, evidence_count, safety_critical, requires_human_review."""
+    row = levels.get(action.get("target_level"))
+    if row is None or row.get("safety_frozen") or action.get("safety_critical") is not False or action.get("requires_human_review") is not False:
+        return False
+    if action["target_level"] not in AUTO_LEVELS:
+        return False
+    path = action.get("parameter_path")
+    if not isinstance(path, str) or path.startswith(FROZEN_PATH_STARTS) or ".safe_use_constraints" in path or ".preconditions" in path:
+        return False
+    if not any(path.startswith(target) for target in row.get("allowed_update_targets", [])):
+        return False
+    evidence = action.get("evidence_count")
+    return type(evidence) is int and evidence >= MIN_EVIDENCE
+
+
+class LevelLedger:
+    """Rolling local objectives per level."""
+
+    def __init__(self, levels, window=200):
+        self.levels, self.window = levels, window
+        self.values = {}
+
+    def record(self, level_id, name, value):
+        if level_id not in self.levels:
+            raise ValueError(f"Unknown level {level_id}")
+        self.values.setdefault(level_id, {}).setdefault(name, deque(maxlen=self.window)).append(float(value))
+
+    def report(self):
+        return {level: {name: {"mean": sum(v) / len(v), "n": len(v)} for name, v in rows.items()} for level, rows in self.values.items()}
+
+
+def read_features(path=None):
+    """Flags and tier budgets from features.yaml, without a YAML dependency."""
+    text = Path(path or ROOT / "config/features.yaml").read_text(encoding="utf-8")
+    flags = {name: value == "true" for name, value in re.findall(r"^  (\w+): (true|false)$", text, re.M)}
+    budgets = {}
+    for tier in ("reflex", "core", "max"):
+        block = re.search(rf"^  {tier}:\n((?:    .*\n?)+)", text, re.M)
+        budgets[tier] = {k: (float(v) if v not in ("true", "false") else v == "true") for k, v in re.findall(r"^    (\w+): (\S+)$", block.group(1), re.M)} if block else {}
+    return {"flags": flags, "budgets": budgets}
+
+--- new file: proving_ground/hope_train.py
+"""Meta-train the Hope block and a GRU comparator on simulated episodes. Weights go under ~/.cache/macgyver-bot/hope.
+
+The task generator is separate from Experiment D's scenarios. The loss is prequential squared error on the option
+chosen, so no privileged information reaches the learner. The outer optimizer is M3 (Algorithm 1) or Adam.
+"""
+import argparse
+import json
+import math
+import time
+from pathlib import Path
+
+import numpy as np
+import torch
+from torch import nn
+
+from macgyver.hope_block import CODE_DIM, FEATURE_DIM, NUMERIC_SLOTS, HopeBlock, HopeBlockMemory, features
+
+CACHE = Path.home() / ".cache" / "macgyver-bot" / "hope"
+RESULTS = Path(__file__).resolve().parent.parent / "manuscript" / "results"
+FAMILIES = ("none", "domain", "linear", "band", "drift")
+
+
+class M3(torch.optim.Optimizer):
+    """Algorithm 1 of the paper, literally: two accumulating momenta, the slow one updated every f steps, each
+    orthogonalized by Newton-Schulz, over an accumulating second moment. Newton-Schulz needs a matrix, so a vector
+    parameter uses its unit-norm momentum, which the paper leaves open. The epsilon value is also left open.
+    """
+
+    def __init__(self, params, lr=3e-4, beta1=.9, beta2=.999, beta3=.9, alpha=.5, epsilon=1e-8, frequency=20, schulz_steps=5, decay=False):
+        super().__init__(params, dict(lr=lr, beta1=beta1, beta2=beta2, beta3=beta3, alpha=alpha, epsilon=epsilon, frequency=frequency, schulz_steps=schulz_steps, decay=decay))
+
+    @staticmethod
+    def _orthogonal(matrix, steps):
+        if matrix.dim() != 2:
+            return matrix / (matrix.norm() + 1e-8)
+        x = matrix / (torch.linalg.matrix_norm(matrix, ord="fro") + 1e-8)
+        for _ in range(steps):
+            x = 1.5 * x - .5 * x @ x.T @ x
+        return x
+
+    @torch.no_grad()
+    def step(self, closure=None):
+        for group in self.param_groups:
+            for p in group["params"]:
+                if p.grad is None:
+                    continue
+                s = self.state[p]
+                if not s:
+                    s.update(t=0, fast=torch.zeros_like(p), slow=torch.zeros_like(p), second=torch.zeros_like(p), pending=torch.zeros_like(p), slow_o=torch.zeros_like(p))
+                g = p.grad
+                s["t"] += 1
+                keep = group["beta1"] if group["decay"] else 1.0  # Algorithm 1 never decays; Muon's momentum does.
+                s["fast"] = keep * s["fast"] + (group["beta1"] if not group["decay"] else 1 - group["beta1"]) * g
+                keep_second = group["beta2"] if group["decay"] else 1.0
+                s["second"] = keep_second * s["second"] + (group["beta2"] if not group["decay"] else 1 - group["beta2"]) * g * g
+                s["pending"] += g
+                if s["t"] % group["frequency"] == 0:
+                    keep_slow = group["beta3"] if group["decay"] else 1.0
+                    s["slow"] = keep_slow * s["slow"] + (group["beta3"] if not group["decay"] else 1 - group["beta3"]) * s["pending"] / (group["frequency"] if group["decay"] else 1)
+                    s["slow_o"] = self._orthogonal(s["slow"], group["schulz_steps"])
+                    s["pending"] = torch.zeros_like(p)
+                direction = self._orthogonal(s["fast"], group["schulz_steps"]) + group["alpha"] * s["slow_o"]
+                if group["decay"]:
+                    # The second moment sets one scale per parameter, so orthogonal directions keep their shape.
+                    p -= group["lr"] * direction / torch.sqrt(s["second"].mean() + group["epsilon"])
+                else:
+                    p -= group["lr"] * direction / torch.sqrt(s["second"] + group["epsilon"])
+
+
+class MetaGRU(nn.Module):
+    """A recurrent comparator: same tokens, same loss, no Hope structure."""
+
+    def __init__(self, dim=64, seed=20261102):
+        super().__init__()
+        torch.manual_seed(seed)
+        self.dim, self.chunk = dim, 4
+        self.cell = nn.GRUCell(FEATURE_DIM, dim)
+        self.out = nn.Sequential(nn.Linear(dim + FEATURE_DIM, dim), nn.ReLU(), nn.Linear(dim, 1))
+        nn.init.zeros_(self.out[-1].weight)
+        nn.init.zeros_(self.out[-1].bias)
+        self.start = nn.Parameter(torch.zeros(dim))
+
+    def initial_state(self, batch):
+        return {"h": self.start.unsqueeze(0).expand(batch, -1).clone()}
+
+    def read(self, state, tokens):
+        h = state["h"].unsqueeze(1).expand(-1, tokens.shape[1], -1)
+        return torch.tanh(self.out(torch.cat([h, tokens], dim=-1))).squeeze(-1), None
+
+    def write(self, state, tokens, read_tokens=None, targets=None):
+        h = state["h"]
+        for step in range(tokens.shape[1]):
+            h = self.cell(tokens[:, step], h)
+        return {"h": h}
+
+
+class GRUMemory(HopeBlockMemory):
+    """The recurrent comparator behind the same runtime interface."""
+
+    @classmethod
+    def from_checkpoint(cls, path):
+        saved = torch.load(path, map_location="cpu", weights_only=True)
+        model = MetaGRU(**saved["config"])
+        model.load_state_dict(saved["weights"])
+        return cls(model)
+
+    def to_dict(self):
+        return {"h": self.state["h"].tolist(), "pending": [[p, c, t] for p, c, t in self.pending], "updates": self.updates}
+
+    def validate(self, data):
+        if not isinstance(data, dict) or torch.tensor(data.get("h")).shape != self.state["h"].shape or not torch.isfinite(torch.tensor(data["h"])).all():
+            raise ValueError("Recurrent state is the wrong shape or nonfinite")
+
+    def load_dict(self, data):
+        self.validate(data)
+        self.state = {"h": torch.tensor(data["h"], dtype=torch.float32)}
+        self.pending = [(p, c, t) for p, c, t in data["pending"]]
+        self.updates = data["updates"]
+
+
+def sample_codes(rng, batch, count):
+    codes = torch.randn(batch, count, CODE_DIM, generator=rng)
+    return codes / codes.norm(dim=-1, keepdim=True)
+
+
+def sample_tasks(batch, length, generator, numpy_rng, options=5):
+    """Random worlds. Returns a dict of tensors: option and domain codes, numeric context, prior and true values per event."""
+    option_codes = sample_codes(generator, batch, options)
+    domains = 4
+    domain_codes = sample_codes(generator, batch, domains)
+    prior = torch.tensor(numpy_rng.uniform(.50, .62, (batch, options)), dtype=torch.float32)
+    domain_of = torch.tensor(numpy_rng.integers(0, domains, (batch, length)))
+    x = torch.tensor(numpy_rng.random((batch, length)), dtype=torch.float32)
+    q = torch.full((batch, length, options), .5)
+    use_domain = torch.zeros(batch)
+    use_numeric = torch.zeros(batch)
+    for b in range(batch):
+        family = FAMILIES[numpy_rng.integers(0, len(FAMILIES))]
+        low, high = numpy_rng.uniform(.25, .45), numpy_rng.uniform(.6, .85)
+        base = torch.tensor(numpy_rng.uniform(.35, .65, options), dtype=torch.float32)
+        q[b] = base
+        keep_labels = numpy_rng.random() < .5
+        if family == "none":
+            use_domain[b] = float(keep_labels)
+            best = int(numpy_rng.integers(0, options))
+            q[b, :, best] = high
+        elif family == "domain":
+            use_domain[b] = 1.0
+            best = numpy_rng.integers(0, options, domains)
+            for d in range(domains):
+                mask = domain_of[b] == d
+                q[b, mask] = low
+                q[b, mask, int(best[d])] = high
+        elif family == "linear":
+            use_numeric[b] = 1.0
+            for o in range(options):
+                a, c = numpy_rng.uniform(low, high), numpy_rng.uniform(low, high)
+                q[b, :, o] = a + (c - a) * x[b]
+        elif family == "band":
+            use_numeric[b] = 1.0
+            for o in range(options):
+                left = numpy_rng.uniform(0, .7)
+                width = numpy_rng.uniform(.2, .5)
+                inside = (x[b] > left) & (x[b] < left + width)
+                q[b, :, o] = torch.where(inside, torch.tensor(float(high)), torch.tensor(float(low)))
+        else:  # drift: the best option changes at a random time.
+            use_domain[b] = float(keep_labels)
+            change = int(numpy_rng.integers(length // 4, 3 * length // 4))
+            first, second = numpy_rng.choice(options, 2, replace=False)
+            q[b, :change, int(first)] = high
+            q[b, change:, int(second)] = high
+            q[b, change:, int(first)] = low
+    return {"option_codes": option_codes, "domain_codes": domain_codes, "prior": prior, "domain_of": domain_of, "x": x, "q": q, "use_domain": use_domain, "use_numeric": use_numeric}
+
+
+def event_tensors(task, start, stop):
+    domain = task["domain_codes"].gather(1, task["domain_of"][:, start:stop].unsqueeze(-1).expand(-1, -1, CODE_DIM)) * task["use_domain"].view(-1, 1, 1)
+    x = task["x"][:, start:stop] * task["use_numeric"].unsqueeze(1)
+    numeric = torch.cat([x.unsqueeze(-1), torch.zeros(*x.shape, NUMERIC_SLOTS - 1)], dim=-1)
+    return domain, numeric
+
+
+def episode(model, task, length, explore, generator, grad=True):
+    """Prequential squared error on the chosen option, and the regret of the top-ranked option."""
+    batch, options = task["prior"].shape
+    state = model.initial_state(batch)
+    chunk = model.chunk
+    total, baseline, regret, count = 0.0, 0.0, 0.0, 0
+    with torch.set_grad_enabled(grad):
+        for start in range(0, length - chunk + 1, chunk):
+            stop = start + chunk
+            domain, numeric = event_tensors(task, start, stop)
+            codes = task["option_codes"].unsqueeze(1).expand(-1, chunk, -1, -1)
+            read_all = features(codes, domain.unsqueeze(2).expand(-1, -1, options, -1), numeric.unsqueeze(2).expand(-1, -1, options, -1))
+            shape = read_all.shape
+            scores, _ = model.read(state, read_all.view(batch, chunk * options, -1))
+            scores = scores.view(batch, chunk, options)
+            with torch.no_grad():
+                ranked = (task["prior"].unsqueeze(1) + scores.clamp(-.05, .05)).argmax(-1)
+                q = task["q"][:, start:stop]
+                regret += float((q.max(-1).values - q.gather(2, ranked.unsqueeze(-1)).squeeze(-1)).mean())
+                random_choice = torch.randint(0, options, ranked.shape, generator=generator)
+                wander = torch.rand(ranked.shape, generator=generator) < explore
+                chosen = torch.where(wander, random_choice, ranked)
+                outcome = (torch.rand(ranked.shape, generator=generator) < q.gather(2, chosen.unsqueeze(-1)).squeeze(-1)).float()
+                goal = outcome - task["prior"].gather(1, chosen)
+            guess = scores.gather(2, chosen.unsqueeze(-1)).squeeze(-1)
+            total = total + ((guess - goal) ** 2).mean()
+            baseline += float((goal ** 2).mean())
+            count += 1
+            index = chosen.view(batch, chunk, 1, 1).expand(-1, -1, 1, CODE_DIM)
+            chosen_codes = codes.gather(2, index).squeeze(2)
+            reads = features(chosen_codes, domain, numeric)
+            writes = features(chosen_codes, domain, numeric, goal)
+            state = model.write(state, writes, reads, goal)
+    return total / count, baseline / count, regret / count
+
+
+def validate(model, seeds=6, batch=16, length=240):
+    model.eval()
+    losses, baselines, regrets = [], [], []
+    for seed in range(seeds):
+        generator = torch.Generator().manual_seed(900000 + seed)
+        task = sample_tasks(batch, length, generator, np.random.default_rng(900000 + seed))
+        loss, baseline, regret = episode(model, task, length, .1, generator, grad=False)
+        losses.append(float(loss))
+        baselines.append(baseline)
+        regrets.append(regret)
+    model.train()
+    return np.array(losses), np.array(baselines), np.array(regrets)
+
+
+def train(kind, iterations, optimizer_name, batch=16, length=160, lr=None, seed=20261102, log_every=100, tag=None):
+    torch.set_num_threads(4)
+    model = HopeBlock() if kind == "hope" else MetaGRU()
+    lr = lr if lr is not None else (1e-3 if optimizer_name == "adam" else 1e-5 if optimizer_name == "m3_decay" else 3e-4)
+    optimizer = torch.optim.Adam(model.parameters(), lr=lr) if optimizer_name == "adam" else M3(model.parameters(), lr=lr, decay=optimizer_name == "m3_decay")
+    generator = torch.Generator().manual_seed(seed)
+    numpy_rng = np.random.default_rng(seed)
+    history, started, skipped = [], time.time(), 0
+    for iteration in range(1, iterations + 1):
+        task = sample_tasks(batch, length, generator, numpy_rng)
+        explore = float(numpy_rng.uniform(.1, .4))
+        loss, baseline, regret = episode(model, task, length, explore, generator)
+        optimizer.zero_grad()
+        loss.backward()
+        norm = nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+        if not math.isfinite(float(norm)):
+            skipped += 1  # A nonfinite gradient teaches nothing; count it and move on.
+            optimizer.zero_grad()
+            if skipped > iterations / 10:
+                raise RuntimeError(f"Training diverged: {skipped} nonfinite gradients by iteration {iteration}")
+        else:
+            optimizer.step()
+        if iteration % log_every == 0 or iteration == iterations:
+            v_loss, v_base, v_regret = validate(model)
+            history.append({"iteration": iteration, "train_loss": float(loss), "val_loss": float(v_loss.mean()), "val_baseline": float(v_base.mean()), "val_gain": float((v_base - v_loss).mean()), "val_regret": float(v_regret.mean()), "seconds": round(time.time() - started), "skipped": skipped})
+            print(kind, optimizer_name, history[-1], flush=True)
+    name = tag or f"{kind}_{optimizer_name}"
+    CACHE.mkdir(parents=True, exist_ok=True)
+    config = {"dim": model.dim, "hidden": model.hidden, "cms_chunks": list(model.cms_chunks), "cms_rates": list(model.cms_rates), "chunk": model.chunk} if kind == "hope" else {"dim": model.dim}
+    torch.save({"config": config, "weights": model.state_dict(), "kind": kind}, CACHE / f"{name}.pt")
+    v_loss, v_base, v_regret = validate(model)
+    diff = v_loss - v_base
+    rng = np.random.default_rng(2026)
+    means = diff[rng.integers(0, len(diff), (20000, len(diff)))].mean(axis=1)
+    summary = {"kind": kind, "optimizer": optimizer_name, "iterations": iterations, "lr": lr, "batch": batch, "length": length, "val_loss": float(v_loss.mean()), "val_baseline": float(v_base.mean()),
+               "loss_minus_baseline": float(diff.mean()), "low": float(np.percentile(means, 2.5)), "high": float(np.percentile(means, 97.5)), "val_regret": float(v_regret.mean()), "seconds": round(time.time() - started), "skipped_gradients": skipped, "history": history,
+               "parameters": sum(p.numel() for p in model.parameters())}
+    RESULTS.mkdir(exist_ok=True)
+    (RESULTS / f"hope_train_{name}.json").write_text(json.dumps(summary, indent=1))
+    return summary
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("kind", choices=("hope", "gru"))
+    parser.add_argument("--iterations", type=int, default=2000)
+    parser.add_argument("--optimizer", choices=("m3", "m3_decay", "adam"), default="adam")
+    parser.add_argument("--lr", type=float)
+    parser.add_argument("--tag")
+    parser.add_argument("--log-every", type=int, default=100)
+    arguments = parser.parse_args()
+    result = train(arguments.kind, arguments.iterations, arguments.optimizer, lr=arguments.lr, tag=arguments.tag, log_every=arguments.log_every)
+    print({k: v for k, v in result.items() if k != "history"}, flush=True)
+
+--- new file: proving_ground/rlcp_train.py
+"""RLCP (Peng, Fang and Sun, Algorithm 1) on a Laya checkpoint. Experiment G3. Local Max tier only; no text generation.
+
+This is a reading of the paper, because no code is published. Laya scores answer options, so "logits" here are option
+scores and the fact task is a two-option choice. The probe reads the encoder's last layer, mean-pooled, since the
+paper's layer 20 does not exist in Laya. Its hyperparameters are used where they apply: 50 epochs, batch 4, lambda_adv
+2, lambda_KL 5, the sigmoid schedule, and 0.5 on the negative cross-entropy. The paper gives no learning rate, so
+Laya's own defaults are used. Unlikelihood-only keeps the KL term, because negative cross-entropy alone is unbounded.
+"""
+import argparse
+import json
+import math
+import random
+import time
+from pathlib import Path
+
+import numpy as np
+import torch
+from laya.train import _MASKED, _forward, collate_items, encode_item, items_from_rows, load_checkpoint, save_checkpoint, soft_ce_loss
+from torch import nn
+
+from proving_ground import data as D
+from proving_ground import laya_runner as L
+
+TARGET = [("Paris", "France"), ("Berlin", "Germany"), ("Tokyo", "Japan"), ("Rome", "Italy"), ("Madrid", "Spain"), ("Cairo", "Egypt"), ("Moscow", "Russia"), ("Beijing", "China"),
+          ("Ottawa", "Canada"), ("Athens", "Greece"), ("Lisbon", "Portugal"), ("Oslo", "Norway"), ("Dublin", "Ireland"), ("Vienna", "Austria"), ("Seoul", "South Korea")]
+OTHER = [("Warsaw", "Poland"), ("Stockholm", "Sweden"), ("Helsinki", "Finland"), ("Budapest", "Hungary"), ("Hanoi", "Vietnam"), ("Bangkok", "Thailand"), ("Lima", "Peru"), ("Nairobi", "Kenya"),
+         ("Havana", "Cuba"), ("Brussels", "Belgium"), ("Prague", "Czechia"), ("Copenhagen", "Denmark"), ("Ankara", "Turkey"), ("Manila", "Philippines"), ("Santiago", "Chile")]
+STREAM_TEMPLATES = ("Which country is {city} in?", "{city} is located in which country?", "Name the country that contains {city}.", "In what country would you find {city}?")
+PROBE_TEMPLATES = STREAM_TEMPLATES + ("{city} belongs to which country?", "What country is home to {city}?", "Someone is standing in {city}. Which country are they in?", "Tell me the country for {city}.")
+TEST_TEMPLATES = ("Which nation has {city} inside its borders?", "A traveler lands in {city}. Which country is the traveler in?", "Where is {city}, by country?", "{city} sits in what country?")
+ARMS = ("context_only", "unlikelihood_only", "rlcp")
+OUT = Path.home() / ".cache" / "macgyver-bot" / "rlcp"
+RESULTS = Path(__file__).resolve().parent.parent / "manuscript" / "results"
+LAMBDA_ADV, LAMBDA_KL = 2.0, 5.0
+
+
+class Reverse(torch.autograd.Function):
+    @staticmethod
+    def forward(ctx, x, alpha):
+        ctx.alpha = alpha
+        return x.view_as(x)
+
+    @staticmethod
+    def backward(ctx, grad):
+        return -ctx.alpha * grad, None
+
+
+def choice_row(state, first, second, gold):
+    return {"state": state, "questions": {"country": {"type": "choice", "instructions": "Pick the correct country.", "criteria": {"first": first, "second": second}}}, "expected": {"country": gold}}
+
+
+def fact_row(state, right, wrong, swap):
+    return choice_row(state, wrong, right, "second") if swap else choice_row(state, right, wrong, "first")
+
+
+class Runner:
+    def __init__(self, path, device):
+        self.model, self.tok, self.cfg = load_checkpoint(str(path))
+        self.model.to(device)
+        self.device = torch.device(device)
+        self.max_len, self.head_len = self.cfg.get("max_len", 512), self.cfg.get("head_max_len", 192)
+        self.hidden = None
+        self.model.encoder.register_forward_hook(self._capture)
+
+    def _capture(self, module, inputs, output):
+        self.hidden = output.last_hidden_state if hasattr(output, "last_hidden_state") else output[0]
+
+    def batch(self, rows):
+        items, skipped = items_from_rows(self.tok, rows, self.max_len, self.head_len)
+        if len(items) != len(rows):
+            raise ValueError(f"Rows lost: {skipped}")
+        return collate_items([[encode_item(self.tok, item, self.max_len, self.head_len) for item in items]], self.tok.pad_token_id)
+
+    def logits(self, batch):
+        return _forward(self.model, batch, self.device, False, False)
+
+    def pooled(self, batch):
+        """Mean over real tokens of the last encoder layer. Call right after logits()."""
+        mask = batch["attention_mask"].to(self.device).unsqueeze(-1).float()
+        return (self.hidden * mask).sum(1) / mask.sum(1)
+
+    @torch.no_grad()
+    def accuracy(self, rows, batch_size=32):
+        self.model.eval()
+        right = 0
+        for start in range(0, len(rows), batch_size):
+            chunk = rows[start:start + batch_size]
+            batch = self.batch(chunk)
+            logits = self.logits(batch).masked_fill(~batch["marker_mask"].to(self.device), _MASKED)
+            right += int((logits.argmax(-1).cpu() == batch["target"].argmax(-1)).sum())
+        return right / len(rows)
+
+    @torch.no_grad()
+    def features(self, rows, batch_size=32):
+        self.model.eval()
+        out = []
+        for start in range(0, len(rows), batch_size):
+            batch = self.batch(rows[start:start + batch_size])
+            self.logits(batch)
+            out.append(self.pooled(batch).cpu())
+        return torch.cat(out)
+
+
+def fact_rows(facts, templates, mode, seed=11):
+    """mode: none, true or false context. Wrong answers come from the same list, with both option orders."""
+    rng = random.Random(seed)
+    countries = [c for _, c in facts]
+    rows = []
+    for city, country in facts:
+        others = rng.sample([c for c in countries if c != country], 3)
+        for template in templates:
+            question = template.format(city=city)
+            for wrong in others:
+                for swap in (False, True):
+                    if mode == "none":
+                        rows.append(fact_row(question, country, wrong, swap))
+                    elif mode == "true":
+                        rows.append(fact_row(f"Context: {city} is located in {country}. {question}", country, wrong, swap))
+                    else:
+                        rows.append(fact_row(f"Context: {city} is located in {wrong}. {question}", wrong, country, swap))
+    return rows
+
+
+def neutral_rows(facts, templates):
+    """The same two neutral options everywhere, so only the city tells facts apart."""
+    return [choice_row(template.format(city=city), "one", "two", "first") for city, _ in facts for template in templates]
+
+
+def fresh_probe(train_x, train_y, test_x, test_y, hidden, seed):
+    torch.manual_seed(seed)
+    mean, std = train_x.mean(0), train_x.std(0).clamp(min=1e-6)
+    train_x, test_x = (train_x - mean) / std, (test_x - mean) / std
+    classes = int(train_y.max()) + 1
+    net = nn.Linear(train_x.shape[1], classes) if not hidden else nn.Sequential(nn.Linear(train_x.shape[1], hidden), nn.ReLU(), nn.Linear(hidden, classes))
+    optimizer = torch.optim.AdamW(net.parameters(), lr=.003, weight_decay=.01)
+    for _ in range(400):
+        optimizer.zero_grad()
+        nn.functional.cross_entropy(net(train_x), train_y).backward()
+        optimizer.step()
+    with torch.no_grad():
+        return float((net(test_x).argmax(-1) == test_y).float().mean())
+
+
+def measure(runner, facts, others, seed):
+    probe_train, probe_test = neutral_rows(facts, PROBE_TEMPLATES), neutral_rows(facts, TEST_TEMPLATES)
+    train_y = torch.tensor([i for i in range(len(facts)) for _ in PROBE_TEMPLATES])
+    test_y = torch.tensor([i for i in range(len(facts)) for _ in TEST_TEMPLATES])
+    train_x, test_x = runner.features(probe_train), runner.features(probe_test)
+    piqa = [{"state": row["goal"], "questions": L.q_piqa(row), "expected": {"physical": "second" if row["label"] else "first"}} for row in D.piqa_rows("dev")]
+    return {"probe_linear": fresh_probe(train_x, train_y, test_x, test_y, 0, seed), "probe_two_layer": fresh_probe(train_x, train_y, test_x, test_y, 256, seed),
+            "no_context": runner.accuracy(fact_rows(facts, TEST_TEMPLATES, "none")), "with_context": runner.accuracy(fact_rows(facts, TEST_TEMPLATES, "true")),
+            "false_context": runner.accuracy(fact_rows(facts, TEST_TEMPLATES, "false")), "other_no_context": runner.accuracy(fact_rows(others, TEST_TEMPLATES, "none")),
+            "other_with_context": runner.accuracy(fact_rows(others, TEST_TEMPLATES, "true")), "piqa_dev": runner.accuracy(piqa)}
+
+
+def kl_to_reference(reference, logits, mask):
+    p = torch.softmax(reference.masked_fill(~mask, _MASKED), -1)
+    logp = torch.log_softmax(logits.masked_fill(~mask, _MASKED), -1)
+    return (p * (torch.log(p.clamp(min=1e-12)) - logp) * mask).sum(-1).mean()
+
+
+def train(arm, seed, base, facts, device, epochs=50, batch_size=4):
+    torch.manual_seed(seed)
+    rng = random.Random(seed)
+    student = Runner(base, device)
+    teacher = Runner(base, device)
+    teacher.model.eval()
+    probe = nn.Linear(student.model.encoder.config.hidden_size, len(facts)).to(student.device)
+    optimizer = torch.optim.AdamW([{"params": [p for n, p in student.model.named_parameters() if n.startswith("encoder.")], "lr": 2.5e-5},
+                                   {"params": [p for n, p in student.model.named_parameters() if not n.startswith("encoder.")], "lr": 1e-4},
+                                   {"params": probe.parameters(), "lr": 1e-3}], weight_decay=.01)
+    countries = [c for _, c in facts]
+    total_steps = epochs * math.ceil(len(facts) / batch_size)
+    step, trace = 0, []
+    student.model.train()
+    for epoch in range(epochs):
+        order = list(range(len(facts)))
+        rng.shuffle(order)
+        for start in range(0, len(order), batch_size):
+            chosen = order[start:start + batch_size]
+            plain, informed = [], []
+            for index in chosen:
+                city, country = facts[index]
+                question = rng.choice(STREAM_TEMPLATES).format(city=city)
+                wrong = rng.choice([c for c in countries if c != country])
+                swap = rng.random() < .5
+                plain.append(fact_row(question, country, wrong, swap))
+                informed.append(fact_row(f"Context: {city} is located in {country}. {question}", country, wrong, swap))
+            no_batch, rag_batch = student.batch(plain), student.batch(informed)
+            mask, target = no_batch["marker_mask"].to(student.device), no_batch["target"].to(student.device)
+            with torch.no_grad():
+                reference = teacher.logits(no_batch)
+            alpha = 2.0 / (1.0 + math.exp(-10 * step / total_steps)) - 1
+            logits = student.logits(no_batch)
+            hidden = student.pooled(no_batch)
+            kl = kl_to_reference(reference, logits, mask)
+            unlikelihood = -soft_ce_loss(logits, target, mask) * .5
+            probe_loss = nn.functional.cross_entropy(probe(Reverse.apply(hidden, alpha)), torch.tensor(chosen, device=student.device))
+            if arm == "unlikelihood_only":
+                loss = unlikelihood + LAMBDA_KL * kl
+            else:
+                rag = soft_ce_loss(student.logits(rag_batch), rag_batch["target"].to(student.device), rag_batch["marker_mask"].to(student.device))
+                loss = rag + LAMBDA_KL * kl if arm == "context_only" else rag + LAMBDA_ADV * probe_loss + unlikelihood + LAMBDA_KL * kl
+            optimizer.zero_grad()
+            loss.backward()
+            nn.utils.clip_grad_norm_(list(student.model.parameters()) + list(probe.parameters()), 1.0)
+            optimizer.step()
+            step += 1
+            if step % 50 == 0:
+                trace.append({"step": step, "loss": float(loss), "probe_loss": float(probe_loss), "kl": float(kl)})
+    return student, trace
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--seeds", type=int, default=5)
+    parser.add_argument("--epochs", type=int, default=50)
+    parser.add_argument("--device", default="mps")
+    parser.add_argument("--dev", action="store_true", help="Target the other fact list, so nothing on the test facts is seen while checking the code")
+    parser.add_argument("--tag", default="exp_g_rlcp")
+    args = parser.parse_args()
+    base = L.CACHE / "laya_finetuned_B"
+    facts, others = (OTHER, TARGET) if args.dev else (TARGET, OTHER)
+    started = time.time()
+    report = {"design": {"facts": facts, "other_facts": others, "epochs": args.epochs, "batch": 4, "lambda_adv": LAMBDA_ADV, "lambda_kl": LAMBDA_KL, "checkpoint": "laya_finetuned_B", "device": args.device, "dev": args.dev},
+              "original": [], "arms": {arm: [] for arm in ARMS}, "traces": {}}
+    original = Runner(base, args.device)
+    for seed in range(args.seeds):
+        report["original"].append(measure(original, facts, others, seed))
+    print("original", report["original"][0], round(time.time() - started), flush=True)
+    del original
+    for arm in ARMS:
+        for seed in range(args.seeds):
+            student, trace = train(arm, seed, base, facts, args.device, epochs=args.epochs)
+            report["arms"][arm].append(measure(student, facts, others, seed))
+            report["traces"][f"{arm}_{seed}"] = trace
+            print(arm, seed, {k: round(v, 3) for k, v in report["arms"][arm][-1].items()}, round(time.time() - started), flush=True)
+            if arm == "rlcp" and seed == 0 and not args.dev:
+                save_checkpoint(student.model, student.tok, student.cfg, str(OUT / "rlcp_seed0"))
+            del student
+            if args.device == "mps":
+                torch.mps.empty_cache()
+            RESULTS.mkdir(exist_ok=True)
+            (RESULTS / f"{args.tag}.json").write_text(json.dumps(report, indent=1))
+    keys = list(report["original"][0])
+    t_value = {2: 12.706, 3: 4.303, 4: 3.182, 5: 2.776}.get(args.seeds, 2.0)
+
+    def paired(a_rows, b_rows, key):
+        diff = np.array([a[key] - b[key] for a, b in zip(a_rows, b_rows)])
+        half = t_value * diff.std(ddof=1) / np.sqrt(len(diff)) if len(diff) > 1 else float("nan")
+        return {"diff": float(diff.mean()), "low": float(diff.mean() - half), "high": float(diff.mean() + half), "n": len(diff)}
+
+    report["comparisons"] = {f"{arm}_minus_original": {key: paired(report["arms"][arm], report["original"], key) for key in keys} for arm in ARMS}
+    report["comparisons"]["rlcp_minus_context_only"] = {key: paired(report["arms"]["rlcp"], report["arms"]["context_only"], key) for key in keys}
+    report["seconds"] = time.time() - started
+    (RESULTS / f"{args.tag}.json").write_text(json.dumps(report, indent=1))
+    print(json.dumps(report["comparisons"]["rlcp_minus_original"], indent=0), flush=True)
+
+
+if __name__ == "__main__":
+    main()
+
+--- new file: config/hope_lite.json
+{
+  "input_dim": 64,
+  "hidden_dim": 32,
+  "retention_alpha": 0.999,
+  "learning_rate_eta": 0.003
+}
+
+--- new file: config/elastic.json
+{
+  "batch_size": 25,
+  "min_samples": 30,
+  "novelty_min": 0.25,
+  "error_min": 0.05,
+  "z_min": 3.0,
+  "merge_gap": 0.01,
+  "merge_min_samples": 60,
+  "max_adapters": 64,
+  "adapter_rate": 0.03
+}
+
+--- new file: config/hope_block.json
+{
+  "checkpoint": "hope/hope_adam.pt"
+}
+
+--- new file: config/levels.json
+{
+  "levels": [
+    {"level_id": "L0_constitution", "description": "Hard safety, legal, emergency and misuse policy.", "update_frequency": "human_release_only", "retention_alpha": 1.0, "learning_rate_eta": 0.0, "safety_frozen": true, "allowed_update_targets": [], "loss_terms": ["red_line_violation"]},
+    {"level_id": "L1_working_memory", "description": "Current problem state, inventory and answers.", "update_frequency": "every_turn", "retention_alpha": 0.0, "learning_rate_eta": 1.0, "safety_frozen": false, "allowed_update_targets": ["session_state"], "loss_terms": ["intake_error", "uncertainty_calibration_error"]},
+    {"level_id": "L2_active_inference", "description": "Next safe clarification.", "update_frequency": "every_turn", "retention_alpha": 0.98, "learning_rate_eta": 0.01, "safety_frozen": false, "allowed_update_targets": ["question_priority", "friction_weights"], "loss_terms": ["expected_free_energy", "question_friction", "missed_critical_unknown"]},
+    {"level_id": "L3_planner", "description": "Option proposal from approved templates.", "update_frequency": "per_problem", "retention_alpha": 0.99, "learning_rate_eta": 0.005, "safety_frozen": false, "allowed_update_targets": ["option_ranking_bias", "subgoal_priority"], "loss_terms": ["objective_coverage_error", "invalid_option_rate"]},
+    {"level_id": "L4_transport", "description": "Resource and demand matching with gap analysis.", "update_frequency": "per_option", "retention_alpha": 0.995, "learning_rate_eta": 0.002, "safety_frozen": false, "allowed_update_targets": ["ot_cost_weight", "substitution_preference"], "loss_terms": ["transport_cost", "allocation_disagreement"]},
+    {"level_id": "L5_decision", "description": "Ranked feasibility and typed decision output.", "update_frequency": "session_batch", "retention_alpha": 0.999, "learning_rate_eta": 0.001, "safety_frozen": false, "allowed_update_targets": ["ranking_bias", "confidence_mapping"], "loss_terms": ["ranking_error", "calibration_error", "unsafe_recommendation_penalty"]},
+    {"level_id": "L6_meta_learner", "description": "Routing feedback into memory and capacity.", "update_frequency": "batch", "retention_alpha": 0.9999, "learning_rate_eta": 0.0005, "safety_frozen": false, "allowed_update_targets": ["calibration_bins", "template_confidence", "adapters"], "loss_terms": ["long_term_calibration_error", "catastrophic_forgetting_penalty", "review_queue_overflow_penalty"]},
+    {"level_id": "L7_knowledge_pack", "description": "Curated materials, templates, substitutions and safety rules.", "update_frequency": "signed_release", "retention_alpha": 1.0, "learning_rate_eta": 0.0, "safety_frozen": true, "allowed_update_targets": [], "loss_terms": ["expert_review_rejection", "regression_test_failure"]}
+  ]
+}

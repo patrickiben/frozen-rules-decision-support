@@ -1,0 +1,54 @@
+{
+ "pairs": [
+  {
+   "anchor": "the engine is hot",
+   "same": "the engine is very hot",
+   "opposite": "the engine is cold",
+   "sim_same": 0.9960190456187521,
+   "sim_opposite": 0.9961611569033709,
+   "opposite_ranked_above_same": true
+  },
+  {
+   "anchor": "temperature above the limit",
+   "same": "temperature over the limit",
+   "opposite": "temperature below the limit",
+   "sim_same": 0.9888932552445078,
+   "sim_opposite": 0.9906101164944769,
+   "opposite_ranked_above_same": true
+  },
+  {
+   "anchor": "the hose is hot and pressurized",
+   "same": "hot hose under pressure",
+   "opposite": "the hose is cold with no pressure",
+   "sim_same": 0.9528381558981126,
+   "sim_opposite": 0.9793752315759776,
+   "opposite_ranked_above_same": true
+  },
+  {
+   "anchor": "calcium down",
+   "same": "decreased calcium",
+   "opposite": "increased calcium",
+   "sim_same": 0.9668561737599577,
+   "sim_opposite": 0.9621422347176041,
+   "opposite_ranked_above_same": false
+  },
+  {
+   "anchor": "load above the rated strength",
+   "same": "load exceeds the rated strength",
+   "opposite": "load under the rated strength",
+   "sim_same": 0.9819644440429088,
+   "sim_opposite": 0.9845804398732823,
+   "opposite_ranked_above_same": true
+  },
+  {
+   "anchor": "the system has cooled down",
+   "same": "the system is cool",
+   "opposite": "the system is heating up",
+   "sim_same": 0.9682812168361579,
+   "sim_opposite": 0.9694772044525846,
+   "opposite_ranked_above_same": true
+  }
+ ],
+ "confused": 5,
+ "note": "Why retrieval is kept out of L0 and the material limits."
+}

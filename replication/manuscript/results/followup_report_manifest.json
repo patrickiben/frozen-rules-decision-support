@@ -1,0 +1,20 @@
+{
+  "created_utc": "2026-11-04T03:56:09.148978+00:00",
+  "episodes": 368640,
+  "histories": 1536,
+  "output": {
+    "figures/followup_learning_curves.pdf": "29a2ec21048442d31c8b980d044007714ab0417461971af6bbebc80d6609389f",
+    "figures/followup_learning_curves.png": "c8f0b93046ef034b3914f9f6bcc4420a2ffcaef904e144689a9b74bf718bcf0e",
+    "results/followup_numbers.tex": "5790366a4c86f68e519d5a601da5631c8eedf6cfba4e3541618c836d6abfd7cb",
+    "results/followup_report_data.json": "20b3bf7dcdf850c5b68795595bc63d62c5edcbf621d43871a5147b56a0f6a644",
+    "results/table_followup_arms.tex": "bab6337aa3a35a5efe3680910c5ddd9529822b79a99f1ed8f0476468f0ff314f",
+    "results/table_followup_families.tex": "b523865ed4b196d6ea8393646575c957c33375eb8e9440d6798a33f1f6b696b5"
+  },
+  "source": {
+    "followup_system_2026-11-03/INDEPENDENT_RESULT_QC.json": "166bb752bdbbbb58f1e811becc25ef5097f1f94649f3db6d36c505590e6238f2",
+    "followup_system_2026-11-03/RESULTS.json": "4ba3a13e3be0b5e1ee5435b19907985b0f4f80412ee4880d8310378edb3203a5",
+    "followup_system_2026-11-03/SELECTION_FREEZE.json": "b818660384653e5554b6a2681a6f30c2ec6f678f8592756797e6c88d5b2711fc",
+    "followup_system_2026-11-03/confirmation/summary.json": "70797fcfb5b47af3d38daee067734cf7bd638131ad036b8278c6acb21f43fc92",
+    "followup_system_2026-11-03/make_report.py": "c38ed42c57321461256bc305fc518af0e889fbef7d9ab355b0dab7bbe030cf3d"
+  }
+}

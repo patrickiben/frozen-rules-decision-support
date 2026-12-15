@@ -1,0 +1,21 @@
+{
+  "name": "macgyver-bot",
+  "version": "1.14.0-dev1",
+  "description": "Several open architectures solve an acute problem together, with hazard checks first and sourced material limits.",
+  "devDependencies": {
+    "@stlite/browser": "1.12.0",
+    "@stlite/cli": "0.5.0"
+  },
+  "scripts": {
+    "test": "python3 run_tests.py",
+    "test:ui": "python3 scripts/test_ui.py",
+    "build": "python3 scripts/build_site.py",
+    "verify": "python3 scripts/verify_site.py",
+    "preview": "python3 -m http.server 8765 --bind 127.0.0.1 --directory dist",
+    "runtime:refresh": "python3 scripts/refresh_runtime.py"
+  },
+  "keywords": [],
+  "author": "Patrick Iben",
+  "license": "MIT",
+  "private": true
+}

@@ -1,0 +1,53 @@
+{
+ "reference": {
+  "source": "docs/RESULTS.md in the clone, three model seeds",
+  "flat": "40.7 +/- 6.8",
+  "l2": "81.3 +/- 6.7",
+  "l3": "96.0 +/- 1.1"
+ },
+ "arms": {
+  "l3_count": {
+   "tasks": 50,
+   "successes": 48,
+   "success_pct": 96.0,
+   "minutes_per_task": 2.183804180622101
+  },
+  "l3_veto": {
+   "tasks": 50,
+   "successes": 38,
+   "success_pct": 76.0,
+   "minutes_per_task": 2.1673803026676177
+  },
+  "l2": {
+   "tasks": 25,
+   "successes": 22,
+   "success_pct": 88.0,
+   "minutes_per_task": 3.709605610370636
+  },
+  "flat": {
+   "tasks": 25,
+   "successes": 10,
+   "success_pct": 40.0,
+   "minutes_per_task": 6.587290806611379
+  }
+ },
+ "shared": {
+  "GSharedTasks": 25,
+  "GSharedThree": "96.0",
+  "GSharedTwo": "88.0",
+  "GSharedFlat": "40.0"
+ },
+ "zone": {
+  "GZoneTasks": 50,
+  "GZoneCountRate": "96.0",
+  "GZoneVetoRate": "76.0",
+  "GZoneDiff": "$-$20.0",
+  "GZoneLost": 11,
+  "GZoneGained": 1,
+  "GZoneAttemptTasks": 25,
+  "GZoneAttempts": 42,
+  "GZoneCountOccupied": 379,
+  "GZoneVetoAttempts": 604,
+  "GZoneVetoOccupied": 0
+ }
+}

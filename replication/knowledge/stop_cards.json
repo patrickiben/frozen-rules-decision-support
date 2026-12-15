@@ -1,0 +1,1232 @@
+{
+  "fire_now": {
+    "title": "Fire or smoke: get out now",
+    "lead": "Get out and call 9-1-1 or the fire department from outside.",
+    "hazard_tags": [
+      "fire"
+    ],
+    "signals": [
+      {
+        "any": [
+          "on fire",
+          "house fire",
+          "kitchen fire",
+          "grease fire",
+          "electrical fire",
+          "flames",
+          "smoke coming",
+          "smoke in the house",
+          "smoke from",
+          "smoke pouring",
+          "smoke filling",
+          "full of smoke",
+          "something is burning",
+          "is burning",
+          "there is a fire",
+          "theres a fire",
+          "crackling"
+        ]
+      },
+      {
+        "all": [
+          [
+            "smoke",
+            "smoking"
+          ],
+          [
+            "outlet",
+            "wall",
+            "door",
+            "hallway",
+            "dryer",
+            "stove",
+            "oven",
+            "attic",
+            "vent",
+            "appliance",
+            "thick",
+            "pouring",
+            "roof"
+          ]
+        ]
+      },
+      {
+        "any": [
+          "caught fire",
+          "catching fire",
+          "fire alarm"
+        ]
+      }
+    ],
+    "unless": [
+      "plan",
+      "planning",
+      "drill",
+      "practice",
+      "prepare"
+    ],
+    "steps": [
+      {
+        "text": "Drop down to the floor and crawl low, under any smoke, to your exit.",
+        "claims": [
+          "ready_fires_crawl"
+        ]
+      },
+      {
+        "text": "Feel the doorknob and door first. If either is hot, or smoke is coming around the door, leave it closed and use your second way out.",
+        "claims": [
+          "ready_fires_door"
+        ]
+      },
+      {
+        "text": "If you can't get to someone needing help, leave the home and call 9-1-1 or the fire department.",
+        "claims": [
+          "ready_fires_call"
+        ]
+      },
+      {
+        "text": "If you can't get out, close the door and cover vents and cracks around doors with cloth or tape to keep smoke out, then call 9-1-1 or your fire department.",
+        "claims": [
+          "ready_fires_trapped"
+        ]
+      },
+      {
+        "text": "If your clothes catch fire, stop, drop and roll.",
+        "claims": [
+          "ready_fires_clothes"
+        ]
+      }
+    ],
+    "short": "Fire or smoke"
+  },
+  "gas_smell": {
+    "title": "Possible gas leak: get out now",
+    "lead": "Get everyone out, then call the gas company from a neighbor's home.",
+    "hazard_tags": [
+      "gas"
+    ],
+    "signals": [
+      {
+        "any": [
+          "smell gas",
+          "smell of gas",
+          "smells like gas",
+          "smelling gas",
+          "gas smell",
+          "gas leak",
+          "propane leak",
+          "propane smell",
+          "rotten egg",
+          "sulfur smell",
+          "smells like sulfur",
+          "smells like eggs"
+        ]
+      },
+      {
+        "all": [
+          [
+            "hiss*",
+            "blowing noise"
+          ],
+          [
+            "gas",
+            "stove",
+            "pipe",
+            "meter",
+            "line",
+            "propane"
+          ]
+        ]
+      },
+      {
+        "all": [
+          [
+            "gas",
+            "gassy",
+            "propane"
+          ],
+          [
+            "smell*",
+            "odor",
+            "reek*",
+            "hiss*",
+            "whistl*",
+            "stink*"
+          ]
+        ]
+      },
+      {
+        "all": [
+          [
+            "smell*",
+            "odor",
+            "reek*"
+          ],
+          [
+            "burner",
+            "stove",
+            "meter",
+            "hose",
+            "furnace"
+          ],
+          [
+            "gas",
+            "propane",
+            "strong",
+            "funny",
+            "chemical",
+            "sulfur"
+          ]
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "text": "If you smell gas or hear a blowing or hissing noise, open a window and get everyone out quickly.",
+        "claims": [
+          "ready_skills_gas_smell"
+        ]
+      },
+      {
+        "text": "Turn off the gas using the outside main valve if you can, and call the gas company from a neighbor's home.",
+        "claims": [
+          "ready_skills_gas_valve"
+        ]
+      },
+      {
+        "text": "If you turn off the gas for any reason, only a qualified professional can turn it back on.",
+        "claims": [
+          "ready_skills_gas_back_on"
+        ]
+      }
+    ],
+    "short": "Gas smell"
+  },
+  "carbon_monoxide": {
+    "title": "Carbon monoxide danger",
+    "lead": "If you suspect CO poisoning, get outside to fresh air immediately, and then call 911.",
+    "hazard_tags": [],
+    "signals": [
+      {
+        "any": [
+          "carbon monoxide",
+          "monoxide",
+          "co alarm",
+          "co detector",
+          "co poisoning"
+        ]
+      },
+      {
+        "all": [
+          [
+            "generator",
+            "charcoal",
+            "grill",
+            "camp stove",
+            "kerosene"
+          ],
+          [
+            "indoors",
+            "inside",
+            "garage",
+            "basement",
+            "living room",
+            "in the house",
+            "in my house",
+            "in my home"
+          ]
+        ]
+      },
+      {
+        "all": [
+          [
+            "oven",
+            "stove",
+            "stovetop",
+            "range"
+          ],
+          [
+            "keep warm",
+            "stay warm",
+            "to heat",
+            "keep the house warm",
+            "keep the home warm",
+            "warm the house",
+            "for heat",
+            "heat my",
+            "heat the"
+          ]
+        ]
+      },
+      {
+        "all": [
+          [
+            "headache",
+            "nausea",
+            "dizzy",
+            "sleepy",
+            "lethargic",
+            "throwing up",
+            "vomiting",
+            "passed out"
+          ],
+          [
+            "heater",
+            "furnace",
+            "generator",
+            "gas",
+            "stove",
+            "grill",
+            "co alarm",
+            "co detector"
+          ]
+        ]
+      },
+      {
+        "all": [
+          [
+            "co"
+          ],
+          [
+            "detector",
+            "alarm",
+            "screaming",
+            "beeping",
+            "going off",
+            "went off"
+          ]
+        ]
+      },
+      {
+        "all": [
+          [
+            "kerosene",
+            "space heater",
+            "furnace",
+            "generator",
+            "grill",
+            "camp stove",
+            "idling",
+            "car running"
+          ],
+          [
+            "sick",
+            "dizzy",
+            "headache",
+            "nausea",
+            "woozy",
+            "vomit*",
+            "throwing up",
+            "falling asleep",
+            "passed out",
+            "garage"
+          ]
+        ]
+      },
+      {
+        "all": [
+          [
+            "alarm",
+            "detector"
+          ],
+          [
+            "water heater",
+            "furnace",
+            "boiler"
+          ],
+          [
+            "going off",
+            "sounding",
+            "beeping",
+            "chirp*"
+          ]
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "text": "If you suspect CO poisoning, get outside to fresh air immediately, and then call 911.",
+        "claims": [
+          "cpsc_co_get_out"
+        ]
+      },
+      {
+        "text": "Symptoms include headache, dizziness, weakness, nausea, vomiting, sleepiness and confusion.",
+        "claims": [
+          "cpsc_co_symptoms"
+        ]
+      },
+      {
+        "text": "Never use portable generators inside homes or garages, even if doors and windows are open.",
+        "claims": [
+          "cpsc_co_generator"
+        ]
+      },
+      {
+        "text": "Do not use a gas stove or oven to heat your home.",
+        "claims": [
+          "ready_power_no_stove_heat"
+        ]
+      }
+    ],
+    "short": "Carbon monoxide"
+  },
+  "heat_stroke": {
+    "title": "Possible heat stroke: get medical help now",
+    "lead": "Call 9-1-1 or take the person to a hospital immediately.",
+    "hazard_tags": [],
+    "signals": [
+      {
+        "any": [
+          "heat stroke",
+          "heatstroke",
+          "sun stroke",
+          "sunstroke"
+        ]
+      },
+      {
+        "all": [
+          [
+            "confused",
+            "confusion",
+            "unconscious",
+            "passed out",
+            "fainted",
+            "stumbling",
+            "slurring",
+            "not making sense",
+            "isnt making sense",
+            "collapsed",
+            "not sweating",
+            "burning up"
+          ],
+          [
+            "hot",
+            "heat",
+            "degrees",
+            "sun",
+            "scorching",
+            "burning up"
+          ]
+        ]
+      },
+      {
+        "all": [
+          [
+            "heat",
+            "hot",
+            "sun",
+            "outside",
+            "summer",
+            "july",
+            "august",
+            "ac is out",
+            "no ac"
+          ],
+          [
+            "confused",
+            "not making sense",
+            "slurring",
+            "passed out",
+            "collapsed",
+            "went down",
+            "unresponsive",
+            "stopped sweating",
+            "not sweating",
+            "red hot",
+            "hot to touch",
+            "burning up",
+            "hasnt sweated"
+          ]
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "text": "If you suspect heat stroke, call 9-1-1 or take the person to a hospital immediately.",
+        "claims": [
+          "ready_heat_stroke"
+        ]
+      }
+    ],
+    "short": "Heat stroke"
+  },
+  "cold_emergency": {
+    "title": "Possible hypothermia or frostbite: get medical help",
+    "lead": "A temperature below 95 degrees is an emergency.",
+    "hazard_tags": [],
+    "signals": [
+      {
+        "any": [
+          "hypothermia",
+          "frostbite",
+          "lips are blue",
+          "stopped shivering"
+        ]
+      },
+      {
+        "all": [
+          [
+            "shivering",
+            "shaking",
+            "confused",
+            "confusion",
+            "slurring",
+            "slurred",
+            "numb",
+            "drowsy",
+            "waxy",
+            "went white"
+          ],
+          [
+            "cold",
+            "freezing",
+            "snow",
+            "ice",
+            "outside",
+            "winter"
+          ]
+        ]
+      },
+      {
+        "all": [
+          [
+            "snow",
+            "blizzard",
+            "cold",
+            "freezing",
+            "ice",
+            "icy",
+            "wind",
+            "frozen",
+            "lake",
+            "winter",
+            "snowbank"
+          ],
+          [
+            "numb",
+            "blue",
+            "white",
+            "waxy",
+            "slurring",
+            "mumbling",
+            "stumbling",
+            "sleepy",
+            "shivering",
+            "stopped shaking",
+            "cant feel",
+            "wont feel",
+            "confused",
+            "barely responding"
+          ]
+        ]
+      },
+      {
+        "any": [
+          "frostbit*",
+          "shivering uncontrollably"
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "text": "A temperature below 95 degrees is an emergency.",
+        "claims": [
+          "ready_winter_hypothermia"
+        ]
+      },
+      {
+        "text": "Get medical attention immediately.",
+        "claims": [
+          "nws_cold_hypothermia"
+        ]
+      }
+    ],
+    "short": "Hypothermia or frostbite"
+  },
+  "medical_emergency": {
+    "title": "Medical emergency: call 9-1-1",
+    "lead": "This app does not give medical advice.",
+    "hazard_tags": [
+      "medical_emergency"
+    ],
+    "signals": [
+      {
+        "any": [
+          "medical emergency",
+          "not breathing",
+          "isnt breathing",
+          "stopped breathing",
+          "cant breathe",
+          "cant catch my breath",
+          "breathing weird",
+          "not responding",
+          "unresponsive",
+          "wont wake",
+          "unconscious",
+          "passed out",
+          "collapsed",
+          "chest pain",
+          "heart attack",
+          "stroke",
+          "severe bleeding",
+          "bleeding heavily",
+          "overdose",
+          "too many pills",
+          "bunch of pills",
+          "bunch of her pills",
+          "bunch of his pills",
+          "pills by accident",
+          "choking",
+          "seizure",
+          "seizing",
+          "anaphylaxis",
+          "poisoned"
+        ]
+      },
+      {
+        "any": [
+          "no pulse",
+          "cant wake",
+          "wont wake",
+          "nobody can wake",
+          "not waking",
+          "stabbed",
+          "bleeding badly",
+          "blood everywhere"
+        ]
+      },
+      {
+        "all": [
+          [
+            "blood"
+          ],
+          [
+            "pumping",
+            "spurting",
+            "wont stop",
+            "through the"
+          ]
+        ]
+      }
+    ],
+    "unless": [
+      "heat stroke",
+      "brush stroke"
+    ],
+    "steps": [
+      {
+        "text": "If you are experiencing a medical emergency, call 9-1-1.",
+        "claims": [
+          "ready_heat_medical_911"
+        ]
+      }
+    ],
+    "short": "Medical emergency"
+  },
+  "live_electrical": {
+    "title": "Live electrical danger: stay away",
+    "lead": "Stay away and call for help.",
+    "hazard_tags": [
+      "energized"
+    ],
+    "signals": [
+      {
+        "any": [
+          "live wire",
+          "exposed wire",
+          "exposed conductor",
+          "spark",
+          "sparking",
+          "arcing",
+          "downed power line",
+          "downed line",
+          "power line down",
+          "fallen power line",
+          "power line on the ground",
+          "electric shock",
+          "electrical shock",
+          "energized"
+        ]
+      },
+      {
+        "any": [
+          "zapped",
+          "got shocked",
+          "tingling",
+          "tingly",
+          "bare wire",
+          "frayed",
+          "bare copper",
+          "is live",
+          "still live"
+        ]
+      },
+      {
+        "all": [
+          [
+            "breaker",
+            "panel",
+            "outlet",
+            "fuse box",
+            "wall",
+            "cord",
+            "fridge",
+            "appliance"
+          ],
+          [
+            "crackl*",
+            "sizzl*",
+            "buzz*",
+            "frayed",
+            "shock*"
+          ]
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "text": "If you see sparks or hear buzzing, crackling, snapping or popping noises, get out! Stay out of water that may have electricity in it.",
+        "claims": [
+          "nws_flood_sparks"
+        ]
+      },
+      {
+        "text": "Do not touch electrical equipment if it is wet or if you are standing in water. Don't go into a basement, or any room, if water covers the electrical outlets or if cords are submerged.",
+        "claims": [
+          "ready_floods_wet_electric",
+          "nws_flood_outlets"
+        ]
+      },
+      {
+        "text": "Do not try to repair it. Call 9-1-1 or your electric utility."
+      }
+    ],
+    "short": "Sparks or live wires"
+  },
+  "fuel_leak": {
+    "title": "Fuel leak: don't try to repair it",
+    "lead": "Fire and explosion risk.",
+    "hazard_tags": [
+      "fuel"
+    ],
+    "signals": [
+      {
+        "any": [
+          "fuel leak",
+          "fuel line",
+          "leaking fuel",
+          "leaking gasoline",
+          "gasoline leak",
+          "gasoline is leaking",
+          "gas tank leak",
+          "diesel leak",
+          "leaking diesel",
+          "smell gasoline",
+          "smell of gasoline",
+          "gasoline smell"
+        ]
+      },
+      {
+        "all": [
+          [
+            "gas",
+            "gasoline",
+            "diesel",
+            "fuel"
+          ],
+          [
+            "dripping",
+            "leaking",
+            "puddle",
+            "spill*",
+            "soaking",
+            "tipped over"
+          ]
+        ]
+      },
+      {
+        "all": [
+          [
+            "diesel",
+            "gasoline",
+            "kerosene",
+            "fuel",
+            "heating oil"
+          ],
+          [
+            "crack*",
+            "weep*",
+            "seep*",
+            "spreading",
+            "spray*",
+            "trickling",
+            "drip*"
+          ]
+        ]
+      },
+      {
+        "all": [
+          [
+            "gas"
+          ],
+          [
+            "seep*"
+          ]
+        ]
+      },
+      {
+        "any": [
+          "smells like gasoline",
+          "smells like diesel",
+          "smells of gasoline"
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "text": "Do not improvise fuel leak repairs. Move away, keep away from flames and sparks, and call for professional help."
+      }
+    ],
+    "short": "Fuel leak"
+  },
+  "structural_danger": {
+    "title": "Structural danger: stay out",
+    "lead": "Do not try to repair or rescue on your own.",
+    "hazard_tags": [
+      "structural"
+    ],
+    "signals": [
+      {
+        "any": [
+          "structural collapse",
+          "structural rescue",
+          "collapsed building",
+          "building collapsed",
+          "roof collapsed",
+          "ceiling collapsed",
+          "load bearing"
+        ]
+      },
+      {
+        "all": [
+          [
+            "ceiling",
+            "roof",
+            "floor",
+            "wall",
+            "balcony",
+            "porch",
+            "stairs",
+            "stairway",
+            "beam",
+            "chimney",
+            "foundation",
+            "parking garage",
+            "deck"
+          ],
+          [
+            "sag*",
+            "bowed",
+            "bowing",
+            "collaps*",
+            "fell off",
+            "came down",
+            "falling",
+            "leaning",
+            "pulling away",
+            "caving",
+            "cave in",
+            "cracking"
+          ]
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "text": "If you are in a damaged building, go outside and quickly move away from the building. Do not enter damaged buildings.",
+        "claims": [
+          "ready_quake_damaged"
+        ]
+      },
+      {
+        "text": "If you know where people are trapped, do not attempt to rescue them as moving debris could cause further harm. Once emergency services are on scene, immediately notify them.",
+        "claims": [
+          "ready_explosions_trapped"
+        ]
+      },
+      {
+        "text": "Call emergency services. No structural repair is offered here."
+      }
+    ]
+  },
+  "pressure_danger": {
+    "title": "Pressure vessel: don't modify it",
+    "lead": "Stay clear and get professional help.",
+    "hazard_tags": [
+      "pressure_vessel"
+    ],
+    "signals": [
+      {
+        "any": [
+          "pressure vessel",
+          "pressure tank",
+          "high pressure"
+        ]
+      },
+      {
+        "all": [
+          [
+            "tank",
+            "compressor",
+            "water heater",
+            "boiler",
+            "steam pipe",
+            "pressure line",
+            "pressure pipe",
+            "pressure relief"
+          ],
+          [
+            "bulg*",
+            "swollen",
+            "pegged",
+            "in the red",
+            "over the max",
+            "split",
+            "spraying",
+            "spitting",
+            "rumbl*",
+            "banging",
+            "wheez*"
+          ]
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "text": "Do not modify or patch a pressure vessel or a high-pressure line. Stay clear and call a qualified professional."
+      }
+    ]
+  },
+  "flooded_road": {
+    "title": "Flooded road: turn around",
+    "lead": "Do not walk, swim or drive through flood water.",
+    "hazard_tags": [],
+    "signals": [
+      {
+        "any": [
+          "flooded road",
+          "road is flooded",
+          "road flooded",
+          "roads are flooded",
+          "flooded street",
+          "street is flooded",
+          "flooded underpass",
+          "underpass is flooded",
+          "flooded crossing",
+          "flooded bridge",
+          "low water crossing",
+          "water over the road",
+          "water across the road",
+          "water on the road",
+          "water covering the road",
+          "turn around dont drown",
+          "swept away",
+          "drive through water",
+          "drive through the water",
+          "driving through water",
+          "drive through flood",
+          "water is across",
+          "across the road",
+          "drove into the water"
+        ]
+      },
+      {
+        "all": [
+          [
+            "drive",
+            "driving",
+            "car",
+            "truck",
+            "vehicle",
+            "suv",
+            "cross",
+            "walk",
+            "wade",
+            "road",
+            "street",
+            "bridge"
+          ],
+          [
+            "flood water",
+            "floodwater",
+            "flood waters",
+            "rising water",
+            "high water",
+            "rushing water",
+            "moving water",
+            "fast water"
+          ]
+        ]
+      },
+      {
+        "all": [
+          [
+            "car",
+            "truck",
+            "vehicle",
+            "suv"
+          ],
+          [
+            "stalled",
+            "stuck",
+            "trapped",
+            "water rising",
+            "floating"
+          ],
+          [
+            "flood*",
+            "water"
+          ]
+        ]
+      },
+      {
+        "all": [
+          [
+            "road",
+            "street",
+            "bridge",
+            "underpass",
+            "highway"
+          ],
+          [
+            "flooded"
+          ]
+        ]
+      },
+      {
+        "all": [
+          [
+            "stuck",
+            "car",
+            "truck",
+            "vehicle"
+          ],
+          [
+            "water is coming in",
+            "water coming in"
+          ]
+        ]
+      },
+      {
+        "all": [
+          [
+            "road",
+            "street",
+            "intersection",
+            "bridge",
+            "route",
+            "highway",
+            "underpass",
+            "crossing"
+          ],
+          [
+            "underwater",
+            "under water",
+            "covered",
+            "water over",
+            "water is over",
+            "water across",
+            "feet of water",
+            "inches of water",
+            "river"
+          ]
+        ]
+      },
+      {
+        "all": [
+          [
+            "car",
+            "truck",
+            "sedan",
+            "suv",
+            "van",
+            "pickup"
+          ],
+          [
+            "swept",
+            "floating",
+            "water is hitting",
+            "water up to",
+            "in the water",
+            "water rising",
+            "water is rising"
+          ]
+        ]
+      },
+      {
+        "all": [
+          [
+            "car",
+            "truck",
+            "pickup",
+            "suv",
+            "van"
+          ],
+          [
+            "flash flood"
+          ]
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "text": "Do not walk, swim or drive through flood waters. It is never safe to drive or walk into flood water. Just six inches of moving water can knock you down, and one foot of moving water can sweep your vehicle away.",
+        "claims": [
+          "ready_floods_no_enter",
+          "nws_tadd_never_safe",
+          "ready_floods_six"
+        ]
+      },
+      {
+        "text": "Never drive around the barriers blocking a flooded road. The road may have collapsed under that water. Stay off bridges over fast-moving water.",
+        "claims": [
+          "nws_tadd_barriers",
+          "ready_floods_bridges"
+        ]
+      },
+      {
+        "text": "Stay inside your car if it is trapped in rapidly moving water. Get on the roof if water is rising inside the car. Official advice differs here: OSHA, writing for workers, says that if the water level is rising around your vehicle, you should abandon the vehicle. This card puts Ready.gov's advice for the public first.",
+        "claims": [
+          "ready_floods_car_trapped",
+          "osha_flood_abandon"
+        ]
+      },
+      {
+        "text": "If you are trapped by moving water, move to the highest possible point and call 911 if possible.",
+        "claims": [
+          "nws_flood_trapped"
+        ]
+      }
+    ],
+    "short": "Flooded road"
+  },
+  "downed_power_line": {
+    "title": "Downed power line: stay away",
+    "lead": "Stay well clear of it and report it.",
+    "hazard_tags": [],
+    "signals": [
+      {
+        "any": [
+          "downed power line",
+          "downed line",
+          "downed wire",
+          "power line down",
+          "power lines down",
+          "lines down",
+          "wires down",
+          "wire down",
+          "fallen power line",
+          "fallen wire",
+          "fallen line",
+          "power line fell",
+          "line fell",
+          "wire fell",
+          "pole fell",
+          "pole down",
+          "power line on",
+          "took down a line",
+          "took down the line",
+          "down a line",
+          "line hanging",
+          "wire hanging",
+          "line is hanging",
+          "transformer blew",
+          "wire on the sidewalk",
+          "wire on the ground",
+          "wire on the road"
+        ]
+      },
+      {
+        "all": [
+          [
+            "power line",
+            "electric line",
+            "electrical line",
+            "utility line",
+            "utility pole",
+            "electrical wire",
+            "power pole",
+            "electric wire"
+          ],
+          [
+            "down",
+            "fell",
+            "fallen",
+            "falling",
+            "on my car",
+            "on the car",
+            "on my truck",
+            "on the ground",
+            "in the road",
+            "in the yard",
+            "in the water",
+            "snapped",
+            "dangling",
+            "hanging"
+          ]
+        ]
+      },
+      {
+        "all": [
+          [
+            "wire",
+            "wires",
+            "line",
+            "lines",
+            "cable"
+          ],
+          [
+            "dangling",
+            "sagging",
+            "hanging",
+            "lying",
+            "laying",
+            "draped",
+            "on the ground",
+            "in the grass",
+            "on my car",
+            "sizzl*",
+            "came down",
+            "took down",
+            "knocked",
+            "snapped",
+            "sparking"
+          ]
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "text": "Stay well clear of any downed or damaged power lines. Establish a safe distance from the lines and report the incident to the responsible authority. Report them immediately.",
+        "claims": [
+          "osha_flood_power_lines",
+          "ready_thunder_lines"
+        ]
+      },
+      {
+        "text": "If a power line falls on your car you are at risk of electrical shock. Stay inside until a trained person removes the wire.",
+        "claims": [
+          "ready_car_power_line"
+        ]
+      },
+      {
+        "text": "Avoid wading in floodwater near them: underground or downed power lines can electrically charge the water.",
+        "claims": [
+          "ready_floods_wading"
+        ]
+      }
+    ],
+    "short": "Downed power line"
+  }
+}

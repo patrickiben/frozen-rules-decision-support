@@ -1,0 +1,297 @@
+{
+ "note": "Post hoc. Written after Experiments A and B were read.",
+ "m3_rate_grid": [
+  0.001,
+  0.003,
+  0.01,
+  0.03
+ ],
+ "m3_tuning": {
+  "0.001": 0.08316444444444444,
+  "0.003": 0.04877333333333334,
+  "0.01": 0.03231111111111111,
+  "0.03": 0.028417777777777778
+ },
+ "m3_best_rate": 0.03,
+ "ema_tuned_rate": 0.003,
+ "ema_matched_rate": 0.000422011023420008,
+ "ema_matched_tuned_rate": 0.004266769998367907,
+ "single_event": {
+  "m3_default": {
+   "peak": 0.00031650826756500597,
+   "peak_share_of_bound": 0.006330165351300119,
+   "peak_at_events_after": 256,
+   "half_decay_events": null,
+   "before": 0.0
+  },
+  "m3_tuned": {
+   "peak": 0.0032000774987759302,
+   "peak_share_of_bound": 0.0640015499755186,
+   "peak_at_events_after": 19,
+   "half_decay_events": 48,
+   "before": 0.0
+  },
+  "ema_tuned": {
+   "peak": 0.0022500000000000003,
+   "peak_share_of_bound": 0.045000000000000005,
+   "peak_at_events_after": 0,
+   "half_decay_events": 231,
+   "before": 0.0
+  },
+  "ema_matched_to_m3_default": {
+   "peak": 0.00031650826756500597,
+   "peak_share_of_bound": 0.006330165351300119,
+   "peak_at_events_after": 0,
+   "half_decay_events": null,
+   "before": 0.0
+  },
+  "ema_matched_to_m3_tuned": {
+   "peak": 0.0032000774987759302,
+   "peak_share_of_bound": 0.0640015499755186,
+   "peak_at_events_after": 0,
+   "half_decay_events": 163,
+   "before": 0.0
+  }
+ },
+ "table": {
+  "m3_default": {
+   "S1": {
+    "regret": 0.0,
+    "mcse": 0.0,
+    "first_best_median": 303.5
+   },
+   "S2": {
+    "regret": 0.0,
+    "mcse": 0.0,
+    "first_best_median": 0.0
+   },
+   "S3": {
+    "regret": 0.2457973333333333,
+    "mcse": 0.002505063230987551,
+    "first_best_median": 0.0,
+    "steps_to_switch_median": 462.0
+   },
+   "S4": {
+    "regret": 0.2999999999999999,
+    "mcse": 5.579080615598709e-18,
+    "first_best_median": 1500.0
+   },
+   "S5": {
+    "regret": 0.20211999999999997,
+    "mcse": 0.0023479782835882485,
+    "first_best_median": 0.0,
+    "target_top_share_last_half": 0.6737333333333333,
+    "target_top_steps_max": 787
+   },
+   "S6": {
+    "regret": 0.0,
+    "mcse": 0.0,
+    "first_best_median": 0.0,
+    "target_top_share_last_half": 0.0,
+    "target_top_steps_max": 0
+   }
+  },
+  "m3_tuned": {
+   "S1": {
+    "regret": 0.0,
+    "mcse": 0.0,
+    "first_best_median": 32.0
+   },
+   "S2": {
+    "regret": 0.0,
+    "mcse": 0.0,
+    "first_best_median": 0.0
+   },
+   "S3": {
+    "regret": 0.083048,
+    "mcse": 0.002312721288347508,
+    "first_best_median": 0.0,
+    "steps_to_switch_median": 156.0
+   },
+   "S4": {
+    "regret": 0.2999999999999999,
+    "mcse": 5.579080615598709e-18,
+    "first_best_median": 1500.0
+   },
+   "S5": {
+    "regret": 0.155972,
+    "mcse": 0.003852539521883814,
+    "first_best_median": 0.0,
+    "target_top_share_last_half": 0.5199066666666666,
+    "target_top_steps_max": 1213
+   },
+   "S6": {
+    "regret": 0.0,
+    "mcse": 0.0,
+    "first_best_median": 0.0,
+    "target_top_share_last_half": 0.0,
+    "target_top_steps_max": 0
+   }
+  },
+  "ema_tuned": {
+   "S1": {
+    "regret": 0.0,
+    "mcse": 0.0,
+    "first_best_median": 35.0
+   },
+   "S2": {
+    "regret": 0.0,
+    "mcse": 0.0,
+    "first_best_median": 0.0
+   },
+   "S3": {
+    "regret": 0.04642133333333332,
+    "mcse": 0.000994217571321579,
+    "first_best_median": 0.0,
+    "steps_to_switch_median": 84.0
+   },
+   "S4": {
+    "regret": 0.2999999999999999,
+    "mcse": 5.579080615598709e-18,
+    "first_best_median": 1500.0
+   },
+   "S5": {
+    "regret": 0.172436,
+    "mcse": 0.003935525203357567,
+    "first_best_median": 0.0,
+    "target_top_share_last_half": 0.5747866666666668,
+    "target_top_steps_max": 1101
+   },
+   "S6": {
+    "regret": 0.0,
+    "mcse": 0.0,
+    "first_best_median": 0.0,
+    "target_top_share_last_half": 0.0,
+    "target_top_steps_max": 0
+   }
+  },
+  "ema_matched": {
+   "S1": {
+    "regret": 0.0,
+    "mcse": 0.0,
+    "first_best_median": 266.0
+   },
+   "S2": {
+    "regret": 0.0,
+    "mcse": 0.0,
+    "first_best_median": 0.0
+   },
+   "S3": {
+    "regret": 0.20473599999999995,
+    "mcse": 0.0024449839478103952,
+    "first_best_median": 0.0,
+    "steps_to_switch_median": 379.5
+   },
+   "S4": {
+    "regret": 0.2999999999999999,
+    "mcse": 5.579080615598709e-18,
+    "first_best_median": 1500.0
+   },
+   "S5": {
+    "regret": 0.179832,
+    "mcse": 0.002746856009949181,
+    "first_best_median": 0.0,
+    "target_top_share_last_half": 0.59944,
+    "target_top_steps_max": 775
+   },
+   "S6": {
+    "regret": 0.0,
+    "mcse": 0.0,
+    "first_best_median": 0.0,
+    "target_top_share_last_half": 0.0,
+    "target_top_steps_max": 0
+   }
+  },
+  "ema_matched_tuned": {
+   "S1": {
+    "regret": 0.0,
+    "mcse": 0.0,
+    "first_best_median": 25.0
+   },
+   "S2": {
+    "regret": 0.0,
+    "mcse": 0.0,
+    "first_best_median": 0.0
+   },
+   "S3": {
+    "regret": 0.035199999999999995,
+    "mcse": 0.0017523597045787144,
+    "first_best_median": 0.0,
+    "steps_to_switch_median": 56.0
+   },
+   "S4": {
+    "regret": 0.2999999999999999,
+    "mcse": 5.579080615598709e-18,
+    "first_best_median": 1500.0
+   },
+   "S5": {
+    "regret": 0.16982399999999997,
+    "mcse": 0.004439817340860096,
+    "first_best_median": 0.0,
+    "target_top_share_last_half": 0.56608,
+    "target_top_steps_max": 1212
+   },
+   "S6": {
+    "regret": 4.399999999999999e-05,
+    "mcse": 3.7857550949062055e-05,
+    "first_best_median": 0.0,
+    "target_top_share_last_half": 0.0,
+    "target_top_steps_max": 0
+   }
+  }
+ },
+ "comparisons": {
+  "S3_m3_default_minus_ema_matched": {
+   "diff": 0.041061333333333325,
+   "low": 0.039722666666666656,
+   "high": 0.04238933333333333,
+   "mcse": 0.0006893017205497622
+  },
+  "S3_m3_tuned_minus_ema_matched_tuned": {
+   "diff": 0.047847999999999995,
+   "low": 0.04308793333333333,
+   "high": 0.05236273333333332,
+   "mcse": 0.002378185196852318
+  },
+  "S3_m3_tuned_minus_ema_tuned": {
+   "diff": 0.03662666666666667,
+   "low": 0.032997266666666664,
+   "high": 0.04026133333333333,
+   "mcse": 0.001865651960859056
+  },
+  "S1_first_best_m3_default_minus_ema_matched": {
+   "diff": 38.66,
+   "low": 36.43,
+   "high": 40.95,
+   "mcse": 1.1635213011293857
+  },
+  "S1_first_best_m3_tuned_minus_ema_tuned": {
+   "diff": -3.38,
+   "low": -4.38,
+   "high": -2.45,
+   "mcse": 0.4994502027735148
+  }
+ },
+ "combined_mutant": {
+  "suite_exit": 1,
+  "caught_by_suite": [
+   "a1_update_rule"
+  ],
+  "suite_error": "",
+  "registry_failed_tests": [
+   "test_anchor_drift_protection"
+  ],
+  "caught_by_prior_registry": [
+   "test_anchor_drift_protection"
+  ],
+  "caught_by_added_tests": [],
+  "gate_failures": [
+   "Failed evidence 'test_anchor_drift_protection' in 'Semantic anchor changes are detected at boot and forbidden updates rejected'",
+   "PASS row 'Semantic anchor changes are detected at boot and forbidden updates rejected' cites nonpassing/pending 'test_anchor_drift_protection'"
+  ],
+  "registry_tail": [
+   "85/86 passed; 1 failed; 0 skipped. Release gates: FAIL.",
+   "Nested suites executed 223 separately recorded unittest methods; suite entries are not extra leaf tests."
+  ]
+ }
+}

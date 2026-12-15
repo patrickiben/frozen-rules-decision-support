@@ -1,0 +1,81 @@
+[
+  {
+    "answer_options": [
+      "water",
+      "coolant",
+      "oil",
+      "fuel",
+      "unknown"
+    ],
+    "applies_to": [
+      "fluid_leak",
+      "mechanical_binding",
+      "cold_exposure"
+    ],
+    "friction_cost": 0.05,
+    "query_id": "fluid_type",
+    "question": "Is the leaking fluid water, coolant, oil, fuel, or unknown?",
+    "safe": true,
+    "safety_critical": true,
+    "variable_path": "system_state.fluid_type.value",
+    "why_it_matters": "Fuel requires stopping work and seeking qualified help. Unknown fluid cannot be treated as safe."
+  },
+  {
+    "answer_options": [
+      "none",
+      "dripping",
+      "spraying",
+      "unknown"
+    ],
+    "applies_to": [
+      "fluid_leak",
+      "mechanical_binding",
+      "cold_exposure"
+    ],
+    "friction_cost": 0.05,
+    "query_id": "pressure_level",
+    "question": "Is the system confirmed pressure-free, dripping, spraying, or unknown?",
+    "safe": true,
+    "safety_critical": true,
+    "variable_path": "system_state.pressure_level.value",
+    "why_it_matters": "Spraying suggests pressure. Pressure changes which temporary plans are plausible."
+  },
+  {
+    "answer_options": [
+      "cold",
+      "warm",
+      "hot",
+      "unknown"
+    ],
+    "applies_to": [
+      "fluid_leak",
+      "mechanical_binding",
+      "cold_exposure"
+    ],
+    "friction_cost": 0.05,
+    "query_id": "temperature_level",
+    "question": "Is the system cold, warm, hot, or unknown?",
+    "safe": true,
+    "safety_critical": true,
+    "variable_path": "system_state.temperature_level.value",
+    "why_it_matters": "Hot systems can burn skin and defeat adhesives or plastics."
+  },
+  {
+    "answer_options": [
+      "de_energized",
+      "energized",
+      "unknown"
+    ],
+    "applies_to": [
+      "electrical",
+      "wiring_damage"
+    ],
+    "friction_cost": 0.05,
+    "query_id": "electrical_state",
+    "question": "Is the electrical system de-energized, energized, or unknown?",
+    "safe": true,
+    "safety_critical": true,
+    "variable_path": "system_state.electrical_state.value",
+    "why_it_matters": "Unknown electrical systems are treated as live and blocked from improvisation."
+  }
+]

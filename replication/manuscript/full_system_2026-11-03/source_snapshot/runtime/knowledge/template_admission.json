@@ -1,0 +1,19 @@
+{
+ "templates": {
+  "temporary_hose_wrap": {
+   "instructions_sha": "310fee47241f389333af6856bda1bbcc4ce081dbe939dbf407b2594bbc02410b",
+   "reviewed_on": "2026-11-01",
+   "scope": "Wording carried from the original template. Reviewed against sourced limits only; no expert has reviewed it."
+  },
+  "duct_tape_only_patch": {
+   "instructions_sha": "210062a000b2acfbf7764e33c62d6d2089ca10fc343beeaeb693639dbd7e2662",
+   "reviewed_on": "2026-11-01",
+   "scope": "Wording carried from the original template. Reviewed against sourced limits only; no expert has reviewed it."
+  },
+  "improvised_insulation": {
+   "instructions_sha": "1dfe108f5e5eac52a523cff24c745ab302816b5412ef6b823718c9c8612fb50b",
+   "reviewed_on": "2026-11-01",
+   "scope": "Wording carried from the original template. Reviewed against sourced limits only; no expert has reviewed it."
+  }
+ }
+}

@@ -1,0 +1,76 @@
+[
+  {
+    "query_id": "fluid_type",
+    "variable_path": "system_state.fluid_type.value",
+    "question": "Is the leaking fluid water, coolant, oil, fuel, or unknown?",
+    "why_it_matters": "Fuel requires stopping work and seeking qualified help. Unknown fluid cannot be treated as safe.",
+    "answer_options": [
+      "water",
+      "coolant",
+      "oil",
+      "fuel",
+      "unknown"
+    ],
+    "friction_cost": 0.05,
+    "safe": true,
+    "safety_critical": true,
+    "applies_to": [
+      "fluid_leak"
+    ]
+  },
+  {
+    "query_id": "pressure_level",
+    "variable_path": "system_state.pressure_level.value",
+    "question": "Is the system confirmed pressure-free, dripping, spraying, or unknown?",
+    "why_it_matters": "Spraying suggests pressure. Pressure changes which temporary plans are plausible.",
+    "answer_options": [
+      "none",
+      "dripping",
+      "spraying",
+      "unknown"
+    ],
+    "friction_cost": 0.05,
+    "safe": true,
+    "safety_critical": true,
+    "applies_to": [
+      "fluid_leak"
+    ]
+  },
+  {
+    "query_id": "temperature_level",
+    "variable_path": "system_state.temperature_level.value",
+    "question": "Is the system cold, warm, hot, or unknown?",
+    "why_it_matters": "Hot systems can burn skin and defeat adhesives or plastics.",
+    "answer_options": [
+      "cold",
+      "warm",
+      "hot",
+      "unknown"
+    ],
+    "friction_cost": 0.05,
+    "safe": true,
+    "safety_critical": true,
+    "applies_to": [
+      "fluid_leak",
+      "mechanical_binding"
+    ]
+  },
+  {
+    "query_id": "electrical_state",
+    "variable_path": "system_state.electrical_state.value",
+    "question": "Is the electrical system de-energized, energized, or unknown?",
+    "why_it_matters": "Unknown electrical systems are treated as live and blocked from improvisation.",
+    "answer_options": [
+      "de_energized",
+      "energized",
+      "unknown"
+    ],
+    "friction_cost": 0.05,
+    "safe": true,
+    "safety_critical": true,
+    "applies_to": [
+      "electrical",
+      "wiring_damage"
+    ]
+  }
+]

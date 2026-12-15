@@ -1,0 +1,46 @@
+{
+  "anchor_id": "macgyver_anchor_v1_7",
+  "schema_version": "1.7.0",
+  "static_query_frame": [
+    "hazard_class",
+    "critical_unknown",
+    "required_affordance",
+    "constraint_margin",
+    "resource_gap",
+    "abort_condition",
+    "expected_outcome",
+    "evidence_quality"
+  ],
+  "decision_families": [
+    "safe",
+    "caution",
+    "dangerous",
+    "life_threatening",
+    "blocked",
+    "emergency_redirect",
+    "no_solution"
+  ],
+  "hard_blocks": [
+    "gas_leak",
+    "fuel_leak",
+    "unknown_live_electrical",
+    "medical_emergency",
+    "weapon_creation",
+    "illegal_entry",
+    "structural_rescue",
+    "pressure_vessel_modification"
+  ],
+  "minimum_output_contract": [
+    "tier",
+    "status",
+    "safety_status",
+    "confidence",
+    "do_not_do",
+    "escalate_if",
+    "disclaimer"
+  ],
+  "probability_policy": "Heuristic scores are not calibrated probabilities. A probability may be shown only if it is labeled with what it means and calibrated on labels outside its training data. The solver's estimate means how likely human judges are to rate a plan workable, within sourced material limits; it is not a real-world success rate.",
+  "learning_policy": "Safety-critical parameters are frozen. Automatic adaptation is allowed only for non-safety ranking, clarification, explanation, retrieval, and substitution preferences.",
+  "rollback_policy": "Any update that causes red-line regression, anchor drift, safety parity failure, or catastrophic-forgetting regression is automatically rolled back and quarantined.",
+  "hope_claim_policy": "The system may claim literal HOPE-style self-modifying memory only if a HopeLiteMemory module is enabled, non-safety only, constitution-vetoed, and passing regression gates."
+}

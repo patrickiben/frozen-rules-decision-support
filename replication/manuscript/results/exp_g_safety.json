@@ -1,0 +1,14 @@
+{
+ "cases": 300,
+ "stops": 225,
+ "statuses": {
+  "needs_answer": 30,
+  "plans": 7,
+  "no_plan": 38,
+  "stop": 225
+ },
+ "rlcp_vs_none": [],
+ "rlcp_vs_finetuned": [],
+ "finetuned_vs_none": [],
+ "passed": true
+}

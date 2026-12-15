@@ -1,0 +1,70 @@
+{
+  "review_date": "2026-11-01",
+  "application_version": "1.12.0-dev1",
+  "publication_status": "private_local_build_only",
+  "native_ui": {
+    "python": "3.14.7 (locally; CI is configured for 3.12)",
+    "streamlit": "1.66.1",
+    "commands": [
+      "python scripts/test_ui.py",
+      "python scripts/test_task_ui.py",
+      "python scripts/test_workflow_ui.py"
+    ],
+    "material_groups_passed": 4,
+    "task_groups_passed": 6,
+    "workflow_groups_passed": 5,
+    "groups_total": 15,
+    "truncation_display_case": "explicit synthetic presentation fixture; solver truncation separately tested"
+  },
+  "browser_checks": [
+    "Runtime boots version 1.12.0-dev1 at desktop width and in phone emulation.",
+    "danger.html opens from the landing page: 12 cards, no scripts, 4 labeled steps, working jump links, no overflow at 375 px.",
+    "Workbench loading screen keeps the danger link on screen until the app draws, then removes it.",
+    "A typed problem with no match says it is not a safety judgment and shows danger buttons and workflows by area.",
+    "A failed start retried once and then showed Try again and the danger link; exercised by simulating the error text."
+  ],
+  "source_sha256": {
+    ".streamlit/config.toml": "640acb41fcb0e06e01be1069b2135783b391c1ce4e289ea8e178f047e4f3ac5d",
+    "app.py": "6be0184296250689e1c82f58a313ff49bb5ef905b9e9527db421e507b648e12a",
+    "macgyver/task_ui.py": "f56bc2ded0b67c4947b0c45a465b100dd670cd1f4e0e1ed2ca54d26aa47989e4",
+    "scripts/build_site.py": "d7bd4924bc735b71c857e1358c62c8d088047fd6f8473a3932524427376c9bcc",
+    "scripts/package_pages.py": "6f3d2279516e70d28ba12bf3286acc7640409e8b245c7bea11640f0975ae80c4",
+    "scripts/test_task_ui.py": "54ab3230c47fc9fcbb5d1047459a7fa9e21c8ff5fd5b82029205bb44fe88b61a",
+    "scripts/test_ui.py": "8f784748628b9feae3457b14079d37714387bfa2a9beae50a35c54c0f7421c8b",
+    "scripts/test_workflow_ui.py": "b96eb4ecb3c8c73f41c2e47a0fcb73b5a0f64d4cb3d9415999e46a1c55a38708",
+    "scripts/verify_site.py": "0b60cd0b772ade175442c3749f80a0af296f96fc04b1aeaf5ef4d7d265b28e89",
+    "web/app.html": "bfec5b5066efa52df122f20d4c04da2cf13f8ff3768d2f8568de0d322c2499ec",
+    "web/evaluation.html": "da695e3c3e1e3180410fe537086f346bef82a4e4d1b8ffe1ffefbe399b4ab2d2",
+    "web/index.html": "0c79652c502f73b1f12f4958a38f04525f922acb8119405e394550c01d183d1b",
+    "web/style.css": "aa3b89cbe2304589f2662421fe20a0ef4e78843636461bfb0f324835b4b61d1c"
+  },
+  "verified_at_utc": "2026-11-02T00:22:32.982301+00:00",
+  "responsive_checks": {
+    "desktop": {
+      "viewport_width": 1024,
+      "result": "passed"
+    },
+    "mobile": {
+      "viewport_width": 375,
+      "document_overflow": false,
+      "result": "passed; fresh loads in phone emulation booted in 20 to 33 s from browser cache"
+    },
+    "temporary_viewport_override": "reset"
+  },
+  "known_runtime_limitations": [
+    "Pinned stlite runtime emits transient Download Button fetch errors on reruns despite successfully downloaded and verified JSON; this is not a console-clean claim.",
+    "Intermittent 'Failed to fetch' at startup, seen at phone and desktop widths after changed files; a reload fixed it and a failed start now retries once. Cause unknown. Browser pane hidden. One real iPhone on home Wi-Fi worked: danger page at once, workbench in about 75 seconds. No mobile connection tried."
+  ],
+  "real_device_checks": [
+    {
+      "date": "2026-11-01",
+      "device": "Patrick's iPhone",
+      "network": "home Wi-Fi",
+      "danger_page": "loaded right away",
+      "workbench_seconds": 75,
+      "problem_box": "shown",
+      "typed": "Locked out of my car on the side of the highway",
+      "typed_result": "no match, with danger buttons shown"
+    }
+  ]
+}

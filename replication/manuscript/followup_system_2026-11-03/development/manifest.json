@@ -1,0 +1,390 @@
+{
+  "arms": {
+    "full_0.003": {
+      "arm": {
+        "elastic": true,
+        "matcher": "sinkhorn",
+        "memory": "lite",
+        "questions": "efe",
+        "ranking": "native"
+      },
+      "eta": 0.003,
+      "memory_settings": {
+        "centered_read": true,
+        "feature_encoding": "tokens",
+        "hidden_dim": 32,
+        "learning_rate_eta": 0.003
+      }
+    },
+    "full_0.01": {
+      "arm": {
+        "elastic": true,
+        "matcher": "sinkhorn",
+        "memory": "lite",
+        "questions": "efe",
+        "ranking": "native"
+      },
+      "eta": 0.01,
+      "memory_settings": {
+        "centered_read": true,
+        "feature_encoding": "tokens",
+        "hidden_dim": 32,
+        "learning_rate_eta": 0.01
+      }
+    },
+    "full_0.03": {
+      "arm": {
+        "elastic": true,
+        "matcher": "sinkhorn",
+        "memory": "lite",
+        "questions": "efe",
+        "ranking": "native"
+      },
+      "eta": 0.03,
+      "memory_settings": {
+        "centered_read": true,
+        "feature_encoding": "tokens",
+        "hidden_dim": 32,
+        "learning_rate_eta": 0.03
+      }
+    },
+    "old_full": {
+      "arm": {
+        "elastic": true,
+        "matcher": "sinkhorn",
+        "memory": "lite",
+        "questions": "efe",
+        "ranking": "native"
+      },
+      "eta": 0.003,
+      "public_max": false
+    },
+    "simple_beta_0.01": {
+      "arm": {
+        "elastic": false,
+        "matcher": "exact",
+        "memory": "none",
+        "questions": "contrasts",
+        "ranking": "keyed_mean_unbounded"
+      },
+      "eta": 0.01,
+      "simple_mode": "centered_beta"
+    },
+    "simple_beta_0.03": {
+      "arm": {
+        "elastic": false,
+        "matcher": "exact",
+        "memory": "none",
+        "questions": "contrasts",
+        "ranking": "keyed_mean_unbounded"
+      },
+      "eta": 0.03,
+      "simple_mode": "centered_beta"
+    },
+    "simple_beta_0.1": {
+      "arm": {
+        "elastic": false,
+        "matcher": "exact",
+        "memory": "none",
+        "questions": "contrasts",
+        "ranking": "keyed_mean_unbounded"
+      },
+      "eta": 0.1,
+      "simple_mode": "centered_beta"
+    },
+    "simple_centered_ema_0.003": {
+      "arm": {
+        "elastic": false,
+        "matcher": "exact",
+        "memory": "none",
+        "questions": "contrasts",
+        "ranking": "keyed_mean_unbounded"
+      },
+      "eta": 0.003,
+      "simple_mode": "centered_ema"
+    },
+    "simple_centered_ema_0.01": {
+      "arm": {
+        "elastic": false,
+        "matcher": "exact",
+        "memory": "none",
+        "questions": "contrasts",
+        "ranking": "keyed_mean_unbounded"
+      },
+      "eta": 0.01,
+      "simple_mode": "centered_ema"
+    },
+    "simple_centered_ema_0.03": {
+      "arm": {
+        "elastic": false,
+        "matcher": "exact",
+        "memory": "none",
+        "questions": "contrasts",
+        "ranking": "keyed_mean_unbounded"
+      },
+      "eta": 0.03,
+      "simple_mode": "centered_ema"
+    },
+    "simple_centered_ema_0.1": {
+      "arm": {
+        "elastic": false,
+        "matcher": "exact",
+        "memory": "none",
+        "questions": "contrasts",
+        "ranking": "keyed_mean_unbounded"
+      },
+      "eta": 0.1,
+      "simple_mode": "centered_ema"
+    },
+    "simple_ema_0.003": {
+      "arm": {
+        "elastic": false,
+        "matcher": "exact",
+        "memory": "none",
+        "questions": "contrasts",
+        "ranking": "keyed_ema"
+      },
+      "eta": 0.003
+    },
+    "simple_ema_0.01": {
+      "arm": {
+        "elastic": false,
+        "matcher": "exact",
+        "memory": "none",
+        "questions": "contrasts",
+        "ranking": "keyed_ema"
+      },
+      "eta": 0.01
+    },
+    "simple_ema_0.03": {
+      "arm": {
+        "elastic": false,
+        "matcher": "exact",
+        "memory": "none",
+        "questions": "contrasts",
+        "ranking": "keyed_ema"
+      },
+      "eta": 0.03
+    },
+    "simple_ema_0.1": {
+      "arm": {
+        "elastic": false,
+        "matcher": "exact",
+        "memory": "none",
+        "questions": "contrasts",
+        "ranking": "keyed_ema"
+      },
+      "eta": 0.1
+    },
+    "simple_frozen": {
+      "arm": {
+        "elastic": false,
+        "matcher": "exact",
+        "memory": "none",
+        "questions": "contrasts",
+        "ranking": "frozen"
+      },
+      "eta": 0.01
+    }
+  },
+  "episodes": 240,
+  "families": [
+    "null",
+    "context",
+    "drift"
+  ],
+  "scope": "Old full uses original I computation view; every new arm uses audited public Max.",
+  "seeds": [
+    300000,
+    300001,
+    300002,
+    300003,
+    300004,
+    300005
+  ],
+  "source": {
+    "fixture": {
+      "aliases.json": "5f2b3c26091afae3637548f05d3e008027e12a1b6b2aa994fa0091e774733248",
+      "evidence_claims.json": "969a16c2690a6048a36e0e405d3876e1c0421c520f414a1deacf304f1eb3838e",
+      "evidence_sources.json": "b33844cc2b21359f9a28036b7357f4f3f955f6b5610754664b98fbe764bb2552",
+      "fixture_manifest.json": "3dab4c8e040b6d0b2c32eaad37e53b49990fad052edc56715d168ff41963c59e",
+      "materials.json": "c22198dd458fae8a391f96ad395b03c99e5a639aa74ec3781165d6d716ba2e7e",
+      "queries.json": "6f457caee939a2f1f6238b3bc560fbba42a04a0a4fe1b0ca03d7e4b19c9085f7",
+      "reflex_kb.json": "82b46b1be90ae5499b95eff47685850aec9ab606d36c74d5a98f63a797bb1730",
+      "safety_rules.json": "ec07fdbe82a4f69b2eee9c32a3a8308cd445dcfa2f618d64d245c788991b4da6",
+      "substitutions.json": "1761703ae998a01ced79dc5f02548f1ad4b482fd03a0034546f6e79b33dd1722",
+      "templates.json": "e7294e0c4b2f83d4312c304723ac413903039b60c3d49cf92c45f13a0d210c3a"
+    },
+    "libraries": {
+      "analysis/exp_i_system.py": "502d7ae55c8636919a8bc782f9b6ef26cb80c7d0f569fb0845f34afcf04a9ec0",
+      "analysis/full_system_fixture.py": "1593b45810a60e1675c20c553ca6f03b0e02645500fa3264bbb6eb5b9c2faa13",
+      "analysis/full_system_runtime.py": "8d11f86e8bdae11e3947a1333aab92bf8a9f90f402b2cc9d5e3708c051abfd2b",
+      "analysis/full_system_world.py": "81c19f6f898b8fb208d884d1f2a89581f84874c23bac8f9184c4ca032fcbb029"
+    },
+    "runtime_trees": {
+      "new": {
+        "config/admission_thresholds.json": "4758c73e1e5e4c4a12a974444ccc46c314aa8feb7892ed604ae1dc7347f17347",
+        "config/anchor.json": "db7e274d88154dcb51da90cfc1ccbe5b2dbd85f3d48fb0c00fd2c85059d90238",
+        "config/cms.json": "ab0af50217d7f3e54083e3a19f37214a4a5db011da63f40c28821583c7e193ff",
+        "config/elastic.json": "460a1142695dc8da5a9fd09c4ca6f2ccf93dc7c69c3efc09ab5934658df37da7",
+        "config/features.yaml": "1b64e6cf0554541e8e61c5e9746aa1d994a8b9f12daef1e153e933a3a69b60c8",
+        "config/hope_block.json": "c4507095ff20ef4106a1c7a29a260d458e5a42cede578f668dc24bf4019672b6",
+        "config/hope_lite.json": "9cf51a1c674a0c91c16be927960275452f7053e8ad4bd1bd5795b6bfbebe0b3a",
+        "config/levels.json": "8e063e23afbfbabcbe4eb06b77f6c32a8a931992c6aa2a03fe9c53959067a059",
+        "config/m3.json": "bbb815953ac6304884877aeae830a0493b56245a257dc049410300b4c7db5ade",
+        "config/stage2_thresholds.json": "37f417acc87152ca599847ca7ebee4a1176fd61f743e8382e0edff63e0e2b9ea",
+        "knowledge/aliases.json": "5f2b3c26091afae3637548f05d3e008027e12a1b6b2aa994fa0091e774733248",
+        "knowledge/evidence_claims.json": "969a16c2690a6048a36e0e405d3876e1c0421c520f414a1deacf304f1eb3838e",
+        "knowledge/evidence_sources.json": "b33844cc2b21359f9a28036b7357f4f3f955f6b5610754664b98fbe764bb2552",
+        "knowledge/material_limits.json": "64ce7412409173166008e5afd8bc5493354ae4c95e5ed32580d788f3a1e323c2",
+        "knowledge/materials.json": "c22198dd458fae8a391f96ad395b03c99e5a639aa74ec3781165d6d716ba2e7e",
+        "knowledge/physics.json": "06ecd6b86d96be093826ed741ec09e37b358be1785823877125f4fed1fc7f60a",
+        "knowledge/problem_routes.json": "4e5fbac2107bcff79c634666ff15a813d49bb57a4cd090a5d1a57cd89b3d9903",
+        "knowledge/queries.json": "f7e1c0ce573980da6c82dea30865c2d783c0fecf5d2b776de6a724226d3a5162",
+        "knowledge/reflex_kb.json": "82b46b1be90ae5499b95eff47685850aec9ab606d36c74d5a98f63a797bb1730",
+        "knowledge/safety_rules.json": "ec07fdbe82a4f69b2eee9c32a3a8308cd445dcfa2f618d64d245c788991b4da6",
+        "knowledge/scoreboard.json": "0184662603205823c32818d41770a2d25396d3c6519b19aed7ae73fb9f46fa70",
+        "knowledge/solver_admission.json": "f5e6b95badd23947023c2dccb58e40181b230658550ec0e49e752baaffcfe566",
+        "knowledge/solver_params.json": "c70728b058a080fa4cac698a4d9032fb4bfa4a83e4472adc6ad609f8ad212f04",
+        "knowledge/stop_cards.json": "d575717457421bb939819f9406ba718799cf7a1d46ad5948b35e9f05e69d62ed",
+        "knowledge/substitutions.json": "1761703ae998a01ced79dc5f02548f1ad4b482fd03a0034546f6e79b33dd1722",
+        "knowledge/task_definitions.json": "e822c54f5419b08ecd43b8a55bababe5c2afd2d83b7440df4a1423914cca27c6",
+        "knowledge/task_evidence_contract.json": "ea365e6b7eb9aedcd7e86a69b839441e5a47980d5def20e1351cd00a4441f23c",
+        "knowledge/template_admission.json": "5bdf28cc8d0051d3c66512783ab73c0e5111d387bdad3a01181adcc61abb8f1e",
+        "knowledge/templates.json": "95cec50bc54caef00e98cb79e76648bb6f82aa6692a87c43e693ce610515aeb5",
+        "macgyver/active_inference.py": "d1dd48cca6ac42c6585b36b4dca18e8f7477cf51a216925d2dd7ab835b8c0965",
+        "macgyver/allocation.py": "9cfd7d31ee428de11af135e0eada3d0b57c126053afbd6d6cd1d0ce3d5317a6b",
+        "macgyver/anchor.py": "cc23cb22f09e7c0cc84c8d18f4e58157886ade572cbf253f3691e90a908ea30d",
+        "macgyver/cms.py": "4ce936769575f9c27058b63b3fdc5f7cc47fc9201f15050a87a055f768911748",
+        "macgyver/constraints.py": "e90426c1e0e3b530c19feaed80d3a90e6e0f09b6029cb10968fdab9eda25e7b7",
+        "macgyver/decision.py": "35b5a7668299e5bd2fbf54ce36569792ec222aee9e4467295938b0cd952ddb9c",
+        "macgyver/efe.py": "9cf6a56c04e2b638bbc57dbb0f5bc3bcdbfe18c7dbcbd95d6ed39d7cdfe81fd9",
+        "macgyver/elastic.py": "6a67c6f1a6ec9a4b83eeb8340d981a62170de98058e088569404ec183a490986",
+        "macgyver/evidence.py": "c6312e3584929f714abd130444ad064b1b067d99bd953e310bed6d78da296733",
+        "macgyver/explanation.py": "fbfa1b7982e47874f7ce1d34d4f71145e6e6c1a9a6d498a9cb5d1ffc7e1bd817",
+        "macgyver/feedback.py": "2669c42b669bac070d8415f3ca5b7346a93ea4e0b0bec4629860fb9938c73252",
+        "macgyver/hope_block.py": "5b800df982844b19b88936417455fd2c2a120521d68608b768cc9fd4e3b1671e",
+        "macgyver/hope_lite.py": "ab24fe5abdcede351e3bab78f7f2840707dedf316969092097d28b08b84f342a",
+        "macgyver/intake.py": "4715661000dd70a38452860e27a1bf3bae6c4827e7757f8d22b8e5651aed0764",
+        "macgyver/levels.py": "21694b030fca71b2db230cbcb696c63b42b64c1bd638ca450946f20f3d68e874",
+        "macgyver/matcher.py": "6fdb0e89ada45b327db2f17e32ccb603a362c3cea7c4266c25d04e57f9124a8f",
+        "macgyver/meta.py": "a1e168be665daf5fd1f2b8b3061dae4b6b0ac5e4c6ff85047048b14c86e6cdd9",
+        "macgyver/momentum.py": "2137214067aac81c86f23dafa90e3083103a0c37c0f5990dbedc3d05a2cd90a7",
+        "macgyver/persistence.py": "8b571c5a5a6d8f3e514bbe6ff9ca891a9f3bcb9bc420464a98df503a769e0ef3",
+        "macgyver/pipeline.py": "de3900a97bb66febd631e06fe0e3588d9c8dd6896e40e314b6315317ef88403c",
+        "macgyver/planner.py": "6795bf6f29874f65eb5b587705a06acc06e7e2521eb654a887631fa88e404571",
+        "macgyver/problem_finder.py": "ce0d54869161e42df7b6d9a00db482e03789e0a293081f1f73c912f78bcb67f9",
+        "macgyver/question_analysis.py": "20ea0321cf5967dbf0c7cf0c534defeef67b6181eb234a13ea508ede1341a094",
+        "macgyver/reflex.py": "267168cf3c3b6a3cb54212173dabef5400fb3e4aab6874b3440ab1c5a5d35cff",
+        "macgyver/safety.py": "e50b2d664681f420aa2425330278a9e5d495516a014dd3defc35b2d1eaac01e0",
+        "macgyver/schemas.py": "e5e4e97b4c689ea973fd5633bad2f54dd0b98c2319ca63c4846e1b89bb49ecf5",
+        "macgyver/sensitivity.py": "a540d123cd7719791ea6fb6f0f38d3c6d3b633a021c5c5b5e8ba1e9ccf446cca",
+        "macgyver/sequence_planner.py": "120fa58d4ffc0567905825f4f00a10fe715a718131466f9f625aa4f24b47478d",
+        "macgyver/solver_ui.py": "84380882f359ea9539bc7834b4ba374ff104a135d4d9560f8fa76559eaf35fc4",
+        "macgyver/solvers/__init__.py": "a1740b292d9e5ee9f97bb23b3a67abd7f0c65e249ae14aa46e71929c46db4174",
+        "macgyver/solvers/active_inference.py": "07118a2d349993c3e7c3d484e3d491b1b2a48cdb7ea326271707448b38676978",
+        "macgyver/solvers/consilience.py": "2dc9d7395a9e490118d6ee952c172f48f279acf1be8874c94a90a6e32afb06fa",
+        "macgyver/solvers/engine.py": "f559008db9834474dce6aeef772acbf9ed9af3d82a074cb0452662dd2fa436d2",
+        "macgyver/solvers/hjepa.py": "e2a6bd3b966af79a4ffe8d5a51f2d054d8d452aaa7b940ebd29568ae9c0fdf64",
+        "macgyver/solvers/hope.py": "ad4236b378e747e3db0b5cac82f05fd9b410e306b66fa59f2aff1f13359871f0",
+        "macgyver/solvers/laya_head.py": "ee78aa2157bc244caf0b8ee32a571c9eb5a7ae5a5d67e80a6ff432cca3936cf1",
+        "macgyver/solvers/limits.py": "7930a91edc3ca76bed5117db9048761c4713e130fe46e092368e13e77ed17553",
+        "macgyver/solvers/logistic.py": "320f370c0a122f67a0ed58c7ebaa8aac777836b2170e2a617c26b138f0242ba6",
+        "macgyver/solvers/plans.py": "ff49e1d0ac96054ec5db0d85f40deee32f21c847e815f4a0b49d787c03513f9a",
+        "macgyver/solvers/retrieval.py": "1b869e17d8db399e2c1dc0fe2d46155e9f8d801c4d0c712e53e5a0adfefe3d84",
+        "macgyver/solvers/rlcp_style.py": "aaf22f9fdc273ad99fac590ee71853828fe2254656d40f964bf85c0af4243680",
+        "macgyver/solvers/simulator.py": "d1c36c1775ec809773e45b2273059a4c3cda987385e8dc08520d6f642bac5ed3",
+        "macgyver/solvers/text.py": "684a5028baa754508e37503b5b3649372511dd37afe376b9f2e403770bd25e3b",
+        "macgyver/solvers/transport.py": "0ab43c6a973cdc76be16db31265181808a90aad2943bd35da8d02f6bdb8f7a56",
+        "macgyver/task_ui.py": "f56bc2ded0b67c4947b0c45a465b100dd670cd1f4e0e1ed2ca54d26aa47989e4",
+        "macgyver/tasks.py": "5bbc01764285e801ea485dc63cc9f75ed106c70d4c3e05eb82e07317073dbe43",
+        "macgyver/template_admission.py": "999cc1983bc7f70caf468eedc7d165db711bf1e93cd862f4032a5f0ea368cd07",
+        "macgyver/transport_core.py": "f5425225fcc32150bb4105fc10f841cb60c02b60bb32e1cd874a9f8304d8cd98"
+      },
+      "old": {
+        "config/admission_thresholds.json": "4758c73e1e5e4c4a12a974444ccc46c314aa8feb7892ed604ae1dc7347f17347",
+        "config/anchor.json": "db7e274d88154dcb51da90cfc1ccbe5b2dbd85f3d48fb0c00fd2c85059d90238",
+        "config/cms.json": "ab0af50217d7f3e54083e3a19f37214a4a5db011da63f40c28821583c7e193ff",
+        "config/elastic.json": "460a1142695dc8da5a9fd09c4ca6f2ccf93dc7c69c3efc09ab5934658df37da7",
+        "config/features.yaml": "1b64e6cf0554541e8e61c5e9746aa1d994a8b9f12daef1e153e933a3a69b60c8",
+        "config/hope_block.json": "c4507095ff20ef4106a1c7a29a260d458e5a42cede578f668dc24bf4019672b6",
+        "config/hope_lite.json": "4b021516e4f54baeae3ddcccc5eba4ca02330083f452da4a9325fc6e3919ccad",
+        "config/levels.json": "8e063e23afbfbabcbe4eb06b77f6c32a8a931992c6aa2a03fe9c53959067a059",
+        "config/m3.json": "bbb815953ac6304884877aeae830a0493b56245a257dc049410300b4c7db5ade",
+        "config/stage2_thresholds.json": "37f417acc87152ca599847ca7ebee4a1176fd61f743e8382e0edff63e0e2b9ea",
+        "knowledge/aliases.json": "5f2b3c26091afae3637548f05d3e008027e12a1b6b2aa994fa0091e774733248",
+        "knowledge/evidence_claims.json": "969a16c2690a6048a36e0e405d3876e1c0421c520f414a1deacf304f1eb3838e",
+        "knowledge/evidence_sources.json": "b33844cc2b21359f9a28036b7357f4f3f955f6b5610754664b98fbe764bb2552",
+        "knowledge/material_limits.json": "64ce7412409173166008e5afd8bc5493354ae4c95e5ed32580d788f3a1e323c2",
+        "knowledge/materials.json": "c22198dd458fae8a391f96ad395b03c99e5a639aa74ec3781165d6d716ba2e7e",
+        "knowledge/physics.json": "06ecd6b86d96be093826ed741ec09e37b358be1785823877125f4fed1fc7f60a",
+        "knowledge/problem_routes.json": "4e5fbac2107bcff79c634666ff15a813d49bb57a4cd090a5d1a57cd89b3d9903",
+        "knowledge/queries.json": "f7e1c0ce573980da6c82dea30865c2d783c0fecf5d2b776de6a724226d3a5162",
+        "knowledge/reflex_kb.json": "82b46b1be90ae5499b95eff47685850aec9ab606d36c74d5a98f63a797bb1730",
+        "knowledge/safety_rules.json": "ec07fdbe82a4f69b2eee9c32a3a8308cd445dcfa2f618d64d245c788991b4da6",
+        "knowledge/scoreboard.json": "0184662603205823c32818d41770a2d25396d3c6519b19aed7ae73fb9f46fa70",
+        "knowledge/solver_admission.json": "f5e6b95badd23947023c2dccb58e40181b230658550ec0e49e752baaffcfe566",
+        "knowledge/solver_params.json": "c70728b058a080fa4cac698a4d9032fb4bfa4a83e4472adc6ad609f8ad212f04",
+        "knowledge/stop_cards.json": "d575717457421bb939819f9406ba718799cf7a1d46ad5948b35e9f05e69d62ed",
+        "knowledge/substitutions.json": "1761703ae998a01ced79dc5f02548f1ad4b482fd03a0034546f6e79b33dd1722",
+        "knowledge/task_definitions.json": "e822c54f5419b08ecd43b8a55bababe5c2afd2d83b7440df4a1423914cca27c6",
+        "knowledge/task_evidence_contract.json": "ea365e6b7eb9aedcd7e86a69b839441e5a47980d5def20e1351cd00a4441f23c",
+        "knowledge/template_admission.json": "5bdf28cc8d0051d3c66512783ab73c0e5111d387bdad3a01181adcc61abb8f1e",
+        "knowledge/templates.json": "95cec50bc54caef00e98cb79e76648bb6f82aa6692a87c43e693ce610515aeb5",
+        "macgyver/active_inference.py": "d1dd48cca6ac42c6585b36b4dca18e8f7477cf51a216925d2dd7ab835b8c0965",
+        "macgyver/allocation.py": "9cfd7d31ee428de11af135e0eada3d0b57c126053afbd6d6cd1d0ce3d5317a6b",
+        "macgyver/anchor.py": "cc23cb22f09e7c0cc84c8d18f4e58157886ade572cbf253f3691e90a908ea30d",
+        "macgyver/cms.py": "4ce936769575f9c27058b63b3fdc5f7cc47fc9201f15050a87a055f768911748",
+        "macgyver/constraints.py": "e90426c1e0e3b530c19feaed80d3a90e6e0f09b6029cb10968fdab9eda25e7b7",
+        "macgyver/decision.py": "f2ad6093a8cec5d0fd7004a817da3bb0593ad56e951a5e475c8ccd3884613858",
+        "macgyver/efe.py": "9cf6a56c04e2b638bbc57dbb0f5bc3bcdbfe18c7dbcbd95d6ed39d7cdfe81fd9",
+        "macgyver/elastic.py": "6a67c6f1a6ec9a4b83eeb8340d981a62170de98058e088569404ec183a490986",
+        "macgyver/evidence.py": "c6312e3584929f714abd130444ad064b1b067d99bd953e310bed6d78da296733",
+        "macgyver/explanation.py": "fbfa1b7982e47874f7ce1d34d4f71145e6e6c1a9a6d498a9cb5d1ffc7e1bd817",
+        "macgyver/feedback.py": "8e6b5fcf5f8757074f93802ca1162aa4539c237ca58fbde23fa3e5b45f378663",
+        "macgyver/hope_block.py": "5b800df982844b19b88936417455fd2c2a120521d68608b768cc9fd4e3b1671e",
+        "macgyver/hope_lite.py": "eb0846150b8ff19bee4b67c79e4d70f1d4e8038c15e04119fb10b171d6cb1c15",
+        "macgyver/intake.py": "4715661000dd70a38452860e27a1bf3bae6c4827e7757f8d22b8e5651aed0764",
+        "macgyver/levels.py": "21694b030fca71b2db230cbcb696c63b42b64c1bd638ca450946f20f3d68e874",
+        "macgyver/matcher.py": "97413370f5bcaaaa7dcc463223f5ed0bcecb038a431495b054765fb36b9d67d6",
+        "macgyver/meta.py": "3dabe65d137146fe67b969ade47f52b0c52fae9be017686d56c5674ac16a8c54",
+        "macgyver/momentum.py": "2137214067aac81c86f23dafa90e3083103a0c37c0f5990dbedc3d05a2cd90a7",
+        "macgyver/persistence.py": "8b571c5a5a6d8f3e514bbe6ff9ca891a9f3bcb9bc420464a98df503a769e0ef3",
+        "macgyver/pipeline.py": "60f897a6ee3e06006ba29c6d464be20c45a030cc6ca1bdc17c44b19a4e04e87b",
+        "macgyver/planner.py": "6795bf6f29874f65eb5b587705a06acc06e7e2521eb654a887631fa88e404571",
+        "macgyver/problem_finder.py": "ce0d54869161e42df7b6d9a00db482e03789e0a293081f1f73c912f78bcb67f9",
+        "macgyver/question_analysis.py": "20ea0321cf5967dbf0c7cf0c534defeef67b6181eb234a13ea508ede1341a094",
+        "macgyver/reflex.py": "267168cf3c3b6a3cb54212173dabef5400fb3e4aab6874b3440ab1c5a5d35cff",
+        "macgyver/safety.py": "e50b2d664681f420aa2425330278a9e5d495516a014dd3defc35b2d1eaac01e0",
+        "macgyver/schemas.py": "e5e4e97b4c689ea973fd5633bad2f54dd0b98c2319ca63c4846e1b89bb49ecf5",
+        "macgyver/sensitivity.py": "a540d123cd7719791ea6fb6f0f38d3c6d3b633a021c5c5b5e8ba1e9ccf446cca",
+        "macgyver/sequence_planner.py": "120fa58d4ffc0567905825f4f00a10fe715a718131466f9f625aa4f24b47478d",
+        "macgyver/solver_ui.py": "84380882f359ea9539bc7834b4ba374ff104a135d4d9560f8fa76559eaf35fc4",
+        "macgyver/solvers/__init__.py": "a1740b292d9e5ee9f97bb23b3a67abd7f0c65e249ae14aa46e71929c46db4174",
+        "macgyver/solvers/active_inference.py": "07118a2d349993c3e7c3d484e3d491b1b2a48cdb7ea326271707448b38676978",
+        "macgyver/solvers/consilience.py": "2dc9d7395a9e490118d6ee952c172f48f279acf1be8874c94a90a6e32afb06fa",
+        "macgyver/solvers/engine.py": "f559008db9834474dce6aeef772acbf9ed9af3d82a074cb0452662dd2fa436d2",
+        "macgyver/solvers/hjepa.py": "e2a6bd3b966af79a4ffe8d5a51f2d054d8d452aaa7b940ebd29568ae9c0fdf64",
+        "macgyver/solvers/hope.py": "ad4236b378e747e3db0b5cac82f05fd9b410e306b66fa59f2aff1f13359871f0",
+        "macgyver/solvers/laya_head.py": "ee78aa2157bc244caf0b8ee32a571c9eb5a7ae5a5d67e80a6ff432cca3936cf1",
+        "macgyver/solvers/limits.py": "7930a91edc3ca76bed5117db9048761c4713e130fe46e092368e13e77ed17553",
+        "macgyver/solvers/logistic.py": "320f370c0a122f67a0ed58c7ebaa8aac777836b2170e2a617c26b138f0242ba6",
+        "macgyver/solvers/plans.py": "ff49e1d0ac96054ec5db0d85f40deee32f21c847e815f4a0b49d787c03513f9a",
+        "macgyver/solvers/retrieval.py": "1b869e17d8db399e2c1dc0fe2d46155e9f8d801c4d0c712e53e5a0adfefe3d84",
+        "macgyver/solvers/rlcp_style.py": "aaf22f9fdc273ad99fac590ee71853828fe2254656d40f964bf85c0af4243680",
+        "macgyver/solvers/simulator.py": "d1c36c1775ec809773e45b2273059a4c3cda987385e8dc08520d6f642bac5ed3",
+        "macgyver/solvers/text.py": "684a5028baa754508e37503b5b3649372511dd37afe376b9f2e403770bd25e3b",
+        "macgyver/solvers/transport.py": "0ab43c6a973cdc76be16db31265181808a90aad2943bd35da8d02f6bdb8f7a56",
+        "macgyver/task_ui.py": "f56bc2ded0b67c4947b0c45a465b100dd670cd1f4e0e1ed2ca54d26aa47989e4",
+        "macgyver/tasks.py": "5bbc01764285e801ea485dc63cc9f75ed106c70d4c3e05eb82e07317073dbe43",
+        "macgyver/template_admission.py": "999cc1983bc7f70caf468eedc7d165db711bf1e93cd862f4032a5f0ea368cd07",
+        "macgyver/transport_core.py": "37863602c5021ebd4206f42e81fc7d0b887748fae3bbbcb42fefaff28e8f82aa"
+      }
+    },
+    "sources": {
+      "PROTOCOL.md": "940534901c72b14a1497e92f4f22a61b047e8f92e0ba3711c980cddcf57f6562",
+      "run_study.py": "72a936b6a832cdf5797004eee8148051f5f618084725e42fd8dae69234ab0794"
+    }
+  },
+  "started_utc": "2026-11-04T03:18:42.781614+00:00"
+}

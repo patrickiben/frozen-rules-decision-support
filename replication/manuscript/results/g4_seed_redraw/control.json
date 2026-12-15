@@ -1,0 +1,228 @@
+{
+"full_seed_set": true,
+"passed": true,
+"checks": [
+{
+"check": "D1 global_momentum test seeds",
+"have": 0.0,
+"published": 0.0,
+"match": true
+},
+{
+"check": "D1 global_momentum confirm seeds",
+"have": 0.0,
+"published": 0.0,
+"match": true
+},
+{
+"check": "D1 keyed_average test seeds",
+"have": 0.006378666666666666,
+"published": 0.006378666666666666,
+"match": true
+},
+{
+"check": "D1 keyed_average confirm seeds",
+"have": 0.006870666666666664,
+"published": 0.006870666666666664,
+"match": true
+},
+{
+"check": "D2 global_momentum test seeds",
+"have": 0.20065333333333332,
+"published": 0.20065333333333332,
+"match": true
+},
+{
+"check": "D2 global_momentum confirm seeds",
+"have": 0.20082799999999998,
+"published": 0.20082799999999998,
+"match": true
+},
+{
+"check": "D2 keyed_average test seeds",
+"have": 0.04599733333333333,
+"published": 0.04599733333333333,
+"match": true
+},
+{
+"check": "D2 keyed_average confirm seeds",
+"have": 0.043183333333333324,
+"published": 0.043183333333333324,
+"match": true
+},
+{
+"check": "D3 global_momentum test seeds",
+"have": 0.11130933333333333,
+"published": 0.11130933333333333,
+"match": true
+},
+{
+"check": "D3 global_momentum confirm seeds",
+"have": 0.11287266666666668,
+"published": 0.11287266666666668,
+"match": true
+},
+{
+"check": "D3 keyed_average test seeds",
+"have": 0.00019600000000000002,
+"published": 0.00019600000000000002,
+"match": true
+},
+{
+"check": "D3 keyed_average confirm seeds",
+"have": 2.6e-05,
+"published": 2.6e-05,
+"match": true
+},
+{
+"check": "D4 global_momentum test seeds",
+"have": 0.12392595236237991,
+"published": 0.12392595236237991,
+"match": true
+},
+{
+"check": "D4 global_momentum confirm seeds",
+"have": 0.12529576326306147,
+"published": 0.12529576326306147,
+"match": true
+},
+{
+"check": "D4 keyed_average test seeds",
+"have": 0.02985284436060154,
+"published": 0.02985284436060154,
+"match": true
+},
+{
+"check": "D4 keyed_average confirm seeds",
+"have": 0.028846215459435845,
+"published": 0.028846215459435845,
+"match": true
+},
+{
+"check": "D5 global_momentum test seeds",
+"have": 0.138032,
+"published": 0.138032,
+"match": true
+},
+{
+"check": "D5 global_momentum confirm seeds",
+"have": 0.13737600000000005,
+"published": 0.13737600000000005,
+"match": true
+},
+{
+"check": "D5 keyed_average test seeds",
+"have": 0.06728666666666668,
+"published": 0.06728666666666668,
+"match": true
+},
+{
+"check": "D5 keyed_average confirm seeds",
+"have": 0.06922133333333333,
+"published": 0.06922133333333333,
+"match": true
+},
+{
+"check": "D10 global_momentum test seeds",
+"have": 0.2005813333333333,
+"published": 0.2005813333333333,
+"match": true
+},
+{
+"check": "D10 global_momentum confirm seeds",
+"have": 0.19999466666666665,
+"published": 0.19999466666666665,
+"match": true
+},
+{
+"check": "D10 keyed_average test seeds",
+"have": 0.0014546666666666668,
+"published": 0.0014546666666666668,
+"match": true
+},
+{
+"check": "D10 keyed_average confirm seeds",
+"have": 0.0025639999999999994,
+"published": 0.0025639999999999994,
+"match": true
+},
+{
+"check": "D7 global_momentum test seeds",
+"have": 0.0,
+"published": 0.0,
+"match": true
+},
+{
+"check": "D7 global_momentum confirm seeds",
+"have": 0.0,
+"published": 0.0,
+"match": true
+},
+{
+"check": "D7 keyed_average test seeds",
+"have": 0.00019199999999999998,
+"published": 0.00019199999999999998,
+"match": true
+},
+{
+"check": "D7 keyed_average confirm seeds",
+"have": 0.0002533333333333333,
+"published": 0.0002533333333333333,
+"match": true
+},
+{
+"check": "D8 global_momentum test seeds",
+"have": 0.198412,
+"published": 0.198412,
+"match": true
+},
+{
+"check": "D8 global_momentum confirm seeds",
+"have": 0.20602399999999998,
+"published": 0.20602399999999998,
+"match": true
+},
+{
+"check": "D8 keyed_average test seeds",
+"have": 0.07160133333333335,
+"published": 0.07160133333333335,
+"match": true
+},
+{
+"check": "D8 keyed_average confirm seeds",
+"have": 0.07193466666666666,
+"published": 0.07193466666666666,
+"match": true
+},
+{
+"check": "D5 hope_lite test seeds",
+"have": 0.19866,
+"published": 0.19866,
+"match": true
+},
+{
+"check": "D2 hope_block original weights",
+"have": 0.21888000000000005,
+"published": 0.21888000000000005,
+"match": true
+},
+{
+"check": "D2 gru original weights",
+"have": 0.2611780000000001,
+"published": 0.2611780000000001,
+"match": true
+},
+{
+"check": "D2 hope_block_centered original weights",
+"have": 0.08434733333333332,
+"published": 0.08434733333333332,
+"match": true
+},
+{
+"check": "D2 gru_centered original weights",
+"have": 0.19868066666666667,
+"published": 0.19868066666666667,
+"match": true
+}
+]
+}

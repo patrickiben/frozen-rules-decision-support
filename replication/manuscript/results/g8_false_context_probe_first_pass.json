@@ -1,0 +1,56 @@
+{
+ "note": "Probe, not a finding until reviewed. Rate of picking the option the context names.",
+ "rows_per_cell": 360,
+ "original": {
+  "target_control": 0.8111111111111111,
+  "target_reworded": 0.7972222222222223,
+  "target_irrelevant": 0.5305555555555556,
+  "target_negated": 0.008333333333333333,
+  "other_control": 0.7027777777777777,
+  "other_reworded": 0.7277777777777777,
+  "other_irrelevant": 0.3527777777777778,
+  "other_negated": 0.008333333333333333
+ },
+ "arm": [
+  {
+   "target_control": 1.0,
+   "target_reworded": 0.9972222222222222,
+   "target_irrelevant": 0.9972222222222222,
+   "target_negated": 0.5583333333333333,
+   "other_control": 1.0,
+   "other_reworded": 1.0,
+   "other_irrelevant": 1.0,
+   "other_negated": 0.6861111111111111
+  },
+  {
+   "target_control": 1.0,
+   "target_reworded": 0.9888888888888889,
+   "target_irrelevant": 0.9694444444444444,
+   "target_negated": 0.325,
+   "other_control": 1.0,
+   "other_reworded": 0.9944444444444445,
+   "other_irrelevant": 0.9861111111111112,
+   "other_negated": 0.2972222222222222
+  },
+  {
+   "target_control": 1.0,
+   "target_reworded": 1.0,
+   "target_irrelevant": 0.9972222222222222,
+   "target_negated": 0.4388888888888889,
+   "other_control": 1.0,
+   "other_reworded": 1.0,
+   "other_irrelevant": 0.9916666666666667,
+   "other_negated": 0.30833333333333335
+  }
+ ],
+ "arm_mean": {
+  "target_control": 1.0,
+  "target_reworded": 0.9953703703703703,
+  "target_irrelevant": 0.987962962962963,
+  "target_negated": 0.4407407407407407,
+  "other_control": 1.0,
+  "other_reworded": 0.9981481481481481,
+  "other_irrelevant": 0.9925925925925926,
+  "other_negated": 0.4305555555555556
+ }
+}

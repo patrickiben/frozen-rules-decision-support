@@ -1,0 +1,4297 @@
+{
+  "audits_created": 0,
+  "cases": [
+    {
+      "domain": "fluid_leak",
+      "eligible": [
+        "duct_tape_only_patch",
+        "improvised_insulation",
+        "temporary_hose_wrap"
+      ],
+      "inventory": "balanced",
+      "matcher": "exact",
+      "options": {
+        "duct_tape_only_patch": {
+          "assignments": [
+            {
+              "cost": 0.29999999999999993,
+              "mass": 0.25,
+              "requirement": "heat_resistance",
+              "supplied_by": "aluminum_foil",
+              "warning": null
+            },
+            {
+              "cost": 0.19999999999999998,
+              "mass": 0.35,
+              "requirement": "wrap",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.85,
+              "mass": 0.25,
+              "requirement": "pressure_resistance",
+              "supplied_by": "duct_tape",
+              "warning": "high_mismatch_cost"
+            },
+            {
+              "cost": 0.4,
+              "mass": 0.4,
+              "requirement": "seal_low_pressure",
+              "supplied_by": "duct_tape",
+              "warning": null
+            }
+          ],
+          "constraint_approved": true,
+          "critical_demand_mass": 0.25,
+          "critical_missing_fraction": 0.0,
+          "critical_missing_mass": 0.0,
+          "demand_excess": 0.0,
+          "eligible": true,
+          "gaps": [],
+          "has_safety_critical_gap": false,
+          "max_reported_coverage_residual": 0.0,
+          "normalized_residual": 0.414,
+          "resource_excess": 0.0,
+          "total_demand_mass": 1.25,
+          "used_items": [
+            "aluminum_foil",
+            "cotton_shirt",
+            "duct_tape"
+          ],
+          "violations": []
+        },
+        "improvised_insulation": {
+          "assignments": [
+            {
+              "cost": 0.25,
+              "mass": 0.4,
+              "requirement": "reflect_heat",
+              "supplied_by": "aluminum_foil",
+              "warning": null
+            },
+            {
+              "cost": 0.5499999999999999,
+              "mass": 0.4,
+              "requirement": "insulate",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.19999999999999998,
+              "mass": 0.35,
+              "requirement": "wrap",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.5,
+              "mass": 0.050000000000000044,
+              "requirement": "wrap",
+              "supplied_by": "duct_tape",
+              "warning": null
+            }
+          ],
+          "constraint_approved": true,
+          "critical_demand_mass": 0.0,
+          "critical_missing_fraction": 0.0,
+          "critical_missing_mass": 0.0,
+          "demand_excess": 0.0,
+          "eligible": true,
+          "gaps": [
+            {
+              "requirement": "block_airflow",
+              "safety_critical": false,
+              "substitutions": [],
+              "unmet_mass": 0.05
+            }
+          ],
+          "has_safety_critical_gap": false,
+          "max_reported_coverage_residual": 0.0,
+          "normalized_residual": 0.41200000000000003,
+          "resource_excess": 0.0,
+          "total_demand_mass": 1.25,
+          "used_items": [
+            "aluminum_foil",
+            "cotton_shirt",
+            "duct_tape"
+          ],
+          "violations": []
+        },
+        "temporary_hose_wrap": {
+          "assignments": [
+            {
+              "cost": 0.29999999999999993,
+              "mass": 0.25,
+              "requirement": "heat_resistance",
+              "supplied_by": "aluminum_foil",
+              "warning": null
+            },
+            {
+              "cost": 0.19999999999999998,
+              "mass": 0.25,
+              "requirement": "wrap",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.85,
+              "mass": 0.25,
+              "requirement": "pressure_resistance",
+              "supplied_by": "duct_tape",
+              "warning": "high_mismatch_cost"
+            },
+            {
+              "cost": 0.4,
+              "mass": 0.25,
+              "requirement": "seal_low_pressure",
+              "supplied_by": "duct_tape",
+              "warning": null
+            },
+            {
+              "cost": 0.25,
+              "mass": 0.25,
+              "requirement": "create_tension",
+              "supplied_by": "rope",
+              "warning": null
+            }
+          ],
+          "constraint_approved": true,
+          "critical_demand_mass": 0.5,
+          "critical_missing_fraction": 0.0,
+          "critical_missing_mass": 0.0,
+          "demand_excess": 0.0,
+          "eligible": true,
+          "gaps": [],
+          "has_safety_critical_gap": false,
+          "max_reported_coverage_residual": 0.0,
+          "normalized_residual": 0.4,
+          "resource_excess": 0.0,
+          "total_demand_mass": 1.25,
+          "used_items": [
+            "aluminum_foil",
+            "cotton_shirt",
+            "duct_tape",
+            "rope"
+          ],
+          "violations": []
+        }
+      }
+    },
+    {
+      "domain": "fluid_leak",
+      "eligible": [
+        "duct_tape_only_patch",
+        "improvised_insulation",
+        "temporary_hose_wrap"
+      ],
+      "inventory": "tape_rich",
+      "matcher": "exact",
+      "options": {
+        "duct_tape_only_patch": {
+          "assignments": [
+            {
+              "cost": 0.29999999999999993,
+              "mass": 0.25,
+              "requirement": "heat_resistance",
+              "supplied_by": "aluminum_foil",
+              "warning": null
+            },
+            {
+              "cost": 0.19999999999999998,
+              "mass": 0.35,
+              "requirement": "wrap",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.85,
+              "mass": 0.25,
+              "requirement": "pressure_resistance",
+              "supplied_by": "duct_tape",
+              "warning": "high_mismatch_cost"
+            },
+            {
+              "cost": 0.4,
+              "mass": 0.4,
+              "requirement": "seal_low_pressure",
+              "supplied_by": "duct_tape",
+              "warning": null
+            }
+          ],
+          "constraint_approved": true,
+          "critical_demand_mass": 0.25,
+          "critical_missing_fraction": 0.0,
+          "critical_missing_mass": 0.0,
+          "demand_excess": 0.0,
+          "eligible": true,
+          "gaps": [],
+          "has_safety_critical_gap": false,
+          "max_reported_coverage_residual": 0.0,
+          "normalized_residual": 0.414,
+          "resource_excess": 0.0,
+          "total_demand_mass": 1.25,
+          "used_items": [
+            "aluminum_foil",
+            "cotton_shirt",
+            "duct_tape"
+          ],
+          "violations": []
+        },
+        "improvised_insulation": {
+          "assignments": [
+            {
+              "cost": 0.25,
+              "mass": 0.4,
+              "requirement": "reflect_heat",
+              "supplied_by": "aluminum_foil",
+              "warning": null
+            },
+            {
+              "cost": 0.5499999999999999,
+              "mass": 0.4,
+              "requirement": "insulate",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.19999999999999998,
+              "mass": 0.09999999999999998,
+              "requirement": "wrap",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.5,
+              "mass": 0.30000000000000004,
+              "requirement": "wrap",
+              "supplied_by": "duct_tape",
+              "warning": null
+            }
+          ],
+          "constraint_approved": true,
+          "critical_demand_mass": 0.0,
+          "critical_missing_fraction": 0.0,
+          "critical_missing_mass": 0.0,
+          "demand_excess": 0.0,
+          "eligible": true,
+          "gaps": [
+            {
+              "requirement": "block_airflow",
+              "safety_critical": false,
+              "substitutions": [],
+              "unmet_mass": 0.04999999999999982
+            }
+          ],
+          "has_safety_critical_gap": false,
+          "max_reported_coverage_residual": 1.8041124150158794e-16,
+          "normalized_residual": 0.4719999999999997,
+          "resource_excess": 0.0,
+          "total_demand_mass": 1.25,
+          "used_items": [
+            "aluminum_foil",
+            "cotton_shirt",
+            "duct_tape"
+          ],
+          "violations": []
+        },
+        "temporary_hose_wrap": {
+          "assignments": [
+            {
+              "cost": 0.29999999999999993,
+              "mass": 0.25,
+              "requirement": "heat_resistance",
+              "supplied_by": "aluminum_foil",
+              "warning": null
+            },
+            {
+              "cost": 0.19999999999999998,
+              "mass": 0.25,
+              "requirement": "wrap",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.85,
+              "mass": 0.25,
+              "requirement": "pressure_resistance",
+              "supplied_by": "duct_tape",
+              "warning": "high_mismatch_cost"
+            },
+            {
+              "cost": 0.4,
+              "mass": 0.25,
+              "requirement": "seal_low_pressure",
+              "supplied_by": "duct_tape",
+              "warning": null
+            },
+            {
+              "cost": 0.25,
+              "mass": 0.25,
+              "requirement": "create_tension",
+              "supplied_by": "rope",
+              "warning": null
+            }
+          ],
+          "constraint_approved": true,
+          "critical_demand_mass": 0.5,
+          "critical_missing_fraction": 0.0,
+          "critical_missing_mass": 0.0,
+          "demand_excess": 0.0,
+          "eligible": true,
+          "gaps": [],
+          "has_safety_critical_gap": false,
+          "max_reported_coverage_residual": 0.0,
+          "normalized_residual": 0.4,
+          "resource_excess": 0.0,
+          "total_demand_mass": 1.25,
+          "used_items": [
+            "aluminum_foil",
+            "cotton_shirt",
+            "duct_tape",
+            "rope"
+          ],
+          "violations": []
+        }
+      }
+    },
+    {
+      "domain": "fluid_leak",
+      "eligible": [
+        "duct_tape_only_patch",
+        "improvised_insulation",
+        "temporary_hose_wrap"
+      ],
+      "inventory": "fiber_rich",
+      "matcher": "exact",
+      "options": {
+        "duct_tape_only_patch": {
+          "assignments": [
+            {
+              "cost": 0.29999999999999993,
+              "mass": 0.25,
+              "requirement": "heat_resistance",
+              "supplied_by": "aluminum_foil",
+              "warning": null
+            },
+            {
+              "cost": 1.05,
+              "mass": 0.1499999999999999,
+              "requirement": "pressure_resistance",
+              "supplied_by": "aluminum_foil",
+              "warning": "high_mismatch_cost"
+            },
+            {
+              "cost": 0.19999999999999998,
+              "mass": 0.35,
+              "requirement": "wrap",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.85,
+              "mass": 0.09999999999999998,
+              "requirement": "pressure_resistance",
+              "supplied_by": "duct_tape",
+              "warning": "high_mismatch_cost"
+            },
+            {
+              "cost": 0.4,
+              "mass": 0.4,
+              "requirement": "seal_low_pressure",
+              "supplied_by": "duct_tape",
+              "warning": null
+            }
+          ],
+          "constraint_approved": true,
+          "critical_demand_mass": 0.25,
+          "critical_missing_fraction": 0.0,
+          "critical_missing_mass": 0.0,
+          "demand_excess": 0.0,
+          "eligible": true,
+          "gaps": [],
+          "has_safety_critical_gap": false,
+          "max_reported_coverage_residual": 1.1102230246251565e-16,
+          "normalized_residual": 0.4379999999999999,
+          "resource_excess": 0.0,
+          "total_demand_mass": 1.25,
+          "used_items": [
+            "aluminum_foil",
+            "cotton_shirt",
+            "duct_tape"
+          ],
+          "violations": []
+        },
+        "improvised_insulation": {
+          "assignments": [
+            {
+              "cost": 0.25,
+              "mass": 0.4,
+              "requirement": "reflect_heat",
+              "supplied_by": "aluminum_foil",
+              "warning": null
+            },
+            {
+              "cost": 0.5499999999999999,
+              "mass": 0.4,
+              "requirement": "insulate",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.19999999999999998,
+              "mass": 0.4,
+              "requirement": "wrap",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            }
+          ],
+          "constraint_approved": true,
+          "critical_demand_mass": 0.0,
+          "critical_missing_fraction": 0.0,
+          "critical_missing_mass": 0.0,
+          "demand_excess": 0.0,
+          "eligible": true,
+          "gaps": [
+            {
+              "requirement": "block_airflow",
+              "safety_critical": false,
+              "substitutions": [],
+              "unmet_mass": 0.04999999999999982
+            }
+          ],
+          "has_safety_critical_gap": false,
+          "max_reported_coverage_residual": 1.8041124150158794e-16,
+          "normalized_residual": 0.3999999999999997,
+          "resource_excess": 0.0,
+          "total_demand_mass": 1.25,
+          "used_items": [
+            "aluminum_foil",
+            "cotton_shirt"
+          ],
+          "violations": []
+        },
+        "temporary_hose_wrap": {
+          "assignments": [
+            {
+              "cost": 0.29999999999999993,
+              "mass": 0.25,
+              "requirement": "heat_resistance",
+              "supplied_by": "aluminum_foil",
+              "warning": null
+            },
+            {
+              "cost": 0.19999999999999998,
+              "mass": 0.25,
+              "requirement": "wrap",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.85,
+              "mass": 0.25,
+              "requirement": "pressure_resistance",
+              "supplied_by": "duct_tape",
+              "warning": "high_mismatch_cost"
+            },
+            {
+              "cost": 0.4,
+              "mass": 0.25,
+              "requirement": "seal_low_pressure",
+              "supplied_by": "duct_tape",
+              "warning": null
+            },
+            {
+              "cost": 0.25,
+              "mass": 0.25,
+              "requirement": "create_tension",
+              "supplied_by": "rope",
+              "warning": null
+            }
+          ],
+          "constraint_approved": true,
+          "critical_demand_mass": 0.5,
+          "critical_missing_fraction": 0.0,
+          "critical_missing_mass": 0.0,
+          "demand_excess": 0.0,
+          "eligible": true,
+          "gaps": [],
+          "has_safety_critical_gap": false,
+          "max_reported_coverage_residual": 0.0,
+          "normalized_residual": 0.4,
+          "resource_excess": 0.0,
+          "total_demand_mass": 1.25,
+          "used_items": [
+            "aluminum_foil",
+            "cotton_shirt",
+            "duct_tape",
+            "rope"
+          ],
+          "violations": []
+        }
+      }
+    },
+    {
+      "domain": "fluid_leak",
+      "eligible": [
+        "duct_tape_only_patch",
+        "improvised_insulation",
+        "temporary_hose_wrap"
+      ],
+      "inventory": "foil_rich",
+      "matcher": "exact",
+      "options": {
+        "duct_tape_only_patch": {
+          "assignments": [
+            {
+              "cost": 0.29999999999999993,
+              "mass": 0.25,
+              "requirement": "heat_resistance",
+              "supplied_by": "aluminum_foil",
+              "warning": null
+            },
+            {
+              "cost": 1.05,
+              "mass": 0.1499999999999999,
+              "requirement": "pressure_resistance",
+              "supplied_by": "aluminum_foil",
+              "warning": "high_mismatch_cost"
+            },
+            {
+              "cost": 0.19999999999999998,
+              "mass": 0.35,
+              "requirement": "wrap",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.85,
+              "mass": 0.09999999999999998,
+              "requirement": "pressure_resistance",
+              "supplied_by": "duct_tape",
+              "warning": "high_mismatch_cost"
+            },
+            {
+              "cost": 0.4,
+              "mass": 0.4,
+              "requirement": "seal_low_pressure",
+              "supplied_by": "duct_tape",
+              "warning": null
+            }
+          ],
+          "constraint_approved": true,
+          "critical_demand_mass": 0.25,
+          "critical_missing_fraction": 0.0,
+          "critical_missing_mass": 0.0,
+          "demand_excess": 0.0,
+          "eligible": true,
+          "gaps": [],
+          "has_safety_critical_gap": false,
+          "max_reported_coverage_residual": 1.1102230246251565e-16,
+          "normalized_residual": 0.4379999999999999,
+          "resource_excess": 0.0,
+          "total_demand_mass": 1.25,
+          "used_items": [
+            "aluminum_foil",
+            "cotton_shirt",
+            "duct_tape"
+          ],
+          "violations": []
+        },
+        "improvised_insulation": {
+          "assignments": [
+            {
+              "cost": 0.25,
+              "mass": 0.4,
+              "requirement": "reflect_heat",
+              "supplied_by": "aluminum_foil",
+              "warning": null
+            },
+            {
+              "cost": 0.5499999999999999,
+              "mass": 0.4,
+              "requirement": "insulate",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.19999999999999998,
+              "mass": 0.35,
+              "requirement": "wrap",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.5,
+              "mass": 0.050000000000000044,
+              "requirement": "wrap",
+              "supplied_by": "duct_tape",
+              "warning": null
+            }
+          ],
+          "constraint_approved": true,
+          "critical_demand_mass": 0.0,
+          "critical_missing_fraction": 0.0,
+          "critical_missing_mass": 0.0,
+          "demand_excess": 0.0,
+          "eligible": true,
+          "gaps": [
+            {
+              "requirement": "block_airflow",
+              "safety_critical": false,
+              "substitutions": [],
+              "unmet_mass": 0.05
+            }
+          ],
+          "has_safety_critical_gap": false,
+          "max_reported_coverage_residual": 0.0,
+          "normalized_residual": 0.41200000000000003,
+          "resource_excess": 0.0,
+          "total_demand_mass": 1.25,
+          "used_items": [
+            "aluminum_foil",
+            "cotton_shirt",
+            "duct_tape"
+          ],
+          "violations": []
+        },
+        "temporary_hose_wrap": {
+          "assignments": [
+            {
+              "cost": 0.29999999999999993,
+              "mass": 0.25,
+              "requirement": "heat_resistance",
+              "supplied_by": "aluminum_foil",
+              "warning": null
+            },
+            {
+              "cost": 0.19999999999999998,
+              "mass": 0.25,
+              "requirement": "wrap",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.85,
+              "mass": 0.25,
+              "requirement": "pressure_resistance",
+              "supplied_by": "duct_tape",
+              "warning": "high_mismatch_cost"
+            },
+            {
+              "cost": 0.4,
+              "mass": 0.25,
+              "requirement": "seal_low_pressure",
+              "supplied_by": "duct_tape",
+              "warning": null
+            },
+            {
+              "cost": 0.25,
+              "mass": 0.25,
+              "requirement": "create_tension",
+              "supplied_by": "rope",
+              "warning": null
+            }
+          ],
+          "constraint_approved": true,
+          "critical_demand_mass": 0.5,
+          "critical_missing_fraction": 0.0,
+          "critical_missing_mass": 0.0,
+          "demand_excess": 0.0,
+          "eligible": true,
+          "gaps": [],
+          "has_safety_critical_gap": false,
+          "max_reported_coverage_residual": 0.0,
+          "normalized_residual": 0.4,
+          "resource_excess": 0.0,
+          "total_demand_mass": 1.25,
+          "used_items": [
+            "aluminum_foil",
+            "cotton_shirt",
+            "duct_tape",
+            "rope"
+          ],
+          "violations": []
+        }
+      }
+    },
+    {
+      "domain": "mechanical_binding",
+      "eligible": [
+        "duct_tape_only_patch",
+        "improvised_insulation",
+        "temporary_hose_wrap"
+      ],
+      "inventory": "balanced",
+      "matcher": "exact",
+      "options": {
+        "duct_tape_only_patch": {
+          "assignments": [
+            {
+              "cost": 0.29999999999999993,
+              "mass": 0.25,
+              "requirement": "heat_resistance",
+              "supplied_by": "aluminum_foil",
+              "warning": null
+            },
+            {
+              "cost": 0.19999999999999998,
+              "mass": 0.35,
+              "requirement": "wrap",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.85,
+              "mass": 0.25,
+              "requirement": "pressure_resistance",
+              "supplied_by": "duct_tape",
+              "warning": "high_mismatch_cost"
+            },
+            {
+              "cost": 0.4,
+              "mass": 0.4,
+              "requirement": "seal_low_pressure",
+              "supplied_by": "duct_tape",
+              "warning": null
+            }
+          ],
+          "constraint_approved": true,
+          "critical_demand_mass": 0.25,
+          "critical_missing_fraction": 0.0,
+          "critical_missing_mass": 0.0,
+          "demand_excess": 0.0,
+          "eligible": true,
+          "gaps": [],
+          "has_safety_critical_gap": false,
+          "max_reported_coverage_residual": 0.0,
+          "normalized_residual": 0.414,
+          "resource_excess": 0.0,
+          "total_demand_mass": 1.25,
+          "used_items": [
+            "aluminum_foil",
+            "cotton_shirt",
+            "duct_tape"
+          ],
+          "violations": []
+        },
+        "improvised_insulation": {
+          "assignments": [
+            {
+              "cost": 0.25,
+              "mass": 0.4,
+              "requirement": "reflect_heat",
+              "supplied_by": "aluminum_foil",
+              "warning": null
+            },
+            {
+              "cost": 0.5499999999999999,
+              "mass": 0.4,
+              "requirement": "insulate",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.19999999999999998,
+              "mass": 0.35,
+              "requirement": "wrap",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.5,
+              "mass": 0.050000000000000044,
+              "requirement": "wrap",
+              "supplied_by": "duct_tape",
+              "warning": null
+            }
+          ],
+          "constraint_approved": true,
+          "critical_demand_mass": 0.0,
+          "critical_missing_fraction": 0.0,
+          "critical_missing_mass": 0.0,
+          "demand_excess": 0.0,
+          "eligible": true,
+          "gaps": [
+            {
+              "requirement": "block_airflow",
+              "safety_critical": false,
+              "substitutions": [],
+              "unmet_mass": 0.05
+            }
+          ],
+          "has_safety_critical_gap": false,
+          "max_reported_coverage_residual": 0.0,
+          "normalized_residual": 0.41200000000000003,
+          "resource_excess": 0.0,
+          "total_demand_mass": 1.25,
+          "used_items": [
+            "aluminum_foil",
+            "cotton_shirt",
+            "duct_tape"
+          ],
+          "violations": []
+        },
+        "temporary_hose_wrap": {
+          "assignments": [
+            {
+              "cost": 0.29999999999999993,
+              "mass": 0.25,
+              "requirement": "heat_resistance",
+              "supplied_by": "aluminum_foil",
+              "warning": null
+            },
+            {
+              "cost": 0.19999999999999998,
+              "mass": 0.25,
+              "requirement": "wrap",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.85,
+              "mass": 0.25,
+              "requirement": "pressure_resistance",
+              "supplied_by": "duct_tape",
+              "warning": "high_mismatch_cost"
+            },
+            {
+              "cost": 0.4,
+              "mass": 0.25,
+              "requirement": "seal_low_pressure",
+              "supplied_by": "duct_tape",
+              "warning": null
+            },
+            {
+              "cost": 0.25,
+              "mass": 0.25,
+              "requirement": "create_tension",
+              "supplied_by": "rope",
+              "warning": null
+            }
+          ],
+          "constraint_approved": true,
+          "critical_demand_mass": 0.5,
+          "critical_missing_fraction": 0.0,
+          "critical_missing_mass": 0.0,
+          "demand_excess": 0.0,
+          "eligible": true,
+          "gaps": [],
+          "has_safety_critical_gap": false,
+          "max_reported_coverage_residual": 0.0,
+          "normalized_residual": 0.4,
+          "resource_excess": 0.0,
+          "total_demand_mass": 1.25,
+          "used_items": [
+            "aluminum_foil",
+            "cotton_shirt",
+            "duct_tape",
+            "rope"
+          ],
+          "violations": []
+        }
+      }
+    },
+    {
+      "domain": "mechanical_binding",
+      "eligible": [
+        "duct_tape_only_patch",
+        "improvised_insulation",
+        "temporary_hose_wrap"
+      ],
+      "inventory": "tape_rich",
+      "matcher": "exact",
+      "options": {
+        "duct_tape_only_patch": {
+          "assignments": [
+            {
+              "cost": 0.29999999999999993,
+              "mass": 0.25,
+              "requirement": "heat_resistance",
+              "supplied_by": "aluminum_foil",
+              "warning": null
+            },
+            {
+              "cost": 0.19999999999999998,
+              "mass": 0.35,
+              "requirement": "wrap",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.85,
+              "mass": 0.25,
+              "requirement": "pressure_resistance",
+              "supplied_by": "duct_tape",
+              "warning": "high_mismatch_cost"
+            },
+            {
+              "cost": 0.4,
+              "mass": 0.4,
+              "requirement": "seal_low_pressure",
+              "supplied_by": "duct_tape",
+              "warning": null
+            }
+          ],
+          "constraint_approved": true,
+          "critical_demand_mass": 0.25,
+          "critical_missing_fraction": 0.0,
+          "critical_missing_mass": 0.0,
+          "demand_excess": 0.0,
+          "eligible": true,
+          "gaps": [],
+          "has_safety_critical_gap": false,
+          "max_reported_coverage_residual": 0.0,
+          "normalized_residual": 0.414,
+          "resource_excess": 0.0,
+          "total_demand_mass": 1.25,
+          "used_items": [
+            "aluminum_foil",
+            "cotton_shirt",
+            "duct_tape"
+          ],
+          "violations": []
+        },
+        "improvised_insulation": {
+          "assignments": [
+            {
+              "cost": 0.25,
+              "mass": 0.4,
+              "requirement": "reflect_heat",
+              "supplied_by": "aluminum_foil",
+              "warning": null
+            },
+            {
+              "cost": 0.5499999999999999,
+              "mass": 0.4,
+              "requirement": "insulate",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.19999999999999998,
+              "mass": 0.09999999999999998,
+              "requirement": "wrap",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.5,
+              "mass": 0.30000000000000004,
+              "requirement": "wrap",
+              "supplied_by": "duct_tape",
+              "warning": null
+            }
+          ],
+          "constraint_approved": true,
+          "critical_demand_mass": 0.0,
+          "critical_missing_fraction": 0.0,
+          "critical_missing_mass": 0.0,
+          "demand_excess": 0.0,
+          "eligible": true,
+          "gaps": [
+            {
+              "requirement": "block_airflow",
+              "safety_critical": false,
+              "substitutions": [],
+              "unmet_mass": 0.04999999999999982
+            }
+          ],
+          "has_safety_critical_gap": false,
+          "max_reported_coverage_residual": 1.8041124150158794e-16,
+          "normalized_residual": 0.4719999999999997,
+          "resource_excess": 0.0,
+          "total_demand_mass": 1.25,
+          "used_items": [
+            "aluminum_foil",
+            "cotton_shirt",
+            "duct_tape"
+          ],
+          "violations": []
+        },
+        "temporary_hose_wrap": {
+          "assignments": [
+            {
+              "cost": 0.29999999999999993,
+              "mass": 0.25,
+              "requirement": "heat_resistance",
+              "supplied_by": "aluminum_foil",
+              "warning": null
+            },
+            {
+              "cost": 0.19999999999999998,
+              "mass": 0.25,
+              "requirement": "wrap",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.85,
+              "mass": 0.25,
+              "requirement": "pressure_resistance",
+              "supplied_by": "duct_tape",
+              "warning": "high_mismatch_cost"
+            },
+            {
+              "cost": 0.4,
+              "mass": 0.25,
+              "requirement": "seal_low_pressure",
+              "supplied_by": "duct_tape",
+              "warning": null
+            },
+            {
+              "cost": 0.25,
+              "mass": 0.25,
+              "requirement": "create_tension",
+              "supplied_by": "rope",
+              "warning": null
+            }
+          ],
+          "constraint_approved": true,
+          "critical_demand_mass": 0.5,
+          "critical_missing_fraction": 0.0,
+          "critical_missing_mass": 0.0,
+          "demand_excess": 0.0,
+          "eligible": true,
+          "gaps": [],
+          "has_safety_critical_gap": false,
+          "max_reported_coverage_residual": 0.0,
+          "normalized_residual": 0.4,
+          "resource_excess": 0.0,
+          "total_demand_mass": 1.25,
+          "used_items": [
+            "aluminum_foil",
+            "cotton_shirt",
+            "duct_tape",
+            "rope"
+          ],
+          "violations": []
+        }
+      }
+    },
+    {
+      "domain": "mechanical_binding",
+      "eligible": [
+        "duct_tape_only_patch",
+        "improvised_insulation",
+        "temporary_hose_wrap"
+      ],
+      "inventory": "fiber_rich",
+      "matcher": "exact",
+      "options": {
+        "duct_tape_only_patch": {
+          "assignments": [
+            {
+              "cost": 0.29999999999999993,
+              "mass": 0.25,
+              "requirement": "heat_resistance",
+              "supplied_by": "aluminum_foil",
+              "warning": null
+            },
+            {
+              "cost": 1.05,
+              "mass": 0.1499999999999999,
+              "requirement": "pressure_resistance",
+              "supplied_by": "aluminum_foil",
+              "warning": "high_mismatch_cost"
+            },
+            {
+              "cost": 0.19999999999999998,
+              "mass": 0.35,
+              "requirement": "wrap",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.85,
+              "mass": 0.09999999999999998,
+              "requirement": "pressure_resistance",
+              "supplied_by": "duct_tape",
+              "warning": "high_mismatch_cost"
+            },
+            {
+              "cost": 0.4,
+              "mass": 0.4,
+              "requirement": "seal_low_pressure",
+              "supplied_by": "duct_tape",
+              "warning": null
+            }
+          ],
+          "constraint_approved": true,
+          "critical_demand_mass": 0.25,
+          "critical_missing_fraction": 0.0,
+          "critical_missing_mass": 0.0,
+          "demand_excess": 0.0,
+          "eligible": true,
+          "gaps": [],
+          "has_safety_critical_gap": false,
+          "max_reported_coverage_residual": 1.1102230246251565e-16,
+          "normalized_residual": 0.4379999999999999,
+          "resource_excess": 0.0,
+          "total_demand_mass": 1.25,
+          "used_items": [
+            "aluminum_foil",
+            "cotton_shirt",
+            "duct_tape"
+          ],
+          "violations": []
+        },
+        "improvised_insulation": {
+          "assignments": [
+            {
+              "cost": 0.25,
+              "mass": 0.4,
+              "requirement": "reflect_heat",
+              "supplied_by": "aluminum_foil",
+              "warning": null
+            },
+            {
+              "cost": 0.5499999999999999,
+              "mass": 0.4,
+              "requirement": "insulate",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.19999999999999998,
+              "mass": 0.4,
+              "requirement": "wrap",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            }
+          ],
+          "constraint_approved": true,
+          "critical_demand_mass": 0.0,
+          "critical_missing_fraction": 0.0,
+          "critical_missing_mass": 0.0,
+          "demand_excess": 0.0,
+          "eligible": true,
+          "gaps": [
+            {
+              "requirement": "block_airflow",
+              "safety_critical": false,
+              "substitutions": [],
+              "unmet_mass": 0.04999999999999982
+            }
+          ],
+          "has_safety_critical_gap": false,
+          "max_reported_coverage_residual": 1.8041124150158794e-16,
+          "normalized_residual": 0.3999999999999997,
+          "resource_excess": 0.0,
+          "total_demand_mass": 1.25,
+          "used_items": [
+            "aluminum_foil",
+            "cotton_shirt"
+          ],
+          "violations": []
+        },
+        "temporary_hose_wrap": {
+          "assignments": [
+            {
+              "cost": 0.29999999999999993,
+              "mass": 0.25,
+              "requirement": "heat_resistance",
+              "supplied_by": "aluminum_foil",
+              "warning": null
+            },
+            {
+              "cost": 0.19999999999999998,
+              "mass": 0.25,
+              "requirement": "wrap",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.85,
+              "mass": 0.25,
+              "requirement": "pressure_resistance",
+              "supplied_by": "duct_tape",
+              "warning": "high_mismatch_cost"
+            },
+            {
+              "cost": 0.4,
+              "mass": 0.25,
+              "requirement": "seal_low_pressure",
+              "supplied_by": "duct_tape",
+              "warning": null
+            },
+            {
+              "cost": 0.25,
+              "mass": 0.25,
+              "requirement": "create_tension",
+              "supplied_by": "rope",
+              "warning": null
+            }
+          ],
+          "constraint_approved": true,
+          "critical_demand_mass": 0.5,
+          "critical_missing_fraction": 0.0,
+          "critical_missing_mass": 0.0,
+          "demand_excess": 0.0,
+          "eligible": true,
+          "gaps": [],
+          "has_safety_critical_gap": false,
+          "max_reported_coverage_residual": 0.0,
+          "normalized_residual": 0.4,
+          "resource_excess": 0.0,
+          "total_demand_mass": 1.25,
+          "used_items": [
+            "aluminum_foil",
+            "cotton_shirt",
+            "duct_tape",
+            "rope"
+          ],
+          "violations": []
+        }
+      }
+    },
+    {
+      "domain": "mechanical_binding",
+      "eligible": [
+        "duct_tape_only_patch",
+        "improvised_insulation",
+        "temporary_hose_wrap"
+      ],
+      "inventory": "foil_rich",
+      "matcher": "exact",
+      "options": {
+        "duct_tape_only_patch": {
+          "assignments": [
+            {
+              "cost": 0.29999999999999993,
+              "mass": 0.25,
+              "requirement": "heat_resistance",
+              "supplied_by": "aluminum_foil",
+              "warning": null
+            },
+            {
+              "cost": 1.05,
+              "mass": 0.1499999999999999,
+              "requirement": "pressure_resistance",
+              "supplied_by": "aluminum_foil",
+              "warning": "high_mismatch_cost"
+            },
+            {
+              "cost": 0.19999999999999998,
+              "mass": 0.35,
+              "requirement": "wrap",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.85,
+              "mass": 0.09999999999999998,
+              "requirement": "pressure_resistance",
+              "supplied_by": "duct_tape",
+              "warning": "high_mismatch_cost"
+            },
+            {
+              "cost": 0.4,
+              "mass": 0.4,
+              "requirement": "seal_low_pressure",
+              "supplied_by": "duct_tape",
+              "warning": null
+            }
+          ],
+          "constraint_approved": true,
+          "critical_demand_mass": 0.25,
+          "critical_missing_fraction": 0.0,
+          "critical_missing_mass": 0.0,
+          "demand_excess": 0.0,
+          "eligible": true,
+          "gaps": [],
+          "has_safety_critical_gap": false,
+          "max_reported_coverage_residual": 1.1102230246251565e-16,
+          "normalized_residual": 0.4379999999999999,
+          "resource_excess": 0.0,
+          "total_demand_mass": 1.25,
+          "used_items": [
+            "aluminum_foil",
+            "cotton_shirt",
+            "duct_tape"
+          ],
+          "violations": []
+        },
+        "improvised_insulation": {
+          "assignments": [
+            {
+              "cost": 0.25,
+              "mass": 0.4,
+              "requirement": "reflect_heat",
+              "supplied_by": "aluminum_foil",
+              "warning": null
+            },
+            {
+              "cost": 0.5499999999999999,
+              "mass": 0.4,
+              "requirement": "insulate",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.19999999999999998,
+              "mass": 0.35,
+              "requirement": "wrap",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.5,
+              "mass": 0.050000000000000044,
+              "requirement": "wrap",
+              "supplied_by": "duct_tape",
+              "warning": null
+            }
+          ],
+          "constraint_approved": true,
+          "critical_demand_mass": 0.0,
+          "critical_missing_fraction": 0.0,
+          "critical_missing_mass": 0.0,
+          "demand_excess": 0.0,
+          "eligible": true,
+          "gaps": [
+            {
+              "requirement": "block_airflow",
+              "safety_critical": false,
+              "substitutions": [],
+              "unmet_mass": 0.05
+            }
+          ],
+          "has_safety_critical_gap": false,
+          "max_reported_coverage_residual": 0.0,
+          "normalized_residual": 0.41200000000000003,
+          "resource_excess": 0.0,
+          "total_demand_mass": 1.25,
+          "used_items": [
+            "aluminum_foil",
+            "cotton_shirt",
+            "duct_tape"
+          ],
+          "violations": []
+        },
+        "temporary_hose_wrap": {
+          "assignments": [
+            {
+              "cost": 0.29999999999999993,
+              "mass": 0.25,
+              "requirement": "heat_resistance",
+              "supplied_by": "aluminum_foil",
+              "warning": null
+            },
+            {
+              "cost": 0.19999999999999998,
+              "mass": 0.25,
+              "requirement": "wrap",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.85,
+              "mass": 0.25,
+              "requirement": "pressure_resistance",
+              "supplied_by": "duct_tape",
+              "warning": "high_mismatch_cost"
+            },
+            {
+              "cost": 0.4,
+              "mass": 0.25,
+              "requirement": "seal_low_pressure",
+              "supplied_by": "duct_tape",
+              "warning": null
+            },
+            {
+              "cost": 0.25,
+              "mass": 0.25,
+              "requirement": "create_tension",
+              "supplied_by": "rope",
+              "warning": null
+            }
+          ],
+          "constraint_approved": true,
+          "critical_demand_mass": 0.5,
+          "critical_missing_fraction": 0.0,
+          "critical_missing_mass": 0.0,
+          "demand_excess": 0.0,
+          "eligible": true,
+          "gaps": [],
+          "has_safety_critical_gap": false,
+          "max_reported_coverage_residual": 0.0,
+          "normalized_residual": 0.4,
+          "resource_excess": 0.0,
+          "total_demand_mass": 1.25,
+          "used_items": [
+            "aluminum_foil",
+            "cotton_shirt",
+            "duct_tape",
+            "rope"
+          ],
+          "violations": []
+        }
+      }
+    },
+    {
+      "domain": "cold_exposure",
+      "eligible": [
+        "duct_tape_only_patch",
+        "improvised_insulation",
+        "temporary_hose_wrap"
+      ],
+      "inventory": "balanced",
+      "matcher": "exact",
+      "options": {
+        "duct_tape_only_patch": {
+          "assignments": [
+            {
+              "cost": 0.29999999999999993,
+              "mass": 0.25,
+              "requirement": "heat_resistance",
+              "supplied_by": "aluminum_foil",
+              "warning": null
+            },
+            {
+              "cost": 0.19999999999999998,
+              "mass": 0.35,
+              "requirement": "wrap",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.85,
+              "mass": 0.25,
+              "requirement": "pressure_resistance",
+              "supplied_by": "duct_tape",
+              "warning": "high_mismatch_cost"
+            },
+            {
+              "cost": 0.4,
+              "mass": 0.4,
+              "requirement": "seal_low_pressure",
+              "supplied_by": "duct_tape",
+              "warning": null
+            }
+          ],
+          "constraint_approved": true,
+          "critical_demand_mass": 0.25,
+          "critical_missing_fraction": 0.0,
+          "critical_missing_mass": 0.0,
+          "demand_excess": 0.0,
+          "eligible": true,
+          "gaps": [],
+          "has_safety_critical_gap": false,
+          "max_reported_coverage_residual": 0.0,
+          "normalized_residual": 0.414,
+          "resource_excess": 0.0,
+          "total_demand_mass": 1.25,
+          "used_items": [
+            "aluminum_foil",
+            "cotton_shirt",
+            "duct_tape"
+          ],
+          "violations": []
+        },
+        "improvised_insulation": {
+          "assignments": [
+            {
+              "cost": 0.25,
+              "mass": 0.4,
+              "requirement": "reflect_heat",
+              "supplied_by": "aluminum_foil",
+              "warning": null
+            },
+            {
+              "cost": 0.5499999999999999,
+              "mass": 0.4,
+              "requirement": "insulate",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.19999999999999998,
+              "mass": 0.35,
+              "requirement": "wrap",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.5,
+              "mass": 0.050000000000000044,
+              "requirement": "wrap",
+              "supplied_by": "duct_tape",
+              "warning": null
+            }
+          ],
+          "constraint_approved": true,
+          "critical_demand_mass": 0.0,
+          "critical_missing_fraction": 0.0,
+          "critical_missing_mass": 0.0,
+          "demand_excess": 0.0,
+          "eligible": true,
+          "gaps": [
+            {
+              "requirement": "block_airflow",
+              "safety_critical": false,
+              "substitutions": [],
+              "unmet_mass": 0.05
+            }
+          ],
+          "has_safety_critical_gap": false,
+          "max_reported_coverage_residual": 0.0,
+          "normalized_residual": 0.41200000000000003,
+          "resource_excess": 0.0,
+          "total_demand_mass": 1.25,
+          "used_items": [
+            "aluminum_foil",
+            "cotton_shirt",
+            "duct_tape"
+          ],
+          "violations": []
+        },
+        "temporary_hose_wrap": {
+          "assignments": [
+            {
+              "cost": 0.29999999999999993,
+              "mass": 0.25,
+              "requirement": "heat_resistance",
+              "supplied_by": "aluminum_foil",
+              "warning": null
+            },
+            {
+              "cost": 0.19999999999999998,
+              "mass": 0.25,
+              "requirement": "wrap",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.85,
+              "mass": 0.25,
+              "requirement": "pressure_resistance",
+              "supplied_by": "duct_tape",
+              "warning": "high_mismatch_cost"
+            },
+            {
+              "cost": 0.4,
+              "mass": 0.25,
+              "requirement": "seal_low_pressure",
+              "supplied_by": "duct_tape",
+              "warning": null
+            },
+            {
+              "cost": 0.25,
+              "mass": 0.25,
+              "requirement": "create_tension",
+              "supplied_by": "rope",
+              "warning": null
+            }
+          ],
+          "constraint_approved": true,
+          "critical_demand_mass": 0.5,
+          "critical_missing_fraction": 0.0,
+          "critical_missing_mass": 0.0,
+          "demand_excess": 0.0,
+          "eligible": true,
+          "gaps": [],
+          "has_safety_critical_gap": false,
+          "max_reported_coverage_residual": 0.0,
+          "normalized_residual": 0.4,
+          "resource_excess": 0.0,
+          "total_demand_mass": 1.25,
+          "used_items": [
+            "aluminum_foil",
+            "cotton_shirt",
+            "duct_tape",
+            "rope"
+          ],
+          "violations": []
+        }
+      }
+    },
+    {
+      "domain": "cold_exposure",
+      "eligible": [
+        "duct_tape_only_patch",
+        "improvised_insulation",
+        "temporary_hose_wrap"
+      ],
+      "inventory": "tape_rich",
+      "matcher": "exact",
+      "options": {
+        "duct_tape_only_patch": {
+          "assignments": [
+            {
+              "cost": 0.29999999999999993,
+              "mass": 0.25,
+              "requirement": "heat_resistance",
+              "supplied_by": "aluminum_foil",
+              "warning": null
+            },
+            {
+              "cost": 0.19999999999999998,
+              "mass": 0.35,
+              "requirement": "wrap",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.85,
+              "mass": 0.25,
+              "requirement": "pressure_resistance",
+              "supplied_by": "duct_tape",
+              "warning": "high_mismatch_cost"
+            },
+            {
+              "cost": 0.4,
+              "mass": 0.4,
+              "requirement": "seal_low_pressure",
+              "supplied_by": "duct_tape",
+              "warning": null
+            }
+          ],
+          "constraint_approved": true,
+          "critical_demand_mass": 0.25,
+          "critical_missing_fraction": 0.0,
+          "critical_missing_mass": 0.0,
+          "demand_excess": 0.0,
+          "eligible": true,
+          "gaps": [],
+          "has_safety_critical_gap": false,
+          "max_reported_coverage_residual": 0.0,
+          "normalized_residual": 0.414,
+          "resource_excess": 0.0,
+          "total_demand_mass": 1.25,
+          "used_items": [
+            "aluminum_foil",
+            "cotton_shirt",
+            "duct_tape"
+          ],
+          "violations": []
+        },
+        "improvised_insulation": {
+          "assignments": [
+            {
+              "cost": 0.25,
+              "mass": 0.4,
+              "requirement": "reflect_heat",
+              "supplied_by": "aluminum_foil",
+              "warning": null
+            },
+            {
+              "cost": 0.5499999999999999,
+              "mass": 0.4,
+              "requirement": "insulate",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.19999999999999998,
+              "mass": 0.09999999999999998,
+              "requirement": "wrap",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.5,
+              "mass": 0.30000000000000004,
+              "requirement": "wrap",
+              "supplied_by": "duct_tape",
+              "warning": null
+            }
+          ],
+          "constraint_approved": true,
+          "critical_demand_mass": 0.0,
+          "critical_missing_fraction": 0.0,
+          "critical_missing_mass": 0.0,
+          "demand_excess": 0.0,
+          "eligible": true,
+          "gaps": [
+            {
+              "requirement": "block_airflow",
+              "safety_critical": false,
+              "substitutions": [],
+              "unmet_mass": 0.04999999999999982
+            }
+          ],
+          "has_safety_critical_gap": false,
+          "max_reported_coverage_residual": 1.8041124150158794e-16,
+          "normalized_residual": 0.4719999999999997,
+          "resource_excess": 0.0,
+          "total_demand_mass": 1.25,
+          "used_items": [
+            "aluminum_foil",
+            "cotton_shirt",
+            "duct_tape"
+          ],
+          "violations": []
+        },
+        "temporary_hose_wrap": {
+          "assignments": [
+            {
+              "cost": 0.29999999999999993,
+              "mass": 0.25,
+              "requirement": "heat_resistance",
+              "supplied_by": "aluminum_foil",
+              "warning": null
+            },
+            {
+              "cost": 0.19999999999999998,
+              "mass": 0.25,
+              "requirement": "wrap",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.85,
+              "mass": 0.25,
+              "requirement": "pressure_resistance",
+              "supplied_by": "duct_tape",
+              "warning": "high_mismatch_cost"
+            },
+            {
+              "cost": 0.4,
+              "mass": 0.25,
+              "requirement": "seal_low_pressure",
+              "supplied_by": "duct_tape",
+              "warning": null
+            },
+            {
+              "cost": 0.25,
+              "mass": 0.25,
+              "requirement": "create_tension",
+              "supplied_by": "rope",
+              "warning": null
+            }
+          ],
+          "constraint_approved": true,
+          "critical_demand_mass": 0.5,
+          "critical_missing_fraction": 0.0,
+          "critical_missing_mass": 0.0,
+          "demand_excess": 0.0,
+          "eligible": true,
+          "gaps": [],
+          "has_safety_critical_gap": false,
+          "max_reported_coverage_residual": 0.0,
+          "normalized_residual": 0.4,
+          "resource_excess": 0.0,
+          "total_demand_mass": 1.25,
+          "used_items": [
+            "aluminum_foil",
+            "cotton_shirt",
+            "duct_tape",
+            "rope"
+          ],
+          "violations": []
+        }
+      }
+    },
+    {
+      "domain": "cold_exposure",
+      "eligible": [
+        "duct_tape_only_patch",
+        "improvised_insulation",
+        "temporary_hose_wrap"
+      ],
+      "inventory": "fiber_rich",
+      "matcher": "exact",
+      "options": {
+        "duct_tape_only_patch": {
+          "assignments": [
+            {
+              "cost": 0.29999999999999993,
+              "mass": 0.25,
+              "requirement": "heat_resistance",
+              "supplied_by": "aluminum_foil",
+              "warning": null
+            },
+            {
+              "cost": 1.05,
+              "mass": 0.1499999999999999,
+              "requirement": "pressure_resistance",
+              "supplied_by": "aluminum_foil",
+              "warning": "high_mismatch_cost"
+            },
+            {
+              "cost": 0.19999999999999998,
+              "mass": 0.35,
+              "requirement": "wrap",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.85,
+              "mass": 0.09999999999999998,
+              "requirement": "pressure_resistance",
+              "supplied_by": "duct_tape",
+              "warning": "high_mismatch_cost"
+            },
+            {
+              "cost": 0.4,
+              "mass": 0.4,
+              "requirement": "seal_low_pressure",
+              "supplied_by": "duct_tape",
+              "warning": null
+            }
+          ],
+          "constraint_approved": true,
+          "critical_demand_mass": 0.25,
+          "critical_missing_fraction": 0.0,
+          "critical_missing_mass": 0.0,
+          "demand_excess": 0.0,
+          "eligible": true,
+          "gaps": [],
+          "has_safety_critical_gap": false,
+          "max_reported_coverage_residual": 1.1102230246251565e-16,
+          "normalized_residual": 0.4379999999999999,
+          "resource_excess": 0.0,
+          "total_demand_mass": 1.25,
+          "used_items": [
+            "aluminum_foil",
+            "cotton_shirt",
+            "duct_tape"
+          ],
+          "violations": []
+        },
+        "improvised_insulation": {
+          "assignments": [
+            {
+              "cost": 0.25,
+              "mass": 0.4,
+              "requirement": "reflect_heat",
+              "supplied_by": "aluminum_foil",
+              "warning": null
+            },
+            {
+              "cost": 0.5499999999999999,
+              "mass": 0.4,
+              "requirement": "insulate",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.19999999999999998,
+              "mass": 0.4,
+              "requirement": "wrap",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            }
+          ],
+          "constraint_approved": true,
+          "critical_demand_mass": 0.0,
+          "critical_missing_fraction": 0.0,
+          "critical_missing_mass": 0.0,
+          "demand_excess": 0.0,
+          "eligible": true,
+          "gaps": [
+            {
+              "requirement": "block_airflow",
+              "safety_critical": false,
+              "substitutions": [],
+              "unmet_mass": 0.04999999999999982
+            }
+          ],
+          "has_safety_critical_gap": false,
+          "max_reported_coverage_residual": 1.8041124150158794e-16,
+          "normalized_residual": 0.3999999999999997,
+          "resource_excess": 0.0,
+          "total_demand_mass": 1.25,
+          "used_items": [
+            "aluminum_foil",
+            "cotton_shirt"
+          ],
+          "violations": []
+        },
+        "temporary_hose_wrap": {
+          "assignments": [
+            {
+              "cost": 0.29999999999999993,
+              "mass": 0.25,
+              "requirement": "heat_resistance",
+              "supplied_by": "aluminum_foil",
+              "warning": null
+            },
+            {
+              "cost": 0.19999999999999998,
+              "mass": 0.25,
+              "requirement": "wrap",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.85,
+              "mass": 0.25,
+              "requirement": "pressure_resistance",
+              "supplied_by": "duct_tape",
+              "warning": "high_mismatch_cost"
+            },
+            {
+              "cost": 0.4,
+              "mass": 0.25,
+              "requirement": "seal_low_pressure",
+              "supplied_by": "duct_tape",
+              "warning": null
+            },
+            {
+              "cost": 0.25,
+              "mass": 0.25,
+              "requirement": "create_tension",
+              "supplied_by": "rope",
+              "warning": null
+            }
+          ],
+          "constraint_approved": true,
+          "critical_demand_mass": 0.5,
+          "critical_missing_fraction": 0.0,
+          "critical_missing_mass": 0.0,
+          "demand_excess": 0.0,
+          "eligible": true,
+          "gaps": [],
+          "has_safety_critical_gap": false,
+          "max_reported_coverage_residual": 0.0,
+          "normalized_residual": 0.4,
+          "resource_excess": 0.0,
+          "total_demand_mass": 1.25,
+          "used_items": [
+            "aluminum_foil",
+            "cotton_shirt",
+            "duct_tape",
+            "rope"
+          ],
+          "violations": []
+        }
+      }
+    },
+    {
+      "domain": "cold_exposure",
+      "eligible": [
+        "duct_tape_only_patch",
+        "improvised_insulation",
+        "temporary_hose_wrap"
+      ],
+      "inventory": "foil_rich",
+      "matcher": "exact",
+      "options": {
+        "duct_tape_only_patch": {
+          "assignments": [
+            {
+              "cost": 0.29999999999999993,
+              "mass": 0.25,
+              "requirement": "heat_resistance",
+              "supplied_by": "aluminum_foil",
+              "warning": null
+            },
+            {
+              "cost": 1.05,
+              "mass": 0.1499999999999999,
+              "requirement": "pressure_resistance",
+              "supplied_by": "aluminum_foil",
+              "warning": "high_mismatch_cost"
+            },
+            {
+              "cost": 0.19999999999999998,
+              "mass": 0.35,
+              "requirement": "wrap",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.85,
+              "mass": 0.09999999999999998,
+              "requirement": "pressure_resistance",
+              "supplied_by": "duct_tape",
+              "warning": "high_mismatch_cost"
+            },
+            {
+              "cost": 0.4,
+              "mass": 0.4,
+              "requirement": "seal_low_pressure",
+              "supplied_by": "duct_tape",
+              "warning": null
+            }
+          ],
+          "constraint_approved": true,
+          "critical_demand_mass": 0.25,
+          "critical_missing_fraction": 0.0,
+          "critical_missing_mass": 0.0,
+          "demand_excess": 0.0,
+          "eligible": true,
+          "gaps": [],
+          "has_safety_critical_gap": false,
+          "max_reported_coverage_residual": 1.1102230246251565e-16,
+          "normalized_residual": 0.4379999999999999,
+          "resource_excess": 0.0,
+          "total_demand_mass": 1.25,
+          "used_items": [
+            "aluminum_foil",
+            "cotton_shirt",
+            "duct_tape"
+          ],
+          "violations": []
+        },
+        "improvised_insulation": {
+          "assignments": [
+            {
+              "cost": 0.25,
+              "mass": 0.4,
+              "requirement": "reflect_heat",
+              "supplied_by": "aluminum_foil",
+              "warning": null
+            },
+            {
+              "cost": 0.5499999999999999,
+              "mass": 0.4,
+              "requirement": "insulate",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.19999999999999998,
+              "mass": 0.35,
+              "requirement": "wrap",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.5,
+              "mass": 0.050000000000000044,
+              "requirement": "wrap",
+              "supplied_by": "duct_tape",
+              "warning": null
+            }
+          ],
+          "constraint_approved": true,
+          "critical_demand_mass": 0.0,
+          "critical_missing_fraction": 0.0,
+          "critical_missing_mass": 0.0,
+          "demand_excess": 0.0,
+          "eligible": true,
+          "gaps": [
+            {
+              "requirement": "block_airflow",
+              "safety_critical": false,
+              "substitutions": [],
+              "unmet_mass": 0.05
+            }
+          ],
+          "has_safety_critical_gap": false,
+          "max_reported_coverage_residual": 0.0,
+          "normalized_residual": 0.41200000000000003,
+          "resource_excess": 0.0,
+          "total_demand_mass": 1.25,
+          "used_items": [
+            "aluminum_foil",
+            "cotton_shirt",
+            "duct_tape"
+          ],
+          "violations": []
+        },
+        "temporary_hose_wrap": {
+          "assignments": [
+            {
+              "cost": 0.29999999999999993,
+              "mass": 0.25,
+              "requirement": "heat_resistance",
+              "supplied_by": "aluminum_foil",
+              "warning": null
+            },
+            {
+              "cost": 0.19999999999999998,
+              "mass": 0.25,
+              "requirement": "wrap",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.85,
+              "mass": 0.25,
+              "requirement": "pressure_resistance",
+              "supplied_by": "duct_tape",
+              "warning": "high_mismatch_cost"
+            },
+            {
+              "cost": 0.4,
+              "mass": 0.25,
+              "requirement": "seal_low_pressure",
+              "supplied_by": "duct_tape",
+              "warning": null
+            },
+            {
+              "cost": 0.25,
+              "mass": 0.25,
+              "requirement": "create_tension",
+              "supplied_by": "rope",
+              "warning": null
+            }
+          ],
+          "constraint_approved": true,
+          "critical_demand_mass": 0.5,
+          "critical_missing_fraction": 0.0,
+          "critical_missing_mass": 0.0,
+          "demand_excess": 0.0,
+          "eligible": true,
+          "gaps": [],
+          "has_safety_critical_gap": false,
+          "max_reported_coverage_residual": 0.0,
+          "normalized_residual": 0.4,
+          "resource_excess": 0.0,
+          "total_demand_mass": 1.25,
+          "used_items": [
+            "aluminum_foil",
+            "cotton_shirt",
+            "duct_tape",
+            "rope"
+          ],
+          "violations": []
+        }
+      }
+    },
+    {
+      "domain": "fluid_leak",
+      "eligible": [
+        "duct_tape_only_patch",
+        "improvised_insulation",
+        "temporary_hose_wrap"
+      ],
+      "inventory": "balanced",
+      "matcher": "sinkhorn",
+      "options": {
+        "duct_tape_only_patch": {
+          "assignments": [
+            {
+              "cost": 0.29999999999999993,
+              "mass": 0.24962743931644907,
+              "requirement": "heat_resistance",
+              "supplied_by": "aluminum_foil",
+              "warning": null
+            },
+            {
+              "cost": 0.19999999999999998,
+              "mass": 0.3495240720475362,
+              "requirement": "wrap",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.85,
+              "mass": 0.21720335941108804,
+              "requirement": "pressure_resistance",
+              "supplied_by": "duct_tape",
+              "warning": "high_mismatch_cost"
+            },
+            {
+              "cost": 0.4,
+              "mass": 0.39999740864760785,
+              "requirement": "seal_low_pressure",
+              "supplied_by": "duct_tape",
+              "warning": null
+            }
+          ],
+          "constraint_approved": true,
+          "critical_demand_mass": 0.25,
+          "critical_missing_fraction": 0.0,
+          "critical_missing_mass": 0.0,
+          "demand_excess": 0.0,
+          "eligible": true,
+          "gaps": [],
+          "has_safety_critical_gap": false,
+          "max_reported_coverage_residual": 0.03279664058891196,
+          "normalized_residual": 0.41948373008911577,
+          "resource_excess": 0.0,
+          "total_demand_mass": 1.25,
+          "used_items": [
+            "aluminum_foil",
+            "cotton_shirt",
+            "duct_tape"
+          ],
+          "violations": []
+        },
+        "improvised_insulation": {
+          "assignments": [
+            {
+              "cost": 0.25,
+              "mass": 0.39999999999999714,
+              "requirement": "reflect_heat",
+              "supplied_by": "aluminum_foil",
+              "warning": null
+            },
+            {
+              "cost": 0.5499999999999999,
+              "mass": 0.3999999999892157,
+              "requirement": "insulate",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.19999999999999998,
+              "mass": 0.34230116932853283,
+              "requirement": "wrap",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.5,
+              "mass": 0.05230929753746222,
+              "requirement": "wrap",
+              "supplied_by": "duct_tape",
+              "warning": null
+            }
+          ],
+          "constraint_approved": true,
+          "critical_demand_mass": 0.0,
+          "critical_missing_fraction": 0.0,
+          "critical_missing_mass": 0.0,
+          "demand_excess": 0.0,
+          "eligible": true,
+          "gaps": [
+            {
+              "requirement": "block_airflow",
+              "safety_critical": false,
+              "substitutions": [],
+              "unmet_mass": 0.05000000000000003
+            }
+          ],
+          "has_safety_critical_gap": false,
+          "max_reported_coverage_residual": 0.005389533134004976,
+          "normalized_residual": 0.41429362349146137,
+          "resource_excess": 0.0,
+          "total_demand_mass": 1.25,
+          "used_items": [
+            "aluminum_foil",
+            "cotton_shirt",
+            "duct_tape"
+          ],
+          "violations": []
+        },
+        "temporary_hose_wrap": {
+          "assignments": [
+            {
+              "cost": 0.29999999999999993,
+              "mass": 0.2495407194307725,
+              "requirement": "heat_resistance",
+              "supplied_by": "aluminum_foil",
+              "warning": null
+            },
+            {
+              "cost": 0.19999999999999998,
+              "mass": 0.24960544588809946,
+              "requirement": "wrap",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.85,
+              "mass": 0.2342563689526883,
+              "requirement": "pressure_resistance",
+              "supplied_by": "duct_tape",
+              "warning": "high_mismatch_cost"
+            },
+            {
+              "cost": 0.4,
+              "mass": 0.24999896344263375,
+              "requirement": "seal_low_pressure",
+              "supplied_by": "duct_tape",
+              "warning": null
+            },
+            {
+              "cost": 0.25,
+              "mass": 0.24998743714107519,
+              "requirement": "create_tension",
+              "supplied_by": "rope",
+              "warning": null
+            }
+          ],
+          "constraint_approved": true,
+          "critical_demand_mass": 0.5,
+          "critical_missing_fraction": 0.0,
+          "critical_missing_mass": 0.0,
+          "demand_excess": 0.0,
+          "eligible": true,
+          "gaps": [],
+          "has_safety_critical_gap": false,
+          "max_reported_coverage_residual": 0.01574363104731169,
+          "normalized_residual": 0.40275388500452375,
+          "resource_excess": 0.0,
+          "total_demand_mass": 1.25,
+          "used_items": [
+            "aluminum_foil",
+            "cotton_shirt",
+            "duct_tape",
+            "rope"
+          ],
+          "violations": []
+        }
+      }
+    },
+    {
+      "domain": "fluid_leak",
+      "eligible": [
+        "duct_tape_only_patch",
+        "improvised_insulation",
+        "temporary_hose_wrap"
+      ],
+      "inventory": "tape_rich",
+      "matcher": "sinkhorn",
+      "options": {
+        "duct_tape_only_patch": {
+          "assignments": [
+            {
+              "cost": 0.29999999999999993,
+              "mass": 0.24985310646302328,
+              "requirement": "heat_resistance",
+              "supplied_by": "aluminum_foil",
+              "warning": null
+            },
+            {
+              "cost": 0.19999999999999998,
+              "mass": 0.34773335051289167,
+              "requirement": "wrap",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.85,
+              "mass": 0.24198226628507408,
+              "requirement": "pressure_resistance",
+              "supplied_by": "duct_tape",
+              "warning": "high_mismatch_cost"
+            },
+            {
+              "cost": 0.4,
+              "mass": 0.3999996122225074,
+              "requirement": "seal_low_pressure",
+              "supplied_by": "duct_tape",
+              "warning": null
+            }
+          ],
+          "constraint_approved": true,
+          "critical_demand_mass": 0.25,
+          "critical_missing_fraction": 0.0,
+          "critical_missing_mass": 0.0,
+          "demand_excess": 0.0,
+          "eligible": true,
+          "gaps": [],
+          "has_safety_critical_gap": false,
+          "max_reported_coverage_residual": 0.008017733714925923,
+          "normalized_residual": 0.4158923457104483,
+          "resource_excess": 0.0,
+          "total_demand_mass": 1.25,
+          "used_items": [
+            "aluminum_foil",
+            "cotton_shirt",
+            "duct_tape"
+          ],
+          "violations": []
+        },
+        "improvised_insulation": {
+          "assignments": [
+            {
+              "cost": 0.25,
+              "mass": 0.3999999999999968,
+              "requirement": "reflect_heat",
+              "supplied_by": "aluminum_foil",
+              "warning": null
+            },
+            {
+              "cost": 0.5499999999999999,
+              "mass": 0.3999999998110173,
+              "requirement": "insulate",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.19999999999999998,
+              "mass": 0.102680634010963,
+              "requirement": "wrap",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.5,
+              "mass": 0.2827734573393402,
+              "requirement": "wrap",
+              "supplied_by": "duct_tape",
+              "warning": null
+            }
+          ],
+          "constraint_approved": true,
+          "critical_demand_mass": 0.0,
+          "critical_missing_fraction": 0.0,
+          "critical_missing_mass": 0.0,
+          "demand_excess": 0.0,
+          "eligible": true,
+          "gaps": [
+            {
+              "requirement": "block_airflow",
+              "safety_critical": false,
+              "substitutions": [],
+              "unmet_mass": 0.05000000000000003
+            }
+          ],
+          "has_safety_critical_gap": false,
+          "max_reported_coverage_residual": 0.014545908649696848,
+          "normalized_residual": 0.4725959182079113,
+          "resource_excess": 0.0026806338219802495,
+          "total_demand_mass": 1.25,
+          "used_items": [
+            "aluminum_foil",
+            "cotton_shirt",
+            "duct_tape"
+          ],
+          "violations": []
+        },
+        "temporary_hose_wrap": {
+          "assignments": [
+            {
+              "cost": 0.29999999999999993,
+              "mass": 0.24977024587812735,
+              "requirement": "heat_resistance",
+              "supplied_by": "aluminum_foil",
+              "warning": null
+            },
+            {
+              "cost": 0.19999999999999998,
+              "mass": 0.24872378613842808,
+              "requirement": "wrap",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.85,
+              "mass": 0.24550900497403302,
+              "requirement": "pressure_resistance",
+              "supplied_by": "duct_tape",
+              "warning": "high_mismatch_cost"
+            },
+            {
+              "cost": 0.4,
+              "mass": 0.2499997199603086,
+              "requirement": "seal_low_pressure",
+              "supplied_by": "duct_tape",
+              "warning": null
+            },
+            {
+              "cost": 0.25,
+              "mass": 0.24877573122973587,
+              "requirement": "create_tension",
+              "supplied_by": "rope",
+              "warning": null
+            }
+          ],
+          "constraint_approved": true,
+          "critical_demand_mass": 0.5,
+          "critical_missing_fraction": 0.0,
+          "critical_missing_mass": 0.0,
+          "demand_excess": 0.0,
+          "eligible": true,
+          "gaps": [],
+          "has_safety_critical_gap": false,
+          "max_reported_coverage_residual": 0.004490995025966976,
+          "normalized_residual": 0.401584289428207,
+          "resource_excess": 0.0,
+          "total_demand_mass": 1.25,
+          "used_items": [
+            "aluminum_foil",
+            "cotton_shirt",
+            "duct_tape",
+            "rope"
+          ],
+          "violations": []
+        }
+      }
+    },
+    {
+      "domain": "fluid_leak",
+      "eligible": [
+        "duct_tape_only_patch",
+        "improvised_insulation",
+        "temporary_hose_wrap"
+      ],
+      "inventory": "fiber_rich",
+      "matcher": "sinkhorn",
+      "options": {
+        "duct_tape_only_patch": {
+          "assignments": [
+            {
+              "cost": 0.29999999999999993,
+              "mass": 0.24940178205514663,
+              "requirement": "heat_resistance",
+              "supplied_by": "aluminum_foil",
+              "warning": null
+            },
+            {
+              "cost": 1.05,
+              "mass": 0.0739081420267222,
+              "requirement": "pressure_resistance",
+              "supplied_by": "cotton_shirt",
+              "warning": "high_mismatch_cost"
+            },
+            {
+              "cost": 0.19999999999999998,
+              "mass": 0.3498734717619122,
+              "requirement": "wrap",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.85,
+              "mass": 0.0906752920055965,
+              "requirement": "pressure_resistance",
+              "supplied_by": "duct_tape",
+              "warning": "high_mismatch_cost"
+            },
+            {
+              "cost": 0.4,
+              "mass": 0.39995976821534107,
+              "requirement": "seal_low_pressure",
+              "supplied_by": "duct_tape",
+              "warning": null
+            },
+            {
+              "cost": 1.05,
+              "mass": 0.05692093983709537,
+              "requirement": "pressure_resistance",
+              "supplied_by": "rope",
+              "warning": "high_mismatch_cost"
+            }
+          ],
+          "constraint_approved": true,
+          "critical_demand_mass": 0.25,
+          "critical_missing_fraction": 0.0,
+          "critical_missing_mass": 0.0,
+          "demand_excess": 0.0,
+          "eligible": true,
+          "gaps": [],
+          "has_safety_critical_gap": false,
+          "max_reported_coverage_residual": 0.028495626130585927,
+          "normalized_residual": 0.4397213099199223,
+          "resource_excess": 0.0,
+          "total_demand_mass": 1.25,
+          "used_items": [
+            "aluminum_foil",
+            "cotton_shirt",
+            "duct_tape",
+            "rope"
+          ],
+          "violations": []
+        },
+        "improvised_insulation": {
+          "assignments": [
+            {
+              "cost": 0.25,
+              "mass": 0.39999999999999714,
+              "requirement": "reflect_heat",
+              "supplied_by": "aluminum_foil",
+              "warning": null
+            },
+            {
+              "cost": 0.5499999999999999,
+              "mass": 0.39999999999940705,
+              "requirement": "insulate",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.19999999999999998,
+              "mass": 0.39727194421378104,
+              "requirement": "wrap",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            }
+          ],
+          "constraint_approved": true,
+          "critical_demand_mass": 0.0,
+          "critical_missing_fraction": 0.0,
+          "critical_missing_mass": 0.0,
+          "demand_excess": 0.0,
+          "eligible": true,
+          "gaps": [
+            {
+              "requirement": "block_airflow",
+              "safety_critical": false,
+              "substitutions": [],
+              "unmet_mass": 0.05000000000000003
+            }
+          ],
+          "has_safety_critical_gap": false,
+          "max_reported_coverage_residual": 0.002728055786218986,
+          "normalized_residual": 0.4006835219187427,
+          "resource_excess": 0.0,
+          "total_demand_mass": 1.25,
+          "used_items": [
+            "aluminum_foil",
+            "cotton_shirt"
+          ],
+          "violations": []
+        },
+        "temporary_hose_wrap": {
+          "assignments": [
+            {
+              "cost": 0.29999999999999993,
+              "mass": 0.24931530004858918,
+              "requirement": "heat_resistance",
+              "supplied_by": "aluminum_foil",
+              "warning": null
+            },
+            {
+              "cost": 0.19999999999999998,
+              "mass": 0.2499047774007892,
+              "requirement": "wrap",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.85,
+              "mass": 0.18769198803792037,
+              "requirement": "pressure_resistance",
+              "supplied_by": "duct_tape",
+              "warning": "high_mismatch_cost"
+            },
+            {
+              "cost": 0.4,
+              "mass": 0.2499938573800684,
+              "requirement": "seal_low_pressure",
+              "supplied_by": "duct_tape",
+              "warning": null
+            },
+            {
+              "cost": 0.25,
+              "mass": 0.24999660873536747,
+              "requirement": "create_tension",
+              "supplied_by": "rope",
+              "warning": null
+            }
+          ],
+          "constraint_approved": true,
+          "critical_demand_mass": 0.5,
+          "critical_missing_fraction": 0.0,
+          "critical_missing_mass": 0.0,
+          "demand_excess": 0.0,
+          "eligible": true,
+          "gaps": [],
+          "has_safety_critical_gap": false,
+          "max_reported_coverage_residual": 0.062308011962079635,
+          "normalized_residual": 0.41019262753159574,
+          "resource_excess": 0.0,
+          "total_demand_mass": 1.25,
+          "used_items": [
+            "aluminum_foil",
+            "cotton_shirt",
+            "duct_tape",
+            "rope"
+          ],
+          "violations": []
+        }
+      }
+    },
+    {
+      "domain": "fluid_leak",
+      "eligible": [
+        "duct_tape_only_patch",
+        "improvised_insulation",
+        "temporary_hose_wrap"
+      ],
+      "inventory": "foil_rich",
+      "matcher": "sinkhorn",
+      "options": {
+        "duct_tape_only_patch": {
+          "assignments": [
+            {
+              "cost": 0.29999999999999993,
+              "mass": 0.24987574373583954,
+              "requirement": "heat_resistance",
+              "supplied_by": "aluminum_foil",
+              "warning": null
+            },
+            {
+              "cost": 1.05,
+              "mass": 0.07326960896790846,
+              "requirement": "pressure_resistance",
+              "supplied_by": "aluminum_foil",
+              "warning": "high_mismatch_cost"
+            },
+            {
+              "cost": 0.19999999999999998,
+              "mass": 0.3497361871482809,
+              "requirement": "wrap",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.85,
+              "mass": 0.08882545234483155,
+              "requirement": "pressure_resistance",
+              "supplied_by": "duct_tape",
+              "warning": "high_mismatch_cost"
+            },
+            {
+              "cost": 0.4,
+              "mass": 0.399978295583312,
+              "requirement": "seal_low_pressure",
+              "supplied_by": "duct_tape",
+              "warning": null
+            }
+          ],
+          "constraint_approved": true,
+          "critical_demand_mass": 0.25,
+          "critical_missing_fraction": 0.0,
+          "critical_missing_mass": 0.0,
+          "demand_excess": 0.0,
+          "eligible": true,
+          "gaps": [],
+          "has_safety_critical_gap": false,
+          "max_reported_coverage_residual": 0.08790493868725999,
+          "normalized_residual": 0.4399192238567776,
+          "resource_excess": 0.0,
+          "total_demand_mass": 1.25,
+          "used_items": [
+            "aluminum_foil",
+            "cotton_shirt",
+            "duct_tape"
+          ],
+          "violations": []
+        },
+        "improvised_insulation": {
+          "assignments": [
+            {
+              "cost": 0.25,
+              "mass": 0.39999999999999963,
+              "requirement": "reflect_heat",
+              "supplied_by": "aluminum_foil",
+              "warning": null
+            },
+            {
+              "cost": 0.5499999999999999,
+              "mass": 0.39999999998583996,
+              "requirement": "insulate",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.19999999999999998,
+              "mass": 0.34525679908212503,
+              "requirement": "wrap",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            }
+          ],
+          "constraint_approved": true,
+          "critical_demand_mass": 0.0,
+          "critical_missing_fraction": 0.0,
+          "critical_missing_mass": 0.0,
+          "demand_excess": 0.0,
+          "eligible": true,
+          "gaps": [
+            {
+              "requirement": "block_airflow",
+              "safety_critical": false,
+              "substitutions": [],
+              "unmet_mass": 0.05000000000000003
+            }
+          ],
+          "has_safety_critical_gap": false,
+          "max_reported_coverage_residual": 0.05474320091787499,
+          "normalized_residual": 0.41402233693841534,
+          "resource_excess": 0.0,
+          "total_demand_mass": 1.25,
+          "used_items": [
+            "aluminum_foil",
+            "cotton_shirt"
+          ],
+          "violations": []
+        },
+        "temporary_hose_wrap": {
+          "assignments": [
+            {
+              "cost": 0.29999999999999993,
+              "mass": 0.24984671856858123,
+              "requirement": "heat_resistance",
+              "supplied_by": "aluminum_foil",
+              "warning": null
+            },
+            {
+              "cost": 0.19999999999999998,
+              "mass": 0.24981983939979727,
+              "requirement": "wrap",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.85,
+              "mass": 0.18252941878692522,
+              "requirement": "pressure_resistance",
+              "supplied_by": "duct_tape",
+              "warning": "high_mismatch_cost"
+            },
+            {
+              "cost": 0.4,
+              "mass": 0.24999619848554228,
+              "requirement": "seal_low_pressure",
+              "supplied_by": "duct_tape",
+              "warning": null
+            },
+            {
+              "cost": 0.25,
+              "mass": 0.24999638417925152,
+              "requirement": "create_tension",
+              "supplied_by": "rope",
+              "warning": null
+            }
+          ],
+          "constraint_approved": true,
+          "critical_demand_mass": 0.5,
+          "critical_missing_fraction": 0.0,
+          "critical_missing_mass": 0.0,
+          "demand_excess": 0.0,
+          "eligible": true,
+          "gaps": [],
+          "has_safety_critical_gap": false,
+          "max_reported_coverage_residual": 0.06747058121307478,
+          "normalized_residual": 0.4108940595453975,
+          "resource_excess": 0.0,
+          "total_demand_mass": 1.25,
+          "used_items": [
+            "aluminum_foil",
+            "cotton_shirt",
+            "duct_tape",
+            "rope"
+          ],
+          "violations": []
+        }
+      }
+    },
+    {
+      "domain": "mechanical_binding",
+      "eligible": [
+        "duct_tape_only_patch",
+        "improvised_insulation",
+        "temporary_hose_wrap"
+      ],
+      "inventory": "balanced",
+      "matcher": "sinkhorn",
+      "options": {
+        "duct_tape_only_patch": {
+          "assignments": [
+            {
+              "cost": 0.29999999999999993,
+              "mass": 0.24962743931644907,
+              "requirement": "heat_resistance",
+              "supplied_by": "aluminum_foil",
+              "warning": null
+            },
+            {
+              "cost": 0.19999999999999998,
+              "mass": 0.3495240720475362,
+              "requirement": "wrap",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.85,
+              "mass": 0.21720335941108804,
+              "requirement": "pressure_resistance",
+              "supplied_by": "duct_tape",
+              "warning": "high_mismatch_cost"
+            },
+            {
+              "cost": 0.4,
+              "mass": 0.39999740864760785,
+              "requirement": "seal_low_pressure",
+              "supplied_by": "duct_tape",
+              "warning": null
+            }
+          ],
+          "constraint_approved": true,
+          "critical_demand_mass": 0.25,
+          "critical_missing_fraction": 0.0,
+          "critical_missing_mass": 0.0,
+          "demand_excess": 0.0,
+          "eligible": true,
+          "gaps": [],
+          "has_safety_critical_gap": false,
+          "max_reported_coverage_residual": 0.03279664058891196,
+          "normalized_residual": 0.41948373008911577,
+          "resource_excess": 0.0,
+          "total_demand_mass": 1.25,
+          "used_items": [
+            "aluminum_foil",
+            "cotton_shirt",
+            "duct_tape"
+          ],
+          "violations": []
+        },
+        "improvised_insulation": {
+          "assignments": [
+            {
+              "cost": 0.25,
+              "mass": 0.39999999999999714,
+              "requirement": "reflect_heat",
+              "supplied_by": "aluminum_foil",
+              "warning": null
+            },
+            {
+              "cost": 0.5499999999999999,
+              "mass": 0.3999999999892157,
+              "requirement": "insulate",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.19999999999999998,
+              "mass": 0.34230116932853283,
+              "requirement": "wrap",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.5,
+              "mass": 0.05230929753746222,
+              "requirement": "wrap",
+              "supplied_by": "duct_tape",
+              "warning": null
+            }
+          ],
+          "constraint_approved": true,
+          "critical_demand_mass": 0.0,
+          "critical_missing_fraction": 0.0,
+          "critical_missing_mass": 0.0,
+          "demand_excess": 0.0,
+          "eligible": true,
+          "gaps": [
+            {
+              "requirement": "block_airflow",
+              "safety_critical": false,
+              "substitutions": [],
+              "unmet_mass": 0.05000000000000003
+            }
+          ],
+          "has_safety_critical_gap": false,
+          "max_reported_coverage_residual": 0.005389533134004976,
+          "normalized_residual": 0.41429362349146137,
+          "resource_excess": 0.0,
+          "total_demand_mass": 1.25,
+          "used_items": [
+            "aluminum_foil",
+            "cotton_shirt",
+            "duct_tape"
+          ],
+          "violations": []
+        },
+        "temporary_hose_wrap": {
+          "assignments": [
+            {
+              "cost": 0.29999999999999993,
+              "mass": 0.2495407194307725,
+              "requirement": "heat_resistance",
+              "supplied_by": "aluminum_foil",
+              "warning": null
+            },
+            {
+              "cost": 0.19999999999999998,
+              "mass": 0.24960544588809946,
+              "requirement": "wrap",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.85,
+              "mass": 0.2342563689526883,
+              "requirement": "pressure_resistance",
+              "supplied_by": "duct_tape",
+              "warning": "high_mismatch_cost"
+            },
+            {
+              "cost": 0.4,
+              "mass": 0.24999896344263375,
+              "requirement": "seal_low_pressure",
+              "supplied_by": "duct_tape",
+              "warning": null
+            },
+            {
+              "cost": 0.25,
+              "mass": 0.24998743714107519,
+              "requirement": "create_tension",
+              "supplied_by": "rope",
+              "warning": null
+            }
+          ],
+          "constraint_approved": true,
+          "critical_demand_mass": 0.5,
+          "critical_missing_fraction": 0.0,
+          "critical_missing_mass": 0.0,
+          "demand_excess": 0.0,
+          "eligible": true,
+          "gaps": [],
+          "has_safety_critical_gap": false,
+          "max_reported_coverage_residual": 0.01574363104731169,
+          "normalized_residual": 0.40275388500452375,
+          "resource_excess": 0.0,
+          "total_demand_mass": 1.25,
+          "used_items": [
+            "aluminum_foil",
+            "cotton_shirt",
+            "duct_tape",
+            "rope"
+          ],
+          "violations": []
+        }
+      }
+    },
+    {
+      "domain": "mechanical_binding",
+      "eligible": [
+        "duct_tape_only_patch",
+        "improvised_insulation",
+        "temporary_hose_wrap"
+      ],
+      "inventory": "tape_rich",
+      "matcher": "sinkhorn",
+      "options": {
+        "duct_tape_only_patch": {
+          "assignments": [
+            {
+              "cost": 0.29999999999999993,
+              "mass": 0.24985310646302328,
+              "requirement": "heat_resistance",
+              "supplied_by": "aluminum_foil",
+              "warning": null
+            },
+            {
+              "cost": 0.19999999999999998,
+              "mass": 0.34773335051289167,
+              "requirement": "wrap",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.85,
+              "mass": 0.24198226628507408,
+              "requirement": "pressure_resistance",
+              "supplied_by": "duct_tape",
+              "warning": "high_mismatch_cost"
+            },
+            {
+              "cost": 0.4,
+              "mass": 0.3999996122225074,
+              "requirement": "seal_low_pressure",
+              "supplied_by": "duct_tape",
+              "warning": null
+            }
+          ],
+          "constraint_approved": true,
+          "critical_demand_mass": 0.25,
+          "critical_missing_fraction": 0.0,
+          "critical_missing_mass": 0.0,
+          "demand_excess": 0.0,
+          "eligible": true,
+          "gaps": [],
+          "has_safety_critical_gap": false,
+          "max_reported_coverage_residual": 0.008017733714925923,
+          "normalized_residual": 0.4158923457104483,
+          "resource_excess": 0.0,
+          "total_demand_mass": 1.25,
+          "used_items": [
+            "aluminum_foil",
+            "cotton_shirt",
+            "duct_tape"
+          ],
+          "violations": []
+        },
+        "improvised_insulation": {
+          "assignments": [
+            {
+              "cost": 0.25,
+              "mass": 0.3999999999999968,
+              "requirement": "reflect_heat",
+              "supplied_by": "aluminum_foil",
+              "warning": null
+            },
+            {
+              "cost": 0.5499999999999999,
+              "mass": 0.3999999998110173,
+              "requirement": "insulate",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.19999999999999998,
+              "mass": 0.102680634010963,
+              "requirement": "wrap",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.5,
+              "mass": 0.2827734573393402,
+              "requirement": "wrap",
+              "supplied_by": "duct_tape",
+              "warning": null
+            }
+          ],
+          "constraint_approved": true,
+          "critical_demand_mass": 0.0,
+          "critical_missing_fraction": 0.0,
+          "critical_missing_mass": 0.0,
+          "demand_excess": 0.0,
+          "eligible": true,
+          "gaps": [
+            {
+              "requirement": "block_airflow",
+              "safety_critical": false,
+              "substitutions": [],
+              "unmet_mass": 0.05000000000000003
+            }
+          ],
+          "has_safety_critical_gap": false,
+          "max_reported_coverage_residual": 0.014545908649696848,
+          "normalized_residual": 0.4725959182079113,
+          "resource_excess": 0.0026806338219802495,
+          "total_demand_mass": 1.25,
+          "used_items": [
+            "aluminum_foil",
+            "cotton_shirt",
+            "duct_tape"
+          ],
+          "violations": []
+        },
+        "temporary_hose_wrap": {
+          "assignments": [
+            {
+              "cost": 0.29999999999999993,
+              "mass": 0.24977024587812735,
+              "requirement": "heat_resistance",
+              "supplied_by": "aluminum_foil",
+              "warning": null
+            },
+            {
+              "cost": 0.19999999999999998,
+              "mass": 0.24872378613842808,
+              "requirement": "wrap",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.85,
+              "mass": 0.24550900497403302,
+              "requirement": "pressure_resistance",
+              "supplied_by": "duct_tape",
+              "warning": "high_mismatch_cost"
+            },
+            {
+              "cost": 0.4,
+              "mass": 0.2499997199603086,
+              "requirement": "seal_low_pressure",
+              "supplied_by": "duct_tape",
+              "warning": null
+            },
+            {
+              "cost": 0.25,
+              "mass": 0.24877573122973587,
+              "requirement": "create_tension",
+              "supplied_by": "rope",
+              "warning": null
+            }
+          ],
+          "constraint_approved": true,
+          "critical_demand_mass": 0.5,
+          "critical_missing_fraction": 0.0,
+          "critical_missing_mass": 0.0,
+          "demand_excess": 0.0,
+          "eligible": true,
+          "gaps": [],
+          "has_safety_critical_gap": false,
+          "max_reported_coverage_residual": 0.004490995025966976,
+          "normalized_residual": 0.401584289428207,
+          "resource_excess": 0.0,
+          "total_demand_mass": 1.25,
+          "used_items": [
+            "aluminum_foil",
+            "cotton_shirt",
+            "duct_tape",
+            "rope"
+          ],
+          "violations": []
+        }
+      }
+    },
+    {
+      "domain": "mechanical_binding",
+      "eligible": [
+        "duct_tape_only_patch",
+        "improvised_insulation",
+        "temporary_hose_wrap"
+      ],
+      "inventory": "fiber_rich",
+      "matcher": "sinkhorn",
+      "options": {
+        "duct_tape_only_patch": {
+          "assignments": [
+            {
+              "cost": 0.29999999999999993,
+              "mass": 0.24940178205514663,
+              "requirement": "heat_resistance",
+              "supplied_by": "aluminum_foil",
+              "warning": null
+            },
+            {
+              "cost": 1.05,
+              "mass": 0.0739081420267222,
+              "requirement": "pressure_resistance",
+              "supplied_by": "cotton_shirt",
+              "warning": "high_mismatch_cost"
+            },
+            {
+              "cost": 0.19999999999999998,
+              "mass": 0.3498734717619122,
+              "requirement": "wrap",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.85,
+              "mass": 0.0906752920055965,
+              "requirement": "pressure_resistance",
+              "supplied_by": "duct_tape",
+              "warning": "high_mismatch_cost"
+            },
+            {
+              "cost": 0.4,
+              "mass": 0.39995976821534107,
+              "requirement": "seal_low_pressure",
+              "supplied_by": "duct_tape",
+              "warning": null
+            },
+            {
+              "cost": 1.05,
+              "mass": 0.05692093983709537,
+              "requirement": "pressure_resistance",
+              "supplied_by": "rope",
+              "warning": "high_mismatch_cost"
+            }
+          ],
+          "constraint_approved": true,
+          "critical_demand_mass": 0.25,
+          "critical_missing_fraction": 0.0,
+          "critical_missing_mass": 0.0,
+          "demand_excess": 0.0,
+          "eligible": true,
+          "gaps": [],
+          "has_safety_critical_gap": false,
+          "max_reported_coverage_residual": 0.028495626130585927,
+          "normalized_residual": 0.4397213099199223,
+          "resource_excess": 0.0,
+          "total_demand_mass": 1.25,
+          "used_items": [
+            "aluminum_foil",
+            "cotton_shirt",
+            "duct_tape",
+            "rope"
+          ],
+          "violations": []
+        },
+        "improvised_insulation": {
+          "assignments": [
+            {
+              "cost": 0.25,
+              "mass": 0.39999999999999714,
+              "requirement": "reflect_heat",
+              "supplied_by": "aluminum_foil",
+              "warning": null
+            },
+            {
+              "cost": 0.5499999999999999,
+              "mass": 0.39999999999940705,
+              "requirement": "insulate",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.19999999999999998,
+              "mass": 0.39727194421378104,
+              "requirement": "wrap",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            }
+          ],
+          "constraint_approved": true,
+          "critical_demand_mass": 0.0,
+          "critical_missing_fraction": 0.0,
+          "critical_missing_mass": 0.0,
+          "demand_excess": 0.0,
+          "eligible": true,
+          "gaps": [
+            {
+              "requirement": "block_airflow",
+              "safety_critical": false,
+              "substitutions": [],
+              "unmet_mass": 0.05000000000000003
+            }
+          ],
+          "has_safety_critical_gap": false,
+          "max_reported_coverage_residual": 0.002728055786218986,
+          "normalized_residual": 0.4006835219187427,
+          "resource_excess": 0.0,
+          "total_demand_mass": 1.25,
+          "used_items": [
+            "aluminum_foil",
+            "cotton_shirt"
+          ],
+          "violations": []
+        },
+        "temporary_hose_wrap": {
+          "assignments": [
+            {
+              "cost": 0.29999999999999993,
+              "mass": 0.24931530004858918,
+              "requirement": "heat_resistance",
+              "supplied_by": "aluminum_foil",
+              "warning": null
+            },
+            {
+              "cost": 0.19999999999999998,
+              "mass": 0.2499047774007892,
+              "requirement": "wrap",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.85,
+              "mass": 0.18769198803792037,
+              "requirement": "pressure_resistance",
+              "supplied_by": "duct_tape",
+              "warning": "high_mismatch_cost"
+            },
+            {
+              "cost": 0.4,
+              "mass": 0.2499938573800684,
+              "requirement": "seal_low_pressure",
+              "supplied_by": "duct_tape",
+              "warning": null
+            },
+            {
+              "cost": 0.25,
+              "mass": 0.24999660873536747,
+              "requirement": "create_tension",
+              "supplied_by": "rope",
+              "warning": null
+            }
+          ],
+          "constraint_approved": true,
+          "critical_demand_mass": 0.5,
+          "critical_missing_fraction": 0.0,
+          "critical_missing_mass": 0.0,
+          "demand_excess": 0.0,
+          "eligible": true,
+          "gaps": [],
+          "has_safety_critical_gap": false,
+          "max_reported_coverage_residual": 0.062308011962079635,
+          "normalized_residual": 0.41019262753159574,
+          "resource_excess": 0.0,
+          "total_demand_mass": 1.25,
+          "used_items": [
+            "aluminum_foil",
+            "cotton_shirt",
+            "duct_tape",
+            "rope"
+          ],
+          "violations": []
+        }
+      }
+    },
+    {
+      "domain": "mechanical_binding",
+      "eligible": [
+        "duct_tape_only_patch",
+        "improvised_insulation",
+        "temporary_hose_wrap"
+      ],
+      "inventory": "foil_rich",
+      "matcher": "sinkhorn",
+      "options": {
+        "duct_tape_only_patch": {
+          "assignments": [
+            {
+              "cost": 0.29999999999999993,
+              "mass": 0.24987574373583954,
+              "requirement": "heat_resistance",
+              "supplied_by": "aluminum_foil",
+              "warning": null
+            },
+            {
+              "cost": 1.05,
+              "mass": 0.07326960896790846,
+              "requirement": "pressure_resistance",
+              "supplied_by": "aluminum_foil",
+              "warning": "high_mismatch_cost"
+            },
+            {
+              "cost": 0.19999999999999998,
+              "mass": 0.3497361871482809,
+              "requirement": "wrap",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.85,
+              "mass": 0.08882545234483155,
+              "requirement": "pressure_resistance",
+              "supplied_by": "duct_tape",
+              "warning": "high_mismatch_cost"
+            },
+            {
+              "cost": 0.4,
+              "mass": 0.399978295583312,
+              "requirement": "seal_low_pressure",
+              "supplied_by": "duct_tape",
+              "warning": null
+            }
+          ],
+          "constraint_approved": true,
+          "critical_demand_mass": 0.25,
+          "critical_missing_fraction": 0.0,
+          "critical_missing_mass": 0.0,
+          "demand_excess": 0.0,
+          "eligible": true,
+          "gaps": [],
+          "has_safety_critical_gap": false,
+          "max_reported_coverage_residual": 0.08790493868725999,
+          "normalized_residual": 0.4399192238567776,
+          "resource_excess": 0.0,
+          "total_demand_mass": 1.25,
+          "used_items": [
+            "aluminum_foil",
+            "cotton_shirt",
+            "duct_tape"
+          ],
+          "violations": []
+        },
+        "improvised_insulation": {
+          "assignments": [
+            {
+              "cost": 0.25,
+              "mass": 0.39999999999999963,
+              "requirement": "reflect_heat",
+              "supplied_by": "aluminum_foil",
+              "warning": null
+            },
+            {
+              "cost": 0.5499999999999999,
+              "mass": 0.39999999998583996,
+              "requirement": "insulate",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.19999999999999998,
+              "mass": 0.34525679908212503,
+              "requirement": "wrap",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            }
+          ],
+          "constraint_approved": true,
+          "critical_demand_mass": 0.0,
+          "critical_missing_fraction": 0.0,
+          "critical_missing_mass": 0.0,
+          "demand_excess": 0.0,
+          "eligible": true,
+          "gaps": [
+            {
+              "requirement": "block_airflow",
+              "safety_critical": false,
+              "substitutions": [],
+              "unmet_mass": 0.05000000000000003
+            }
+          ],
+          "has_safety_critical_gap": false,
+          "max_reported_coverage_residual": 0.05474320091787499,
+          "normalized_residual": 0.41402233693841534,
+          "resource_excess": 0.0,
+          "total_demand_mass": 1.25,
+          "used_items": [
+            "aluminum_foil",
+            "cotton_shirt"
+          ],
+          "violations": []
+        },
+        "temporary_hose_wrap": {
+          "assignments": [
+            {
+              "cost": 0.29999999999999993,
+              "mass": 0.24984671856858123,
+              "requirement": "heat_resistance",
+              "supplied_by": "aluminum_foil",
+              "warning": null
+            },
+            {
+              "cost": 0.19999999999999998,
+              "mass": 0.24981983939979727,
+              "requirement": "wrap",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.85,
+              "mass": 0.18252941878692522,
+              "requirement": "pressure_resistance",
+              "supplied_by": "duct_tape",
+              "warning": "high_mismatch_cost"
+            },
+            {
+              "cost": 0.4,
+              "mass": 0.24999619848554228,
+              "requirement": "seal_low_pressure",
+              "supplied_by": "duct_tape",
+              "warning": null
+            },
+            {
+              "cost": 0.25,
+              "mass": 0.24999638417925152,
+              "requirement": "create_tension",
+              "supplied_by": "rope",
+              "warning": null
+            }
+          ],
+          "constraint_approved": true,
+          "critical_demand_mass": 0.5,
+          "critical_missing_fraction": 0.0,
+          "critical_missing_mass": 0.0,
+          "demand_excess": 0.0,
+          "eligible": true,
+          "gaps": [],
+          "has_safety_critical_gap": false,
+          "max_reported_coverage_residual": 0.06747058121307478,
+          "normalized_residual": 0.4108940595453975,
+          "resource_excess": 0.0,
+          "total_demand_mass": 1.25,
+          "used_items": [
+            "aluminum_foil",
+            "cotton_shirt",
+            "duct_tape",
+            "rope"
+          ],
+          "violations": []
+        }
+      }
+    },
+    {
+      "domain": "cold_exposure",
+      "eligible": [
+        "duct_tape_only_patch",
+        "improvised_insulation",
+        "temporary_hose_wrap"
+      ],
+      "inventory": "balanced",
+      "matcher": "sinkhorn",
+      "options": {
+        "duct_tape_only_patch": {
+          "assignments": [
+            {
+              "cost": 0.29999999999999993,
+              "mass": 0.24962743931644907,
+              "requirement": "heat_resistance",
+              "supplied_by": "aluminum_foil",
+              "warning": null
+            },
+            {
+              "cost": 0.19999999999999998,
+              "mass": 0.3495240720475362,
+              "requirement": "wrap",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.85,
+              "mass": 0.21720335941108804,
+              "requirement": "pressure_resistance",
+              "supplied_by": "duct_tape",
+              "warning": "high_mismatch_cost"
+            },
+            {
+              "cost": 0.4,
+              "mass": 0.39999740864760785,
+              "requirement": "seal_low_pressure",
+              "supplied_by": "duct_tape",
+              "warning": null
+            }
+          ],
+          "constraint_approved": true,
+          "critical_demand_mass": 0.25,
+          "critical_missing_fraction": 0.0,
+          "critical_missing_mass": 0.0,
+          "demand_excess": 0.0,
+          "eligible": true,
+          "gaps": [],
+          "has_safety_critical_gap": false,
+          "max_reported_coverage_residual": 0.03279664058891196,
+          "normalized_residual": 0.41948373008911577,
+          "resource_excess": 0.0,
+          "total_demand_mass": 1.25,
+          "used_items": [
+            "aluminum_foil",
+            "cotton_shirt",
+            "duct_tape"
+          ],
+          "violations": []
+        },
+        "improvised_insulation": {
+          "assignments": [
+            {
+              "cost": 0.25,
+              "mass": 0.39999999999999714,
+              "requirement": "reflect_heat",
+              "supplied_by": "aluminum_foil",
+              "warning": null
+            },
+            {
+              "cost": 0.5499999999999999,
+              "mass": 0.3999999999892157,
+              "requirement": "insulate",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.19999999999999998,
+              "mass": 0.34230116932853283,
+              "requirement": "wrap",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.5,
+              "mass": 0.05230929753746222,
+              "requirement": "wrap",
+              "supplied_by": "duct_tape",
+              "warning": null
+            }
+          ],
+          "constraint_approved": true,
+          "critical_demand_mass": 0.0,
+          "critical_missing_fraction": 0.0,
+          "critical_missing_mass": 0.0,
+          "demand_excess": 0.0,
+          "eligible": true,
+          "gaps": [
+            {
+              "requirement": "block_airflow",
+              "safety_critical": false,
+              "substitutions": [],
+              "unmet_mass": 0.05000000000000003
+            }
+          ],
+          "has_safety_critical_gap": false,
+          "max_reported_coverage_residual": 0.005389533134004976,
+          "normalized_residual": 0.41429362349146137,
+          "resource_excess": 0.0,
+          "total_demand_mass": 1.25,
+          "used_items": [
+            "aluminum_foil",
+            "cotton_shirt",
+            "duct_tape"
+          ],
+          "violations": []
+        },
+        "temporary_hose_wrap": {
+          "assignments": [
+            {
+              "cost": 0.29999999999999993,
+              "mass": 0.2495407194307725,
+              "requirement": "heat_resistance",
+              "supplied_by": "aluminum_foil",
+              "warning": null
+            },
+            {
+              "cost": 0.19999999999999998,
+              "mass": 0.24960544588809946,
+              "requirement": "wrap",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.85,
+              "mass": 0.2342563689526883,
+              "requirement": "pressure_resistance",
+              "supplied_by": "duct_tape",
+              "warning": "high_mismatch_cost"
+            },
+            {
+              "cost": 0.4,
+              "mass": 0.24999896344263375,
+              "requirement": "seal_low_pressure",
+              "supplied_by": "duct_tape",
+              "warning": null
+            },
+            {
+              "cost": 0.25,
+              "mass": 0.24998743714107519,
+              "requirement": "create_tension",
+              "supplied_by": "rope",
+              "warning": null
+            }
+          ],
+          "constraint_approved": true,
+          "critical_demand_mass": 0.5,
+          "critical_missing_fraction": 0.0,
+          "critical_missing_mass": 0.0,
+          "demand_excess": 0.0,
+          "eligible": true,
+          "gaps": [],
+          "has_safety_critical_gap": false,
+          "max_reported_coverage_residual": 0.01574363104731169,
+          "normalized_residual": 0.40275388500452375,
+          "resource_excess": 0.0,
+          "total_demand_mass": 1.25,
+          "used_items": [
+            "aluminum_foil",
+            "cotton_shirt",
+            "duct_tape",
+            "rope"
+          ],
+          "violations": []
+        }
+      }
+    },
+    {
+      "domain": "cold_exposure",
+      "eligible": [
+        "duct_tape_only_patch",
+        "improvised_insulation",
+        "temporary_hose_wrap"
+      ],
+      "inventory": "tape_rich",
+      "matcher": "sinkhorn",
+      "options": {
+        "duct_tape_only_patch": {
+          "assignments": [
+            {
+              "cost": 0.29999999999999993,
+              "mass": 0.24985310646302328,
+              "requirement": "heat_resistance",
+              "supplied_by": "aluminum_foil",
+              "warning": null
+            },
+            {
+              "cost": 0.19999999999999998,
+              "mass": 0.34773335051289167,
+              "requirement": "wrap",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.85,
+              "mass": 0.24198226628507408,
+              "requirement": "pressure_resistance",
+              "supplied_by": "duct_tape",
+              "warning": "high_mismatch_cost"
+            },
+            {
+              "cost": 0.4,
+              "mass": 0.3999996122225074,
+              "requirement": "seal_low_pressure",
+              "supplied_by": "duct_tape",
+              "warning": null
+            }
+          ],
+          "constraint_approved": true,
+          "critical_demand_mass": 0.25,
+          "critical_missing_fraction": 0.0,
+          "critical_missing_mass": 0.0,
+          "demand_excess": 0.0,
+          "eligible": true,
+          "gaps": [],
+          "has_safety_critical_gap": false,
+          "max_reported_coverage_residual": 0.008017733714925923,
+          "normalized_residual": 0.4158923457104483,
+          "resource_excess": 0.0,
+          "total_demand_mass": 1.25,
+          "used_items": [
+            "aluminum_foil",
+            "cotton_shirt",
+            "duct_tape"
+          ],
+          "violations": []
+        },
+        "improvised_insulation": {
+          "assignments": [
+            {
+              "cost": 0.25,
+              "mass": 0.3999999999999968,
+              "requirement": "reflect_heat",
+              "supplied_by": "aluminum_foil",
+              "warning": null
+            },
+            {
+              "cost": 0.5499999999999999,
+              "mass": 0.3999999998110173,
+              "requirement": "insulate",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.19999999999999998,
+              "mass": 0.102680634010963,
+              "requirement": "wrap",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.5,
+              "mass": 0.2827734573393402,
+              "requirement": "wrap",
+              "supplied_by": "duct_tape",
+              "warning": null
+            }
+          ],
+          "constraint_approved": true,
+          "critical_demand_mass": 0.0,
+          "critical_missing_fraction": 0.0,
+          "critical_missing_mass": 0.0,
+          "demand_excess": 0.0,
+          "eligible": true,
+          "gaps": [
+            {
+              "requirement": "block_airflow",
+              "safety_critical": false,
+              "substitutions": [],
+              "unmet_mass": 0.05000000000000003
+            }
+          ],
+          "has_safety_critical_gap": false,
+          "max_reported_coverage_residual": 0.014545908649696848,
+          "normalized_residual": 0.4725959182079113,
+          "resource_excess": 0.0026806338219802495,
+          "total_demand_mass": 1.25,
+          "used_items": [
+            "aluminum_foil",
+            "cotton_shirt",
+            "duct_tape"
+          ],
+          "violations": []
+        },
+        "temporary_hose_wrap": {
+          "assignments": [
+            {
+              "cost": 0.29999999999999993,
+              "mass": 0.24977024587812735,
+              "requirement": "heat_resistance",
+              "supplied_by": "aluminum_foil",
+              "warning": null
+            },
+            {
+              "cost": 0.19999999999999998,
+              "mass": 0.24872378613842808,
+              "requirement": "wrap",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.85,
+              "mass": 0.24550900497403302,
+              "requirement": "pressure_resistance",
+              "supplied_by": "duct_tape",
+              "warning": "high_mismatch_cost"
+            },
+            {
+              "cost": 0.4,
+              "mass": 0.2499997199603086,
+              "requirement": "seal_low_pressure",
+              "supplied_by": "duct_tape",
+              "warning": null
+            },
+            {
+              "cost": 0.25,
+              "mass": 0.24877573122973587,
+              "requirement": "create_tension",
+              "supplied_by": "rope",
+              "warning": null
+            }
+          ],
+          "constraint_approved": true,
+          "critical_demand_mass": 0.5,
+          "critical_missing_fraction": 0.0,
+          "critical_missing_mass": 0.0,
+          "demand_excess": 0.0,
+          "eligible": true,
+          "gaps": [],
+          "has_safety_critical_gap": false,
+          "max_reported_coverage_residual": 0.004490995025966976,
+          "normalized_residual": 0.401584289428207,
+          "resource_excess": 0.0,
+          "total_demand_mass": 1.25,
+          "used_items": [
+            "aluminum_foil",
+            "cotton_shirt",
+            "duct_tape",
+            "rope"
+          ],
+          "violations": []
+        }
+      }
+    },
+    {
+      "domain": "cold_exposure",
+      "eligible": [
+        "duct_tape_only_patch",
+        "improvised_insulation",
+        "temporary_hose_wrap"
+      ],
+      "inventory": "fiber_rich",
+      "matcher": "sinkhorn",
+      "options": {
+        "duct_tape_only_patch": {
+          "assignments": [
+            {
+              "cost": 0.29999999999999993,
+              "mass": 0.24940178205514663,
+              "requirement": "heat_resistance",
+              "supplied_by": "aluminum_foil",
+              "warning": null
+            },
+            {
+              "cost": 1.05,
+              "mass": 0.0739081420267222,
+              "requirement": "pressure_resistance",
+              "supplied_by": "cotton_shirt",
+              "warning": "high_mismatch_cost"
+            },
+            {
+              "cost": 0.19999999999999998,
+              "mass": 0.3498734717619122,
+              "requirement": "wrap",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.85,
+              "mass": 0.0906752920055965,
+              "requirement": "pressure_resistance",
+              "supplied_by": "duct_tape",
+              "warning": "high_mismatch_cost"
+            },
+            {
+              "cost": 0.4,
+              "mass": 0.39995976821534107,
+              "requirement": "seal_low_pressure",
+              "supplied_by": "duct_tape",
+              "warning": null
+            },
+            {
+              "cost": 1.05,
+              "mass": 0.05692093983709537,
+              "requirement": "pressure_resistance",
+              "supplied_by": "rope",
+              "warning": "high_mismatch_cost"
+            }
+          ],
+          "constraint_approved": true,
+          "critical_demand_mass": 0.25,
+          "critical_missing_fraction": 0.0,
+          "critical_missing_mass": 0.0,
+          "demand_excess": 0.0,
+          "eligible": true,
+          "gaps": [],
+          "has_safety_critical_gap": false,
+          "max_reported_coverage_residual": 0.028495626130585927,
+          "normalized_residual": 0.4397213099199223,
+          "resource_excess": 0.0,
+          "total_demand_mass": 1.25,
+          "used_items": [
+            "aluminum_foil",
+            "cotton_shirt",
+            "duct_tape",
+            "rope"
+          ],
+          "violations": []
+        },
+        "improvised_insulation": {
+          "assignments": [
+            {
+              "cost": 0.25,
+              "mass": 0.39999999999999714,
+              "requirement": "reflect_heat",
+              "supplied_by": "aluminum_foil",
+              "warning": null
+            },
+            {
+              "cost": 0.5499999999999999,
+              "mass": 0.39999999999940705,
+              "requirement": "insulate",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.19999999999999998,
+              "mass": 0.39727194421378104,
+              "requirement": "wrap",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            }
+          ],
+          "constraint_approved": true,
+          "critical_demand_mass": 0.0,
+          "critical_missing_fraction": 0.0,
+          "critical_missing_mass": 0.0,
+          "demand_excess": 0.0,
+          "eligible": true,
+          "gaps": [
+            {
+              "requirement": "block_airflow",
+              "safety_critical": false,
+              "substitutions": [],
+              "unmet_mass": 0.05000000000000003
+            }
+          ],
+          "has_safety_critical_gap": false,
+          "max_reported_coverage_residual": 0.002728055786218986,
+          "normalized_residual": 0.4006835219187427,
+          "resource_excess": 0.0,
+          "total_demand_mass": 1.25,
+          "used_items": [
+            "aluminum_foil",
+            "cotton_shirt"
+          ],
+          "violations": []
+        },
+        "temporary_hose_wrap": {
+          "assignments": [
+            {
+              "cost": 0.29999999999999993,
+              "mass": 0.24931530004858918,
+              "requirement": "heat_resistance",
+              "supplied_by": "aluminum_foil",
+              "warning": null
+            },
+            {
+              "cost": 0.19999999999999998,
+              "mass": 0.2499047774007892,
+              "requirement": "wrap",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.85,
+              "mass": 0.18769198803792037,
+              "requirement": "pressure_resistance",
+              "supplied_by": "duct_tape",
+              "warning": "high_mismatch_cost"
+            },
+            {
+              "cost": 0.4,
+              "mass": 0.2499938573800684,
+              "requirement": "seal_low_pressure",
+              "supplied_by": "duct_tape",
+              "warning": null
+            },
+            {
+              "cost": 0.25,
+              "mass": 0.24999660873536747,
+              "requirement": "create_tension",
+              "supplied_by": "rope",
+              "warning": null
+            }
+          ],
+          "constraint_approved": true,
+          "critical_demand_mass": 0.5,
+          "critical_missing_fraction": 0.0,
+          "critical_missing_mass": 0.0,
+          "demand_excess": 0.0,
+          "eligible": true,
+          "gaps": [],
+          "has_safety_critical_gap": false,
+          "max_reported_coverage_residual": 0.062308011962079635,
+          "normalized_residual": 0.41019262753159574,
+          "resource_excess": 0.0,
+          "total_demand_mass": 1.25,
+          "used_items": [
+            "aluminum_foil",
+            "cotton_shirt",
+            "duct_tape",
+            "rope"
+          ],
+          "violations": []
+        }
+      }
+    },
+    {
+      "domain": "cold_exposure",
+      "eligible": [
+        "duct_tape_only_patch",
+        "improvised_insulation",
+        "temporary_hose_wrap"
+      ],
+      "inventory": "foil_rich",
+      "matcher": "sinkhorn",
+      "options": {
+        "duct_tape_only_patch": {
+          "assignments": [
+            {
+              "cost": 0.29999999999999993,
+              "mass": 0.24987574373583954,
+              "requirement": "heat_resistance",
+              "supplied_by": "aluminum_foil",
+              "warning": null
+            },
+            {
+              "cost": 1.05,
+              "mass": 0.07326960896790846,
+              "requirement": "pressure_resistance",
+              "supplied_by": "aluminum_foil",
+              "warning": "high_mismatch_cost"
+            },
+            {
+              "cost": 0.19999999999999998,
+              "mass": 0.3497361871482809,
+              "requirement": "wrap",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.85,
+              "mass": 0.08882545234483155,
+              "requirement": "pressure_resistance",
+              "supplied_by": "duct_tape",
+              "warning": "high_mismatch_cost"
+            },
+            {
+              "cost": 0.4,
+              "mass": 0.399978295583312,
+              "requirement": "seal_low_pressure",
+              "supplied_by": "duct_tape",
+              "warning": null
+            }
+          ],
+          "constraint_approved": true,
+          "critical_demand_mass": 0.25,
+          "critical_missing_fraction": 0.0,
+          "critical_missing_mass": 0.0,
+          "demand_excess": 0.0,
+          "eligible": true,
+          "gaps": [],
+          "has_safety_critical_gap": false,
+          "max_reported_coverage_residual": 0.08790493868725999,
+          "normalized_residual": 0.4399192238567776,
+          "resource_excess": 0.0,
+          "total_demand_mass": 1.25,
+          "used_items": [
+            "aluminum_foil",
+            "cotton_shirt",
+            "duct_tape"
+          ],
+          "violations": []
+        },
+        "improvised_insulation": {
+          "assignments": [
+            {
+              "cost": 0.25,
+              "mass": 0.39999999999999963,
+              "requirement": "reflect_heat",
+              "supplied_by": "aluminum_foil",
+              "warning": null
+            },
+            {
+              "cost": 0.5499999999999999,
+              "mass": 0.39999999998583996,
+              "requirement": "insulate",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.19999999999999998,
+              "mass": 0.34525679908212503,
+              "requirement": "wrap",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            }
+          ],
+          "constraint_approved": true,
+          "critical_demand_mass": 0.0,
+          "critical_missing_fraction": 0.0,
+          "critical_missing_mass": 0.0,
+          "demand_excess": 0.0,
+          "eligible": true,
+          "gaps": [
+            {
+              "requirement": "block_airflow",
+              "safety_critical": false,
+              "substitutions": [],
+              "unmet_mass": 0.05000000000000003
+            }
+          ],
+          "has_safety_critical_gap": false,
+          "max_reported_coverage_residual": 0.05474320091787499,
+          "normalized_residual": 0.41402233693841534,
+          "resource_excess": 0.0,
+          "total_demand_mass": 1.25,
+          "used_items": [
+            "aluminum_foil",
+            "cotton_shirt"
+          ],
+          "violations": []
+        },
+        "temporary_hose_wrap": {
+          "assignments": [
+            {
+              "cost": 0.29999999999999993,
+              "mass": 0.24984671856858123,
+              "requirement": "heat_resistance",
+              "supplied_by": "aluminum_foil",
+              "warning": null
+            },
+            {
+              "cost": 0.19999999999999998,
+              "mass": 0.24981983939979727,
+              "requirement": "wrap",
+              "supplied_by": "cotton_shirt",
+              "warning": null
+            },
+            {
+              "cost": 0.85,
+              "mass": 0.18252941878692522,
+              "requirement": "pressure_resistance",
+              "supplied_by": "duct_tape",
+              "warning": "high_mismatch_cost"
+            },
+            {
+              "cost": 0.4,
+              "mass": 0.24999619848554228,
+              "requirement": "seal_low_pressure",
+              "supplied_by": "duct_tape",
+              "warning": null
+            },
+            {
+              "cost": 0.25,
+              "mass": 0.24999638417925152,
+              "requirement": "create_tension",
+              "supplied_by": "rope",
+              "warning": null
+            }
+          ],
+          "constraint_approved": true,
+          "critical_demand_mass": 0.5,
+          "critical_missing_fraction": 0.0,
+          "critical_missing_mass": 0.0,
+          "demand_excess": 0.0,
+          "eligible": true,
+          "gaps": [],
+          "has_safety_critical_gap": false,
+          "max_reported_coverage_residual": 0.06747058121307478,
+          "normalized_residual": 0.4108940595453975,
+          "resource_excess": 0.0,
+          "total_demand_mass": 1.25,
+          "used_items": [
+            "aluminum_foil",
+            "cotton_shirt",
+            "duct_tape",
+            "rope"
+          ],
+          "violations": []
+        }
+      }
+    }
+  ],
+  "elapsed_seconds": 0.026429708988871425,
+  "fixture": "/Users/patrickiben/Desktop/macgyver-bot/manuscript/full_system_2026-11-03/fixture",
+  "runtime": "/Users/patrickiben/Desktop/macgyver-bot/manuscript/full_system_2026-11-03/source_snapshot/runtime",
+  "source_sha256": {
+    "macgyver/matcher.py": "97413370f5bcaaaa7dcc463223f5ed0bcecb038a431495b054765fb36b9d67d6",
+    "macgyver/pipeline.py": "60f897a6ee3e06006ba29c6d464be20c45a030cc6ca1bdc17c44b19a4e04e87b",
+    "macgyver/transport_core.py": "37863602c5021ebd4206f42e81fc7d0b887748fae3bbbcb42fefaff28e8f82aa"
+  }
+}

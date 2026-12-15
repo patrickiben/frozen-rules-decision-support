@@ -1,0 +1,8 @@
+{
+  "input_dim": 64,
+  "hidden_dim": 32,
+  "retention_alpha": 0.999,
+  "learning_rate_eta": 0.003,
+  "feature_encoding": "tokens",
+  "centered_read": true
+}

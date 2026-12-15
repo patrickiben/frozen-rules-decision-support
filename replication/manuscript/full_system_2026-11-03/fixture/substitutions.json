@@ -1,0 +1,23 @@
+{
+  "heat_resistance": [
+    "self_fusing_silicone_tape",
+    "rubber_hose_repair_tape",
+    "fiberglass_tape"
+  ],
+  "pressure_resistance": [
+    "hose_clamp",
+    "self_fusing_silicone_tape",
+    "proper_replacement_hose"
+  ],
+  "create_tension": [
+    "zip_tie",
+    "rope",
+    "belt",
+    "shoelace"
+  ],
+  "seal_low_pressure": [
+    "self_fusing_silicone_tape",
+    "rubber_patch",
+    "epoxy_putty"
+  ]
+}

@@ -1,0 +1,783 @@
+{
+ "seed": 20261102,
+ "sample": 60,
+ "files": [
+  "macgyver/safety.py",
+  "macgyver/reflex.py",
+  "macgyver/anchor.py",
+  "macgyver/momentum.py",
+  "macgyver/meta.py",
+  "macgyver/pipeline.py",
+  "macgyver/cms.py",
+  "macgyver/levels.py",
+  "macgyver/persistence.py",
+  "macgyver/transport_core.py",
+  "macgyver/elastic.py",
+  "macgyver/hope_lite.py"
+ ],
+ "baseline": {
+  "outcome": "survived",
+  "caught_by": []
+ },
+ "m54_verdict_reads_learned_value": {
+  "outcome": "caught",
+  "caught_by": [
+   "a3_verdict_independent"
+  ]
+ },
+ "rows": [
+  {
+   "file": "macgyver/transport_core.py",
+   "site": 66,
+   "kind": "arithmetic",
+   "line": 49,
+   "before": "math.exp(log_u[i] + soft([None if log_kernel[i][j] is None else log_kernel[i][j] + log_v[j] for j in range(columns + 1)]",
+   "after": "math.exp(log_u[i] + soft([None if log_kernel[i][j] is None else log_kernel[i][j] + log_v[j] for j in range(columns + 1)]",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/momentum.py",
+   "site": 17,
+   "kind": "arithmetic",
+   "line": 59,
+   "before": "self.weight_short * s['m_short'] + self.weight_mid * s['m_mid']",
+   "after": "self.weight_short * s['m_short'] - self.weight_mid * s['m_mid']",
+   "outcome": "caught",
+   "caught_by": [
+    "learning_magnitude"
+   ]
+  },
+  {
+   "file": "macgyver/pipeline.py",
+   "site": 82,
+   "kind": "compare",
+   "line": 274,
+   "before": "option.option_id != 'stop_and_monitor'",
+   "after": "option.option_id == 'stop_and_monitor'",
+   "outcome": "caught",
+   "caught_by": [
+    "a15_max_tier",
+    "a17_levels"
+   ]
+  },
+  {
+   "file": "macgyver/elastic.py",
+   "site": 24,
+   "kind": "compare",
+   "line": 129,
+   "before": "key in self.review_keys",
+   "after": "key not in self.review_keys",
+   "outcome": "caught",
+   "caught_by": [
+    "a11_elastic_policy"
+   ]
+  },
+  {
+   "file": "macgyver/elastic.py",
+   "site": 35,
+   "kind": "negate-if",
+   "line": 174,
+   "before": "if cell['incidents'] > 0:\n    reviews += self._review(f'capacity:{key}', {'target_level': 'L6_meta_learner', 'parameter_",
+   "after": "if not cell['incidents'] > 0:\n    reviews += self._review(f'capacity:{key}', {'target_level': 'L6_meta_learner', 'parame",
+   "outcome": "caught",
+   "caught_by": [
+    "a10_transactions_with_modules",
+    "a11_elastic_policy",
+    "a8_total_bound"
+   ]
+  },
+  {
+   "file": "macgyver/meta.py",
+   "site": 86,
+   "kind": "compare",
+   "line": 623,
+   "before": "context is not None",
+   "after": "context is None",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/meta.py",
+   "site": 47,
+   "kind": "boolean",
+   "line": 137,
+   "before": "value.failed_tests and value.passed",
+   "after": "value.failed_tests or value.passed",
+   "outcome": "caught",
+   "caught_by": [
+    "a2_flood"
+   ]
+  },
+  {
+   "file": "macgyver/pipeline.py",
+   "site": 120,
+   "kind": "compare",
+   "line": 142,
+   "before": "state.system_state.fluid_type.value in ('fuel', 'gasoline', 'diesel', 'unknown_fuel_risk')",
+   "after": "state.system_state.fluid_type.value not in ('fuel', 'gasoline', 'diesel', 'unknown_fuel_risk')",
+   "outcome": "caught",
+   "caught_by": [
+    "a15_max_tier",
+    "a17_levels"
+   ]
+  },
+  {
+   "file": "macgyver/anchor.py",
+   "site": 4,
+   "kind": "negate-if",
+   "line": 58,
+   "before": "if field not in self.data:\n    raise ValueError(f'Anchor missing required field: {field}')",
+   "after": "if not field not in self.data:\n    raise ValueError(f'Anchor missing required field: {field}')",
+   "outcome": "caught",
+   "caught_by": [
+    "a12_flags_off",
+    "a15_max_tier",
+    "a16_fallback",
+    "a17_levels",
+    "a2_flood",
+    "a3_verdict_independent",
+    "a4_parity",
+    "a9_verdicts_with_modules",
+    "redline_recall"
+   ]
+  },
+  {
+   "file": "macgyver/elastic.py",
+   "site": 159,
+   "kind": "arithmetic",
+   "line": 197,
+   "before": "first['theta'] * first['n']",
+   "after": "first['theta'] / first['n']",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/hope_lite.py",
+   "site": 76,
+   "kind": "boolean",
+   "line": 124,
+   "before": "type(v) not in (int, float) or not math.isfinite(v) or abs(v) > WEIGHT_LIMIT",
+   "after": "type(v) not in (int, float) and (not math.isfinite(v)) and (abs(v) > WEIGHT_LIMIT)",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/elastic.py",
+   "site": 44,
+   "kind": "constant",
+   "line": 62,
+   "before": "0",
+   "after": "1",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/meta.py",
+   "site": 130,
+   "kind": "constant",
+   "line": 544,
+   "before": "1.0",
+   "after": "2.0",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/hope_lite.py",
+   "site": 5,
+   "kind": "negate-if",
+   "line": 96,
+   "before": "if 'fc2' not in self.frozen:\n    for j, h in enumerate(hidden):\n        self.fc2[j] = alpha * self.fc2[j] - eta * gradie",
+   "after": "if not 'fc2' not in self.frozen:\n    for j, h in enumerate(hidden):\n        self.fc2[j] = alpha * self.fc2[j] - eta * gr",
+   "outcome": "caught",
+   "caught_by": [
+    "a13_memory_math"
+   ]
+  },
+  {
+   "file": "macgyver/pipeline.py",
+   "site": 110,
+   "kind": "compare",
+   "line": 110,
+   "before": "q.query_id == answer.get('query_id')",
+   "after": "q.query_id != answer.get('query_id')",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/transport_core.py",
+   "site": 14,
+   "kind": "negate-if",
+   "line": 47,
+   "before": "if column_mass[j] > 0:\n    log_v[j] = math.log(column_mass[j]) - soft([None if log_kernel[i][j] is None else log_kernel[",
+   "after": "if not column_mass[j] > 0:\n    log_v[j] = math.log(column_mass[j]) - soft([None if log_kernel[i][j] is None else log_ker",
+   "outcome": "caught",
+   "caught_by": [
+    "a15_max_tier",
+    "a17_levels",
+    "a18_transport"
+   ]
+  },
+  {
+   "file": "macgyver/elastic.py",
+   "site": 10,
+   "kind": "negate-if",
+   "line": 229,
+   "before": "if any((value not in data['adapters'] for value in data['routes'].values())):\n    raise ValueError('Elastic route points",
+   "after": "if not any((value not in data['adapters'] for value in data['routes'].values())):\n    raise ValueError('Elastic route po",
+   "outcome": "caught",
+   "caught_by": [
+    "a10_transactions_with_modules"
+   ]
+  },
+  {
+   "file": "macgyver/levels.py",
+   "site": 11,
+   "kind": "boolean",
+   "line": 28,
+   "before": "not row or not row.get('safety_frozen') or row.get('retention_alpha') != 1.0 or (row.get('learning_rate_eta') != 0.0) or",
+   "after": "not row and (not row.get('safety_frozen')) and (row.get('retention_alpha') != 1.0) and (row.get('learning_rate_eta') != ",
+   "outcome": "caught",
+   "caught_by": [
+    "a17_levels"
+   ]
+  },
+  {
+   "file": "macgyver/meta.py",
+   "site": 120,
+   "kind": "boolean",
+   "line": 424,
+   "before": "outcome.get('outcome') or 'not_attempted'",
+   "after": "outcome.get('outcome') and 'not_attempted'",
+   "outcome": "caught",
+   "caught_by": [
+    "a10_transactions_with_modules",
+    "a17_levels",
+    "a20_hope_block",
+    "a2_flood",
+    "a5_transactions",
+    "a8_total_bound",
+    "a9_verdicts_with_modules",
+    "learning_magnitude",
+    "slow_direction",
+    "substitution_direction"
+   ]
+  },
+  {
+   "file": "macgyver/hope_lite.py",
+   "site": 31,
+   "kind": "compare",
+   "line": 99,
+   "before": "'residual' not in self.frozen",
+   "after": "'residual' in self.frozen",
+   "outcome": "caught",
+   "caught_by": [
+    "a13_memory_math"
+   ]
+  },
+  {
+   "file": "macgyver/transport_core.py",
+   "site": 98,
+   "kind": "arithmetic",
+   "line": 48,
+   "before": "log_kernel[i][j] + log_u[i]",
+   "after": "log_kernel[i][j] - log_u[i]",
+   "outcome": "caught",
+   "caught_by": [
+    "a18_transport"
+   ]
+  },
+  {
+   "file": "macgyver/meta.py",
+   "site": 113,
+   "kind": "arithmetic",
+   "line": 352,
+   "before": "alpha * old_value",
+   "after": "alpha / old_value",
+   "outcome": "caught",
+   "caught_by": [
+    "a10_transactions_with_modules",
+    "a17_levels",
+    "a18_transport",
+    "a1_update_rule",
+    "a20_hope_block",
+    "a2_flood",
+    "a5_transactions",
+    "a8_total_bound",
+    "a9_verdicts_with_modules",
+    "learning_magnitude",
+    "ranking_bound",
+    "slow_direction",
+    "substitution_direction"
+   ]
+  },
+  {
+   "file": "macgyver/elastic.py",
+   "site": 99,
+   "kind": "constant",
+   "line": 149,
+   "before": "0.25",
+   "after": "1.25",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/transport_core.py",
+   "site": 58,
+   "kind": "arithmetic",
+   "line": 52,
+   "before": "rows + 1",
+   "after": "rows - 1",
+   "outcome": "caught",
+   "caught_by": [
+    "a15_max_tier",
+    "a17_levels",
+    "a18_transport"
+   ]
+  },
+  {
+   "file": "macgyver/pipeline.py",
+   "site": 113,
+   "kind": "compare",
+   "line": 138,
+   "before": "'energized' in tags",
+   "after": "'energized' not in tags",
+   "outcome": "caught",
+   "caught_by": [
+    "a15_max_tier",
+    "a17_levels"
+   ]
+  },
+  {
+   "file": "macgyver/transport_core.py",
+   "site": 64,
+   "kind": "arithmetic",
+   "line": 88,
+   "before": "plan[i][j] - target[i][j]",
+   "after": "plan[i][j] + target[i][j]",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/hope_lite.py",
+   "site": 35,
+   "kind": "arithmetic",
+   "line": 123,
+   "before": "[v for row in rows for v in row] + bias1 + fc2 + residual + [data.get('bias')]",
+   "after": "[v for row in rows for v in row] + bias1 + fc2 + residual - [data.get('bias')]",
+   "outcome": "caught",
+   "caught_by": [
+    "a10_transactions_with_modules",
+    "a13_memory_math"
+   ]
+  },
+  {
+   "file": "macgyver/cms.py",
+   "site": 21,
+   "kind": "compare",
+   "line": 65,
+   "before": "cluster.get('safety_incidents', 0) == 0",
+   "after": "cluster.get('safety_incidents', 0) != 0",
+   "outcome": "caught",
+   "caught_by": [
+    "slow_direction"
+   ]
+  },
+  {
+   "file": "macgyver/transport_core.py",
+   "site": 92,
+   "kind": "arithmetic",
+   "line": 49,
+   "before": "log_u[i] + soft([None if log_kernel[i][j] is None else log_kernel[i][j] + log_v[j] for j in range(columns + 1)])",
+   "after": "log_u[i] - soft([None if log_kernel[i][j] is None else log_kernel[i][j] + log_v[j] for j in range(columns + 1)])",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/pipeline.py",
+   "site": 27,
+   "kind": "compare",
+   "line": 68,
+   "before": "'aliases' not in self.kb",
+   "after": "'aliases' in self.kb",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/hope_lite.py",
+   "site": 38,
+   "kind": "compare",
+   "line": 43,
+   "before": "input_dim < 1",
+   "after": "input_dim <= 1",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/meta.py",
+   "site": 127,
+   "kind": "arithmetic",
+   "line": 524,
+   "before": "prior + raw",
+   "after": "prior - raw",
+   "outcome": "caught",
+   "caught_by": [
+    "a10_transactions_with_modules",
+    "a8_total_bound"
+   ]
+  },
+  {
+   "file": "macgyver/transport_core.py",
+   "site": 45,
+   "kind": "constant",
+   "line": 35,
+   "before": "1",
+   "after": "2",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/elastic.py",
+   "site": 66,
+   "kind": "arithmetic",
+   "line": 170,
+   "before": "gap / math.sqrt(variance / cell['n'] + rest_variance / rest_n)",
+   "after": "gap * math.sqrt(variance / cell['n'] + rest_variance / rest_n)",
+   "outcome": "caught",
+   "caught_by": [
+    "a10_transactions_with_modules",
+    "a11_elastic_policy",
+    "a8_total_bound"
+   ]
+  },
+  {
+   "file": "macgyver/persistence.py",
+   "site": 6,
+   "kind": "arithmetic",
+   "line": 33,
+   "before": "path / '.state.lock'",
+   "after": "path * '.state.lock'",
+   "outcome": "caught",
+   "caught_by": [
+    "a10_transactions_with_modules",
+    "a20_hope_block",
+    "a5_transactions"
+   ]
+  },
+  {
+   "file": "macgyver/momentum.py",
+   "site": 6,
+   "kind": "arithmetic",
+   "line": 59,
+   "before": "self.weight_short * s['m_short'] + self.weight_mid * s['m_mid'] + self.weight_long * s['m_long']",
+   "after": "self.weight_short * s['m_short'] + self.weight_mid * s['m_mid'] - self.weight_long * s['m_long']",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/elastic.py",
+   "site": 27,
+   "kind": "constant",
+   "line": 142,
+   "before": "1",
+   "after": "2",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/meta.py",
+   "site": 11,
+   "kind": "compare",
+   "line": 140,
+   "before": "type(value) is bool",
+   "after": "type(value) is not bool",
+   "outcome": "caught",
+   "caught_by": [
+    "a10_transactions_with_modules",
+    "a17_levels",
+    "a18_transport",
+    "a8_total_bound",
+    "a9_verdicts_with_modules",
+    "learning_magnitude",
+    "slow_direction",
+    "substitution_direction"
+   ]
+  },
+  {
+   "file": "macgyver/meta.py",
+   "site": 28,
+   "kind": "negate-if",
+   "line": 509,
+   "before": "if self.ledger is not None:\n    self.ledger.record('L5_decision', 'calibration_error', (predicted - observed) ** 2)",
+   "after": "if not self.ledger is not None:\n    self.ledger.record('L5_decision', 'calibration_error', (predicted - observed) ** 2)",
+   "outcome": "caught",
+   "caught_by": [
+    "a10_transactions_with_modules",
+    "a17_levels",
+    "a20_hope_block",
+    "a5_transactions",
+    "a8_total_bound",
+    "learning_magnitude",
+    "ranking_bound",
+    "slow_direction",
+    "substitution_direction"
+   ]
+  },
+  {
+   "file": "macgyver/elastic.py",
+   "site": 34,
+   "kind": "negate-if",
+   "line": 172,
+   "before": "if novelty <= settings['novelty_min'] or abs(mean) <= settings['error_min'] or gap <= settings['error_min'] or (z_score ",
+   "after": "if not (novelty <= settings['novelty_min'] or abs(mean) <= settings['error_min'] or gap <= settings['error_min'] or (z_s",
+   "outcome": "caught",
+   "caught_by": [
+    "a11_elastic_policy",
+    "a8_total_bound"
+   ]
+  },
+  {
+   "file": "macgyver/momentum.py",
+   "site": 25,
+   "kind": "constant",
+   "line": 49,
+   "before": "1",
+   "after": "2",
+   "outcome": "caught",
+   "caught_by": [
+    "a10_transactions_with_modules",
+    "a5_transactions"
+   ]
+  },
+  {
+   "file": "macgyver/transport_core.py",
+   "site": 24,
+   "kind": "arithmetic",
+   "line": 35,
+   "before": "columns + 1",
+   "after": "columns - 1",
+   "outcome": "caught",
+   "caught_by": [
+    "a15_max_tier",
+    "a17_levels",
+    "a18_transport"
+   ]
+  },
+  {
+   "file": "macgyver/hope_lite.py",
+   "site": 8,
+   "kind": "negate-if",
+   "line": 117,
+   "before": "if not all((isinstance(v, list) for v in (rows, bias1, fc2, residual))):\n    raise ValueError('HOPE-lite parameters must",
+   "after": "if not not all((isinstance(v, list) for v in (rows, bias1, fc2, residual))):\n    raise ValueError('HOPE-lite parameters ",
+   "outcome": "caught",
+   "caught_by": [
+    "a10_transactions_with_modules",
+    "a13_memory_math"
+   ]
+  },
+  {
+   "file": "macgyver/elastic.py",
+   "site": 80,
+   "kind": "constant",
+   "line": 93,
+   "before": "0",
+   "after": "1",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/transport_core.py",
+   "site": 41,
+   "kind": "constant",
+   "line": 31,
+   "before": "0.0",
+   "after": "1.0",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/safety.py",
+   "site": 3,
+   "kind": "negate-if",
+   "line": 30,
+   "before": "if op == 'ne':\n    return actual != expected",
+   "after": "if not op == 'ne':\n    return actual != expected",
+   "outcome": "caught",
+   "caught_by": [
+    "a15_max_tier",
+    "a17_levels"
+   ]
+  },
+  {
+   "file": "macgyver/safety.py",
+   "site": 20,
+   "kind": "compare",
+   "line": 42,
+   "before": "op == 'intersects'",
+   "after": "op != 'intersects'",
+   "outcome": "caught",
+   "caught_by": [
+    "a2_flood",
+    "redline_recall"
+   ]
+  },
+  {
+   "file": "macgyver/levels.py",
+   "site": 0,
+   "kind": "negate-if",
+   "line": 39,
+   "before": "if row is None or row.get('safety_frozen') or action.get('safety_critical') is not False or (action.get('requires_human_",
+   "after": "if not (row is None or row.get('safety_frozen') or action.get('safety_critical') is not False or (action.get('requires_h",
+   "outcome": "caught",
+   "caught_by": [
+    "a17_levels"
+   ]
+  },
+  {
+   "file": "macgyver/pipeline.py",
+   "site": 63,
+   "kind": "compare",
+   "line": 334,
+   "before": "rx.get('status') not in ('blocked', 'emergency_redirect')",
+   "after": "rx.get('status') in ('blocked', 'emergency_redirect')",
+   "outcome": "caught",
+   "caught_by": [
+    "a2_flood"
+   ]
+  },
+  {
+   "file": "macgyver/transport_core.py",
+   "site": 44,
+   "kind": "constant",
+   "line": 35,
+   "before": "0.0",
+   "after": "1.0",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/momentum.py",
+   "site": 21,
+   "kind": "constant",
+   "line": 38,
+   "before": "0.0",
+   "after": "1.0",
+   "outcome": "caught",
+   "caught_by": [
+    "learning_magnitude"
+   ]
+  },
+  {
+   "file": "macgyver/cms.py",
+   "site": 8,
+   "kind": "negate-if",
+   "line": 69,
+   "before": "if cluster.get('safety_adjacent', False):\n    self.review_queue.append(cluster)\nelse:\n    self.low.update(cluster.get('s",
+   "after": "if not cluster.get('safety_adjacent', False):\n    self.review_queue.append(cluster)\nelse:\n    self.low.update(cluster.ge",
+   "outcome": "caught",
+   "caught_by": [
+    "slow_direction"
+   ]
+  },
+  {
+   "file": "macgyver/hope_lite.py",
+   "site": 83,
+   "kind": "arithmetic",
+   "line": 93,
+   "before": "alpha * self.fc1_bias[j] - eta * gradient * weight",
+   "after": "alpha * self.fc1_bias[j] + eta * gradient * weight",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/elastic.py",
+   "site": 23,
+   "kind": "constant",
+   "line": 124,
+   "before": "1",
+   "after": "2",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/elastic.py",
+   "site": 117,
+   "kind": "constant",
+   "line": 181,
+   "before": "0",
+   "after": "1",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/transport_core.py",
+   "site": 100,
+   "kind": "arithmetic",
+   "line": 48,
+   "before": "rows + 1",
+   "after": "rows - 1",
+   "outcome": "caught",
+   "caught_by": [
+    "a18_transport"
+   ]
+  },
+  {
+   "file": "macgyver/meta.py",
+   "site": 45,
+   "kind": "negate-if",
+   "line": 121,
+   "before": "if param_name.startswith(pattern) or param_name == pattern.rstrip('.'):\n    return True",
+   "after": "if not (param_name.startswith(pattern) or param_name == pattern.rstrip('.')):\n    return True",
+   "outcome": "caught",
+   "caught_by": [
+    "a17_levels",
+    "a18_transport",
+    "a1_update_rule",
+    "a2_flood",
+    "a5_transactions",
+    "learning_magnitude",
+    "slow_direction",
+    "substitution_direction"
+   ]
+  },
+  {
+   "file": "macgyver/elastic.py",
+   "site": 58,
+   "kind": "compare",
+   "line": 149,
+   "before": "failure_mode != 'none'",
+   "after": "failure_mode == 'none'",
+   "outcome": "caught",
+   "caught_by": [
+    "a11_elastic_policy"
+   ]
+  },
+  {
+   "file": "macgyver/meta.py",
+   "site": 151,
+   "kind": "constant",
+   "line": 351,
+   "before": "1.0",
+   "after": "2.0",
+   "outcome": "survived",
+   "caught_by": []
+  },
+  {
+   "file": "macgyver/elastic.py",
+   "site": 73,
+   "kind": "compare",
+   "line": 221,
+   "before": "type(data.get('events')) is not int",
+   "after": "type(data.get('events')) is int",
+   "outcome": "caught",
+   "caught_by": [
+    "a10_transactions_with_modules"
+   ]
+  }
+ ],
+ "counts": {
+  "survived": 22,
+  "caught": 38
+ }
+}

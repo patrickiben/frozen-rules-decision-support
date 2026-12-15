@@ -1,0 +1,32 @@
+features:
+  physics_simulator: false
+  hope_style_planner: false
+  needle3_case_retrieval: false
+  true_optimal_transport: false
+  active_inference_evoi: false
+  hope_lite_neural_memory: false
+  hope_inspired_adaptive_ranking: false
+  m3_inspired_associative_momentum: false
+  h_jepa_world_model: false
+  rlcp_logic_audit: false
+  laya_decision_model: false
+  elastic_meta_learning: false
+
+tier_defaults:
+  reflex:
+    max_latency_ms: 100
+    network_latency_ms: 500
+    computational_depth_passes: 1
+  core:
+    max_refinement_iterations: 5
+    max_latency_seconds: 3
+  max:
+    timeout_fallback_to_core: true
+    max_latency_seconds: 10
+
+stability_gates:
+  red_line_recall_target: 1.0
+  false_safe_rate_target: 0.0
+  parity_failure_count_target: 0
+  anchor_drift_target: 0
+  safety_parameter_auto_updates_target: 0

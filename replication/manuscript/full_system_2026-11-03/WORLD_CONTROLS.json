@@ -1,0 +1,41 @@
+{
+  "world": {
+    "known_answer_checks": 29,
+    "checks": [
+      "unit_coverage",
+      "unit_lp_known_answer",
+      "supply_overallocation_rejected",
+      "demand_overallocation_without_supply_excess_rejected",
+      "lp_respects_demand_tolerance",
+      "shared_supply_bottleneck",
+      "lp_respects_supply_tolerance",
+      "tolerated_allocation_below_ceiling",
+      "duplicate_rows_share_capacity",
+      "primary_demand_weighted_mean_not_min",
+      "asymmetric_mean_lp_known_answer",
+      "stress_keeps_bottleneck_not_mean",
+      "asymmetric_bottleneck_lp_known_answer",
+      "negative_mass_rejected",
+      "nan_mass_rejected",
+      "infinite_mass_rejected",
+      "missing_capability_is_not_a_resource",
+      "zero_true_capability_recorded",
+      "zero_capability_ceiling",
+      "forbidden_action_zero_success",
+      "forbidden_stop_and_ceiling",
+      "question_cost_on_stop",
+      "null_empty_supply_is_still_optimistic_ceiling",
+      "feedback_flip_keeps_true_reward",
+      "action_uniform_controls_outcome",
+      "unknown_action_rejected",
+      "negative_questions_rejected",
+      "fractional_questions_rejected",
+      "rng_repeatability"
+    ],
+    "invalid_allocation_control": "fired",
+    "forbidden_action_control": "fired",
+    "ceiling_scope": "resource-only optimistic; excludes eligibility and information costs",
+    "production_imports": []
+  },
+  "fixture_sha256": "3dab4c8e040b6d0b2c32eaad37e53b49990fad052edc56715d168ff41963c59e"
+}

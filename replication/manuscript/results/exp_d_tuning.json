@@ -1,0 +1,165 @@
+{
+ "seeds": "500000 to 500009",
+ "hope_lite": {
+  "grid": [
+   {
+    "learning_rate_eta": 0.003,
+    "retention_alpha": 0.999
+   },
+   {
+    "learning_rate_eta": 0.003,
+    "retention_alpha": 0.9999
+   },
+   {
+    "learning_rate_eta": 0.01,
+    "retention_alpha": 0.999
+   },
+   {
+    "learning_rate_eta": 0.01,
+    "retention_alpha": 0.9999
+   },
+   {
+    "learning_rate_eta": 0.03,
+    "retention_alpha": 0.999
+   },
+   {
+    "learning_rate_eta": 0.03,
+    "retention_alpha": 0.9999
+   }
+  ],
+  "regret_all": [
+   0.10476489069599247,
+   0.10576772605742027,
+   0.12424069118774993,
+   0.12341179883776873,
+   0.16916294193521383,
+   0.16885384633678927
+  ],
+  "chosen": {
+   "learning_rate_eta": 0.003,
+   "retention_alpha": 0.999
+  }
+ },
+ "linear_memory": {
+  "grid": [
+   {
+    "learning_rate_eta": 0.003,
+    "retention_alpha": 0.999
+   },
+   {
+    "learning_rate_eta": 0.003,
+    "retention_alpha": 0.9999
+   },
+   {
+    "learning_rate_eta": 0.01,
+    "retention_alpha": 0.999
+   },
+   {
+    "learning_rate_eta": 0.01,
+    "retention_alpha": 0.9999
+   },
+   {
+    "learning_rate_eta": 0.03,
+    "retention_alpha": 0.999
+   },
+   {
+    "learning_rate_eta": 0.03,
+    "retention_alpha": 0.9999
+   }
+  ],
+  "regret_all": [
+   0.10324863352444343,
+   0.10544476325128681,
+   0.12587110216157835,
+   0.1225555944822768,
+   0.17096996543425472,
+   0.16824502711094289
+  ],
+  "chosen": {
+   "learning_rate_eta": 0.003,
+   "retention_alpha": 0.999
+  }
+ },
+ "elastic": {
+  "grid": [
+   {
+    "adapter_rate": 0.003,
+    "z_min": 3.0
+   },
+   {
+    "adapter_rate": 0.003,
+    "z_min": 4.0
+   },
+   {
+    "adapter_rate": 0.01,
+    "z_min": 3.0
+   },
+   {
+    "adapter_rate": 0.01,
+    "z_min": 4.0
+   },
+   {
+    "adapter_rate": 0.03,
+    "z_min": 3.0
+   },
+   {
+    "adapter_rate": 0.03,
+    "z_min": 4.0
+   }
+  ],
+  "regret_all": [
+   0.09213583333333333,
+   0.09350833333333333,
+   0.08772666666666666,
+   0.08943583333333334,
+   0.08543583333333332,
+   0.08812166666666665
+  ],
+  "opened_in_D1": [
+   0.1,
+   0.0,
+   0.1,
+   0.0,
+   0.1,
+   0.0
+  ],
+  "chosen": {
+   "adapter_rate": 0.03,
+   "z_min": 3.0
+  }
+ },
+ "global_average": {
+  "grid": [
+   0.001,
+   0.003,
+   0.01,
+   0.03,
+   0.1
+  ],
+  "regret_all": [
+   0.11143182172000762,
+   0.09645436405957454,
+   0.10953688039843762,
+   0.1539045693742342,
+   0.18915901349822614
+  ],
+  "chosen": 0.003
+ },
+ "keyed_average": {
+  "grid": [
+   0.001,
+   0.003,
+   0.01,
+   0.03,
+   0.1
+  ],
+  "regret_all": [
+   0.07771870452158075,
+   0.04473663999835198,
+   0.03364537011024228,
+   0.09286619302216594,
+   0.17900721977427683
+  ],
+  "chosen": 0.01
+ }
+}

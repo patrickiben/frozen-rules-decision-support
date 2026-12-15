@@ -1,0 +1,53 @@
+{
+ "worlds": 100,
+ "cases": 11,
+ "note": "Declared cases and priors; not user frequencies or real outcomes.",
+ "fixed_order": {
+  "mean_questions": 1.92,
+  "agreement_with_full_information": 1.0
+ },
+ "bounded_contrasts": {
+  "mean_questions": 1.64,
+  "agreement_with_full_information": 1.0
+ },
+ "active_inference": {
+  "mean_questions": 1.64,
+  "agreement_with_full_information": 1.0
+ },
+ "active_minus_fixed_order": {
+  "questions": {
+   "diff": -0.28,
+   "low": -0.7368421052631579,
+   "high": -0.10869565217391304,
+   "p": 0.0005,
+   "n_units": 100,
+   "n_clusters": 11
+  },
+  "agreement": {
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0,
+   "p": 1.0,
+   "n_units": 100,
+   "n_clusters": 11
+  }
+ },
+ "active_minus_bounded_contrasts": {
+  "questions": {
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0,
+   "p": 1.0,
+   "n_units": 100,
+   "n_clusters": 11
+  },
+  "agreement": {
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0,
+   "p": 1.0,
+   "n_units": 100,
+   "n_clusters": 11
+  }
+ }
+}

@@ -1,0 +1,4 @@
+{"chosen_on_dev": "B", "chosen_because": "Better dev accuracy on solvability and grading, better dev Brier and NDCG@3 on grading, about level on PIQA.",
+ "laya_base_revision": "55cf4c4ebb4ebe31b2550e8bdf3bd21b99753851", "finetune": {"epochs": 2, "micro_batch": 8, "grad_accum": 4, "piqa_limit": 4000, "loss": "soft-ce", "seed": 20261101, "minutes_trained": 23.8},
+ "other_configuration_tried": {"A": {"loss": "rlcd", "minutes_trained": 24.0}},
+ "lexical": {"solvability_C": 3.0, "grading_C": 1.0, "piqa_C": 3.0}, "calibration": "Platt on dev for every scored method; raw figures kept beside it"}

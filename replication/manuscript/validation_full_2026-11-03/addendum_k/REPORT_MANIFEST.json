@@ -1,0 +1,13 @@
+{
+  "generated_from": "1d6d759b1668042b9bb2b3eecbc6c5accff9870e879fa8020a205a54e51aa391",
+  "independent_qc_sha256": "cb23c33afdfecf17d77ad045d3ba8acf0c88acf0e06c74cde3d51c0acba88b05",
+  "producer_sha256": "9d7bc2a56d1b423b385fb38e8c3537ca622b2331189de6580ee7178661e78c7c",
+  "artifacts": {
+    "numbers.tex": "7c6d83938eed5b33f9e3daaeb0fb9f7d0a352f5755b4ebc0890fdd43babf8ebd",
+    "table_k.tex": "26bfe979ed540b6d05f8ffefbaf1da939162ae1c44bb292d4e8a40b3c66b3432",
+    "PROPOSED_k_methods.tex": "86d9c71c51dd6ad4d11f9cacbfd168c2ef68b4e78943052434682dba3e74e71c",
+    "PROPOSED_k_results.tex": "ebf554214f27c51a8e87d2fdf27e65de723f9a220c558b2243e354b3269c3396",
+    "PROPOSED_k_appendix.tex": "38996460c54f447c366b4462ab5f0b6375b7b2c8ece224fa37db765d7a3e6c08",
+    "UNCERTAINTY.json": "282da8acbab43bb509b79f8fc60a1d7bb66ef61610f8f11538f11bc8f358b8ff"
+  }
+}

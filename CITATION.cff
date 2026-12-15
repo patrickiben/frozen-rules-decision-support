@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this study, replication archive, or educational companion, please cite the preprint below."
+type: software
+title: "Adaptive decision support under frozen rules: guarantees, failure modes, and component admission"
+authors:
+  - family-names: "Iben"
+    given-names: "Patrick"
+    orcid: "https://orcid.org/0009-0005-2443-7973"
+    affiliation: "Independent Researcher"
+doi: "10.5281/zenodo.24207064"
+url: "https://github.com/patrickiben/frozen-rules-decision-support"
+repository-code: "https://github.com/patrickiben/frozen-rules-decision-support"
+date-released: "2026-11-11"
+license: "MIT"
+keywords:
+  - adaptive decision support
+  - frozen rules
+  - bounded learning
+  - component admission
+  - mutation testing
+  - negative results
+  - simulation
+preferred-citation:
+  type: article
+  title: "Adaptive decision support under frozen rules: guarantees, failure modes, and component admission"
+  authors:
+    - family-names: "Iben"
+      given-names: "Patrick"
+      orcid: "https://orcid.org/0009-0005-2443-7973"
+  year: 2026
+  month: 11
+  doi: "10.5281/zenodo.24207064"
+  notes: "Preprint submitted to PLOS ONE (11 November 2026). Replication data: doi:10.5281/zenodo.24117501; fine-tuned checkpoint: doi:10.5281/zenodo.24117596."

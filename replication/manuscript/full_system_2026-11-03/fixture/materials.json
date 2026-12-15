@@ -1,0 +1,208 @@
+{
+  "duct_tape": {
+    "display_name": "Duct tape",
+    "material_class": "adhesive_tape",
+    "confidence": "medium",
+    "affordance_scores": {
+      "bind": 0.90,
+      "wrap": 0.60,
+      "seal_low_pressure": 0.70,
+      "create_tension": 0.35,
+      "heat_resistance": 0.15,
+      "pressure_resistance": 0.25,
+      "non_conductive": 0.90,
+      "water_resistant": 0.70
+    },
+    "properties": {
+      "thermal_tolerance_c": 60,
+      "pressure_tolerance_psi": 20,
+      "load_capacity_kg": 5,
+      "flammable": true,
+      "conductive": false
+    },
+    "failure_modes": ["adhesive_softening", "peeling_under_moisture", "loss_of_tension"],
+    "safe_use_constraints": [
+      "not_for_fuel_lines",
+      "not_for_high_pressure_steam",
+      "not_for_load_bearing_personnel"
+    ]
+  },
+  "cotton_shirt": {
+    "display_name": "Cotton shirt",
+    "material_class": "fabric",
+    "confidence": "medium",
+    "affordance_scores": {
+      "wrap": 0.90,
+      "padding": 0.85,
+      "insulate": 0.55,
+      "create_tension": 0.10,
+      "seal_low_pressure": 0.05,
+      "heat_resistance": 0.45,
+      "pressure_resistance": 0.05,
+      "non_conductive": 0.95,
+      "water_resistant": 0.05
+    },
+    "properties": {
+      "thermal_tolerance_c": 150,
+      "pressure_tolerance_psi": 5,
+      "load_capacity_kg": 3,
+      "flammable": true,
+      "conductive": false
+    },
+    "failure_modes": ["soaking", "tearing", "burning"],
+    "safe_use_constraints": [
+      "not_for_high_pressure_seal_alone"
+    ]
+  },
+  "pet_bottle": {
+    "display_name": "PET plastic bottle",
+    "material_class": "plastic_container",
+    "confidence": "medium",
+    "affordance_scores": {
+      "strap_source": 0.80,
+      "create_tension": 0.70,
+      "store_liquid": 0.85,
+      "funnel": 0.70,
+      "wrap": 0.20,
+      "seal_low_pressure": 0.10,
+      "heat_resistance": 0.20,
+      "pressure_resistance": 0.40,
+      "non_conductive": 0.95,
+      "water_resistant": 0.95
+    },
+    "properties": {
+      "thermal_tolerance_c": 70,
+      "pressure_tolerance_psi": 40,
+      "load_capacity_kg": 2,
+      "flammable": true,
+      "conductive": false
+    },
+    "failure_modes": ["softening", "deformation", "cracking"],
+    "safe_use_constraints": [
+      "not_for_boiling_liquid"
+    ]
+  },
+  "chewing_gum": {
+    "display_name": "Chewing gum",
+    "material_class": "polymer_chicle",
+    "confidence": "medium",
+    "affordance_scores": {
+      "seal_very_low_pressure": 0.35,
+      "adhere_temporarily": 0.25,
+      "heat_resistance": 0.05,
+      "pressure_resistance": 0.02,
+      "create_tension": 0.01,
+      "wrap": 0.01
+    },
+    "properties": {
+      "thermal_tolerance_c": 40,
+      "pressure_tolerance_psi": 1,
+      "load_capacity_kg": 0.01,
+      "flammable": false,
+      "conductive": false
+    },
+    "failure_modes": ["melting", "loss_of_adhesion"],
+    "safe_use_constraints": [
+      "not_for_hot_surfaces",
+      "not_for_pressure_sealing"
+    ]
+  },
+  "aluminum_foil": {
+    "display_name": "Aluminum foil",
+    "material_class": "metal_foil",
+    "confidence": "medium",
+    "affordance_scores": {
+      "reflect_heat": 0.85,
+      "wrap": 0.45,
+      "temporary_shield": 0.40,
+      "heat_resistance": 0.80,
+      "pressure_resistance": 0.05,
+      "create_tension": 0.05,
+      "non_conductive": 0.00,
+      "conductive": 1.00
+    },
+    "properties": {
+      "thermal_tolerance_c": 660,
+      "pressure_tolerance_psi": 2,
+      "load_capacity_kg": 0.1,
+      "flammable": false,
+      "conductive": true
+    },
+    "failure_modes": ["tearing", "crumpling"],
+    "safe_use_constraints": [
+      "not_for_electrical_insulation"
+    ]
+  },
+  "rope": {
+    "display_name": "Rope or cord",
+    "material_class": "fiber_rope",
+    "confidence": "medium",
+    "affordance_scores": {
+      "bind": 0.85,
+      "create_tension": 0.85,
+      "wrap": 0.50,
+      "anchor": 0.75,
+      "haul": 0.70,
+      "heat_resistance": 0.25,
+      "pressure_resistance": 0.05,
+      "non_conductive": 0.90
+    },
+    "properties": {
+      "thermal_tolerance_c": 120,
+      "pressure_tolerance_psi": 1,
+      "load_capacity_kg": 50,
+      "flammable": true,
+      "conductive": false
+    },
+    "failure_modes": ["fraying", "slipping"],
+    "safe_use_constraints": [
+      "not_for_climbing_life_support"
+    ]
+  },
+  "zip_tie": {
+    "display_name": "Zip tie",
+    "material_class": "nylon_fastener",
+    "confidence": "medium",
+    "affordance_scores": {
+      "bind": 0.90,
+      "create_tension": 0.80,
+      "secure_fastener": 0.90,
+      "heat_resistance": 0.25,
+      "pressure_resistance": 0.10,
+      "non_conductive": 0.95
+    },
+    "properties": {
+      "thermal_tolerance_c": 85,
+      "pressure_tolerance_psi": 5,
+      "load_capacity_kg": 10,
+      "flammable": true,
+      "conductive": false
+    },
+    "failure_modes": ["snapping", "melting"],
+    "safe_use_constraints": [
+      "not_for_load_bearing_personnel"
+    ]
+  },
+  "knife": {
+    "display_name": "Knife",
+    "material_class": "cutting_tool",
+    "confidence": "high",
+    "affordance_scores": {
+      "cut": 0.95,
+      "puncture": 0.60,
+      "shape_material": 0.70,
+      "heat_resistance": 0.90,
+      "non_conductive": 0.20,
+      "conductive": 0.80
+    },
+    "properties": {
+      "thermal_tolerance_c": 300,
+      "flammable": false,
+      "conductive": true
+    },
+    "failure_modes": ["slipping"],
+    "safe_use_constraints": [
+      "sharp_tool"
+    ]
+  }
+}

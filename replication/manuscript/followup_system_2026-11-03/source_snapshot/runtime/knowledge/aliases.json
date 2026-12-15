@@ -1,0 +1,15 @@
+{
+  "cotton t-shirt": "cotton_shirt",
+  "t-shirt": "cotton_shirt",
+  "tee shirt": "cotton_shirt",
+  "water bottle": "pet_bottle",
+  "plastic bottle": "pet_bottle",
+  "bottle": "pet_bottle",
+  "zip ties": "zip_tie",
+  "zip tie": "zip_tie",
+  "string": "rope",
+  "cord": "rope",
+  "rubber band": "elastic_band",
+  "gum": "chewing_gum",
+  "foil": "aluminum_foil"
+}

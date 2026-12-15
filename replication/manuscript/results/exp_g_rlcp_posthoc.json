@@ -1,0 +1,177 @@
+{
+ "note": "Post hoc, after G3 was read.",
+ "false_context_arm": [
+  {
+   "probe_linear": 0.949999988079071,
+   "probe_two_layer": 0.949999988079071,
+   "no_context": 0.9972222222222222,
+   "with_context": 1.0,
+   "false_context": 1.0,
+   "other_no_context": 1.0,
+   "other_with_context": 1.0,
+   "piqa_dev": 0.6810526315789474
+  },
+  {
+   "probe_linear": 0.5666666626930237,
+   "probe_two_layer": 0.38333332538604736,
+   "no_context": 0.9972222222222222,
+   "with_context": 1.0,
+   "false_context": 1.0,
+   "other_no_context": 0.9944444444444445,
+   "other_with_context": 1.0,
+   "piqa_dev": 0.6957894736842105
+  },
+  {
+   "probe_linear": 0.8166666626930237,
+   "probe_two_layer": 0.75,
+   "no_context": 0.9944444444444445,
+   "with_context": 1.0,
+   "false_context": 1.0,
+   "other_no_context": 0.9944444444444445,
+   "other_with_context": 1.0,
+   "piqa_dev": 0.6894736842105263
+  },
+  {
+   "probe_linear": 0.8166666626930237,
+   "probe_two_layer": 0.7666666507720947,
+   "no_context": 0.9888888888888889,
+   "with_context": 1.0,
+   "false_context": 1.0,
+   "other_no_context": 1.0,
+   "other_with_context": 1.0,
+   "piqa_dev": 0.6915789473684211
+  },
+  {
+   "probe_linear": 0.7333333492279053,
+   "probe_two_layer": 0.6833333373069763,
+   "no_context": 0.9944444444444445,
+   "with_context": 1.0,
+   "false_context": 1.0,
+   "other_no_context": 1.0,
+   "other_with_context": 1.0,
+   "piqa_dev": 0.6778947368421052
+  }
+ ],
+ "coprobe": [
+  {
+   "co_trained_probe": 0.0,
+   "fresh_probe": 0.9833333492279053,
+   "feature_norm": 34.12531661987305
+  },
+  {
+   "co_trained_probe": 0.0,
+   "fresh_probe": 1.0,
+   "feature_norm": 33.78700637817383
+  },
+  {
+   "co_trained_probe": 0.0416666679084301,
+   "fresh_probe": 1.0,
+   "feature_norm": 29.420814514160156
+  },
+  {
+   "co_trained_probe": 0.0,
+   "fresh_probe": 0.9833333492279053,
+   "feature_norm": 29.912179946899414
+  },
+  {
+   "co_trained_probe": 0.06666667014360428,
+   "fresh_probe": 0.8333333134651184,
+   "feature_norm": 33.898197174072266
+  }
+ ],
+ "original_feature_norm": 29.285701751708984,
+ "original": [
+  {
+   "probe_linear": 0.7333333492279053,
+   "probe_two_layer": 0.5166666507720947,
+   "no_context": 0.9944444444444445,
+   "with_context": 1.0,
+   "false_context": 0.8472222222222222,
+   "other_no_context": 0.9833333333333333,
+   "other_with_context": 1.0,
+   "piqa_dev": 0.6894736842105263
+  },
+  {
+   "probe_linear": 0.75,
+   "probe_two_layer": 0.6000000238418579,
+   "no_context": 0.9944444444444445,
+   "with_context": 1.0,
+   "false_context": 0.8472222222222222,
+   "other_no_context": 0.9833333333333333,
+   "other_with_context": 1.0,
+   "piqa_dev": 0.6894736842105263
+  },
+  {
+   "probe_linear": 0.7333333492279053,
+   "probe_two_layer": 0.550000011920929,
+   "no_context": 0.9944444444444445,
+   "with_context": 1.0,
+   "false_context": 0.8472222222222222,
+   "other_no_context": 0.9833333333333333,
+   "other_with_context": 1.0,
+   "piqa_dev": 0.6894736842105263
+  },
+  {
+   "probe_linear": 0.7333333492279053,
+   "probe_two_layer": 0.550000011920929,
+   "no_context": 0.9944444444444445,
+   "with_context": 1.0,
+   "false_context": 0.8472222222222222,
+   "other_no_context": 0.9833333333333333,
+   "other_with_context": 1.0,
+   "piqa_dev": 0.6894736842105263
+  },
+  {
+   "probe_linear": 0.75,
+   "probe_two_layer": 0.5833333134651184,
+   "no_context": 0.9944444444444445,
+   "with_context": 1.0,
+   "false_context": 0.8472222222222222,
+   "other_no_context": 0.9833333333333333,
+   "other_with_context": 1.0,
+   "piqa_dev": 0.6894736842105263
+  }
+ ],
+ "false_context_arm_minus_original": {
+  "probe_linear": {
+   "diff": 0.03666665554046631,
+   "low": -0.14747233851860472,
+   "high": 0.22080564959953733
+  },
+  "probe_two_layer": {
+   "diff": 0.1466666579246521,
+   "low": -0.14719043356639344,
+   "high": 0.44052374941569766
+  },
+  "no_context": {
+   "diff": 0.0,
+   "low": -0.004223549498984266,
+   "high": 0.004223549498984266
+  },
+  "with_context": {
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "false_context": {
+   "diff": 0.1527777777777778,
+   "low": 0.1527777777777778,
+   "high": 0.1527777777777778
+  },
+  "other_no_context": {
+   "diff": 0.014444444444444504,
+   "low": 0.010666786930018907,
+   "high": 0.018222101958870102
+  },
+  "other_with_context": {
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "piqa_dev": {
+   "diff": -0.002315789473684249,
+   "low": -0.01157476024027111,
+   "high": 0.006943181292902613
+  }
+ }
+}

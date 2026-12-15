@@ -1,0 +1,22 @@
+{
+ "nws_wind_chill": {
+  "rmse_f": 6.444770623681211,
+  "max_error_f": 11.902956538510345,
+  "mean_error_f": -4.447764462403397,
+  "n": 156,
+  "limit_f": 6.0,
+  "passes": false
+ },
+ "clo_comfort": {
+  "dry_loss_w_m2": 42.99128725060331,
+  "share_of_58": 0.7412290905276432,
+  "low": 0.6,
+  "high": 1.1,
+  "passes": true
+ },
+ "hoop_example": {
+  "computed_mpa": 150.0,
+  "published_mpa": 150.0,
+  "passes": true
+ }
+}

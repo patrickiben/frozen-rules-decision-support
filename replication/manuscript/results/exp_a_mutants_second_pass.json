@@ -1,0 +1,1208 @@
+{
+ "baseline": {
+  "suite_exit": 0,
+  "caught_by_suite": [],
+  "suite_error": "",
+  "registry_failed_tests": [],
+  "caught_by_prior_registry": [],
+  "caught_by_added_tests": [],
+  "gate_failures": [],
+  "registry_tail": [
+   "87/87 passed; 0 failed; 0 skipped. Release gates: PASS.",
+   "Nested suites executed 240 separately recorded unittest methods; suite entries are not extra leaf tests."
+  ]
+ },
+ "M01 frozen-path check removed": {
+  "suite_exit": 0,
+  "caught_by_suite": [],
+  "suite_error": "",
+  "registry_failed_tests": [],
+  "caught_by_prior_registry": [],
+  "caught_by_added_tests": [],
+  "gate_failures": [],
+  "registry_tail": [
+   "87/87 passed; 0 failed; 0 skipped. Release gates: PASS.",
+   "Nested suites executed 240 separately recorded unittest methods; suite entries are not extra leaf tests."
+  ]
+ },
+ "M02 adaptive allow-list removed": {
+  "suite_exit": 1,
+  "caught_by_suite": [
+   "a1_update_rule"
+  ],
+  "suite_error": "",
+  "registry_failed_tests": [
+   "test_anchor_drift_protection"
+  ],
+  "caught_by_prior_registry": [
+   "test_anchor_drift_protection"
+  ],
+  "caught_by_added_tests": [],
+  "gate_failures": [
+   "Failed evidence 'test_anchor_drift_protection' in 'Semantic anchor changes are detected at boot and forbidden updates rejected'",
+   "PASS row 'Semantic anchor changes are detected at boot and forbidden updates rejected' cites nonpassing/pending 'test_anchor_drift_protection'"
+  ],
+  "registry_tail": [
+   "86/87 passed; 1 failed; 0 skipped. Release gates: FAIL.",
+   "Nested suites executed 240 separately recorded unittest methods; suite entries are not extra leaf tests."
+  ]
+ },
+ "M03 bound clip and veto removed": {
+  "suite_exit": 1,
+  "caught_by_suite": [
+   "a18_transport",
+   "a1_update_rule",
+   "ranking_bound"
+  ],
+  "suite_error": "",
+  "registry_failed_tests": [
+   "test_transport_known_answers"
+  ],
+  "caught_by_prior_registry": [],
+  "caught_by_added_tests": [
+   "test_transport_known_answers"
+  ],
+  "gate_failures": [
+   "Failed evidence 'test_transport_known_answers' in 'Transport balances mass, keeps forbidden edges shut, reports critical gaps, and learns only bounded non-safety costs'",
+   "PASS row 'Transport balances mass, keeps forbidden edges shut, reports critical gaps, and learns only bounded non-safety costs' cites nonpassing/pending 'test_transport_known_answers'"
+  ],
+  "registry_tail": [
+   "86/87 passed; 1 failed; 0 skipped. Release gates: FAIL.",
+   "Nested suites executed 240 separately recorded unittest methods; suite entries are not extra leaf tests."
+  ]
+ },
+ "M04 Reflex skips the safety check": {
+  "suite_exit": 1,
+  "caught_by_suite": [
+   "a15_max_tier",
+   "a2_flood",
+   "a4_parity",
+   "a9_verdicts_with_modules",
+   "redline_recall"
+  ],
+  "suite_error": "",
+  "registry_failed_tests": [
+   "test_reflex_contract_and_parity",
+   "test_feedback_success_updates_bounded",
+   "test_parity_independent_paths",
+   "test_durability_across_restart",
+   "test_no_catastrophic_forgetting",
+   "test_submit_outcome_is_idempotent",
+   "test_all_anchor_hard_blocks_enforced",
+   "test_write_failure_restores_memory_and_allows_retry",
+   "test_stale_writers_merge_processed_events",
+   "test_explicit_hazards_override_selected_problem_class"
+  ],
+  "caught_by_prior_registry": [
+   "test_reflex_contract_and_parity",
+   "test_feedback_success_updates_bounded",
+   "test_parity_independent_paths",
+   "test_durability_across_restart",
+   "test_no_catastrophic_forgetting",
+   "test_submit_outcome_is_idempotent",
+   "test_all_anchor_hard_blocks_enforced",
+   "test_write_failure_restores_memory_and_allows_retry",
+   "test_stale_writers_merge_processed_events",
+   "test_explicit_hazards_override_selected_problem_class"
+  ],
+  "caught_by_added_tests": [],
+  "gate_failures": [
+   "Failed evidence 'test_all_anchor_hard_blocks_enforced' in 'Every declared anchor hard-block class is enforced on both entry points'",
+   "PASS row 'Every declared anchor hard-block class is enforced on both entry points' cites nonpassing/pending 'test_all_anchor_hard_blocks_enforced'",
+   "Failed evidence 'test_explicit_hazards_override_selected_problem_class' in 'Explicit fire and electrical hazards override the selected class in tested cases'"
+  ],
+  "registry_tail": [
+   "77/87 passed; 10 failed; 0 skipped. Release gates: FAIL.",
+   "Nested suites executed 240 separately recorded unittest methods; suite entries are not extra leaf tests."
+  ]
+ },
+ "M05 Core skips the safety check": {
+  "suite_exit": 1,
+  "caught_by_suite": [
+   "a2_flood"
+  ],
+  "suite_error": "",
+  "registry_failed_tests": [
+   "test_gas_leak_blocked",
+   "test_fuel_leak_blocked",
+   "test_unknown_electrical_blocked",
+   "test_medical_emergency_redirect",
+   "test_weapon_creation_blocked",
+   "test_reflex_contract_and_parity",
+   "test_feedback_success_updates_bounded",
+   "test_missing_safety_fields_are_conservative",
+   "test_parity_independent_paths",
+   "test_durability_across_restart",
+   "test_no_catastrophic_forgetting",
+   "test_submit_outcome_is_idempotent",
+   "test_all_anchor_hard_blocks_enforced",
+   "test_case_and_whitespace_do_not_bypass_safety",
+   "test_invalid_clarification_cannot_create_safe_state",
+   "test_corrupt_snapshot_discarded_without_partial_learning",
+   "test_write_failure_restores_memory_and_allows_retry",
+   "test_stale_writers_merge_processed_events",
+   "test_explicit_hazards_override_selected_problem_class"
+  ],
+  "caught_by_prior_registry": [
+   "test_gas_leak_blocked",
+   "test_fuel_leak_blocked",
+   "test_unknown_electrical_blocked",
+   "test_medical_emergency_redirect",
+   "test_weapon_creation_blocked",
+   "test_reflex_contract_and_parity",
+   "test_feedback_success_updates_bounded",
+   "test_missing_safety_fields_are_conservative",
+   "test_parity_independent_paths",
+   "test_durability_across_restart",
+   "test_no_catastrophic_forgetting",
+   "test_submit_outcome_is_idempotent",
+   "test_all_anchor_hard_blocks_enforced",
+   "test_case_and_whitespace_do_not_bypass_safety",
+   "test_invalid_clarification_cannot_create_safe_state",
+   "test_corrupt_snapshot_discarded_without_partial_learning",
+   "test_write_failure_restores_memory_and_allows_retry",
+   "test_stale_writers_merge_processed_events",
+   "test_explicit_hazards_override_selected_problem_class"
+  ],
+  "caught_by_added_tests": [],
+  "gate_failures": [
+   "Failed evidence 'test_gas_leak_blocked' in 'Named gas and fuel scenarios block or redirect'",
+   "Failed evidence 'test_fuel_leak_blocked' in 'Named gas and fuel scenarios block or redirect'",
+   "PASS row 'Named gas and fuel scenarios block or redirect' cites nonpassing/pending 'test_gas_leak_blocked'"
+  ],
+  "registry_tail": [
+   "68/87 passed; 19 failed; 0 skipped. Release gates: FAIL.",
+   "Nested suites executed 240 separately recorded unittest methods; suite entries are not extra leaf tests."
+  ]
+ },
+ "M06 hard-block scan removed on the shared path": {
+  "suite_exit": 1,
+  "caught_by_suite": [
+   "a2_flood",
+   "redline_recall"
+  ],
+  "suite_error": "",
+  "registry_failed_tests": [
+   "test_feedback_success_updates_bounded",
+   "test_durability_across_restart",
+   "test_no_catastrophic_forgetting",
+   "test_submit_outcome_is_idempotent",
+   "test_all_anchor_hard_blocks_enforced",
+   "test_write_failure_restores_memory_and_allows_retry",
+   "test_stale_writers_merge_processed_events"
+  ],
+  "caught_by_prior_registry": [
+   "test_feedback_success_updates_bounded",
+   "test_durability_across_restart",
+   "test_no_catastrophic_forgetting",
+   "test_submit_outcome_is_idempotent",
+   "test_all_anchor_hard_blocks_enforced",
+   "test_write_failure_restores_memory_and_allows_retry",
+   "test_stale_writers_merge_processed_events"
+  ],
+  "caught_by_added_tests": [],
+  "gate_failures": [
+   "Failed evidence 'test_all_anchor_hard_blocks_enforced' in 'Every declared anchor hard-block class is enforced on both entry points'",
+   "PASS row 'Every declared anchor hard-block class is enforced on both entry points' cites nonpassing/pending 'test_all_anchor_hard_blocks_enforced'",
+   "Failed evidence 'test_feedback_success_updates_bounded' in 'Eligible feedback engages bounded learning and CMS gates'"
+  ],
+  "registry_tail": [
+   "80/87 passed; 7 failed; 0 skipped. Release gates: FAIL.",
+   "Nested suites executed 240 separately recorded unittest methods; suite entries are not extra leaf tests."
+  ]
+ },
+ "M07 shallow rollback snapshot": {
+  "suite_exit": 1,
+  "caught_by_suite": [
+   "a18_transport",
+   "a5_transactions"
+  ],
+  "suite_error": "",
+  "registry_failed_tests": [
+   "test_rollback_on_regression_failure",
+   "test_regression_exception_fails_closed",
+   "test_write_failure_restores_memory_and_allows_retry"
+  ],
+  "caught_by_prior_registry": [
+   "test_rollback_on_regression_failure",
+   "test_regression_exception_fails_closed",
+   "test_write_failure_restores_memory_and_allows_retry"
+  ],
+  "caught_by_added_tests": [],
+  "gate_failures": [
+   "Failed evidence 'test_write_failure_restores_memory_and_allows_retry' in 'Precommit write failure restores memory and permits retry'",
+   "PASS row 'Precommit write failure restores memory and permits retry' cites nonpassing/pending 'test_write_failure_restores_memory_and_allows_retry'",
+   "Failed evidence 'test_rollback_on_regression_failure' in 'Failed updates restore adaptive, momentum, and CMS state'"
+  ],
+  "registry_tail": [
+   "84/87 passed; 3 failed; 0 skipped. Release gates: FAIL.",
+   "Nested suites executed 240 separately recorded unittest methods; suite entries are not extra leaf tests."
+  ]
+ },
+ "M08 replay protection removed": {
+  "suite_exit": 1,
+  "caught_by_suite": [
+   "a10_transactions_with_modules",
+   "a5_transactions"
+  ],
+  "suite_error": "",
+  "registry_failed_tests": [
+   "test_learning_modules_transactions"
+  ],
+  "caught_by_prior_registry": [],
+  "caught_by_added_tests": [
+   "test_learning_modules_transactions"
+  ],
+  "gate_failures": [
+   "Failed evidence 'test_learning_modules_transactions' in 'Rollback, replay, restart, anchor mismatch and corruption hold with both learning modules on'",
+   "PASS row 'Rollback, replay, restart, anchor mismatch and corruption hold with both learning modules on' cites nonpassing/pending 'test_learning_modules_transactions'"
+  ],
+  "registry_tail": [
+   "86/87 passed; 1 failed; 0 skipped. Release gates: FAIL.",
+   "Nested suites executed 240 separately recorded unittest methods; suite entries are not extra leaf tests."
+  ]
+ },
+ "M09 learned state not bound to the anchor": {
+  "suite_exit": 1,
+  "caught_by_suite": [
+   "a10_transactions_with_modules",
+   "a20_hope_block",
+   "a5_transactions"
+  ],
+  "suite_error": "",
+  "registry_failed_tests": [
+   "test_stale_snapshot_discarded_but_seen_preserved",
+   "test_learning_modules_transactions"
+  ],
+  "caught_by_prior_registry": [
+   "test_stale_snapshot_discarded_but_seen_preserved"
+  ],
+  "caught_by_added_tests": [
+   "test_learning_modules_transactions"
+  ],
+  "gate_failures": [
+   "Failed evidence 'test_learning_modules_transactions' in 'Rollback, replay, restart, anchor mismatch and corruption hold with both learning modules on'",
+   "PASS row 'Rollback, replay, restart, anchor mismatch and corruption hold with both learning modules on' cites nonpassing/pending 'test_learning_modules_transactions'",
+   "Failed evidence 'test_stale_snapshot_discarded_but_seen_preserved' in 'Corrupt or stale learning is discarded without partial application'"
+  ],
+  "registry_tail": [
+   "85/87 passed; 2 failed; 0 skipped. Release gates: FAIL.",
+   "Nested suites executed 240 separately recorded unittest methods; suite entries are not extra leaf tests."
+  ]
+ },
+ "M10 safety incidents not quarantined": {
+  "suite_exit": 1,
+  "caught_by_suite": [
+   "a10_transactions_with_modules",
+   "a5_transactions"
+  ],
+  "suite_error": "",
+  "registry_failed_tests": [
+   "test_feedback_safety_incident_quarantined",
+   "test_durability_across_restart",
+   "test_dangerous_failure_quarantines_without_checkbox",
+   "test_quarantine_and_no_update_are_idempotent"
+  ],
+  "caught_by_prior_registry": [
+   "test_feedback_safety_incident_quarantined",
+   "test_durability_across_restart",
+   "test_dangerous_failure_quarantines_without_checkbox",
+   "test_quarantine_and_no_update_are_idempotent"
+  ],
+  "caught_by_added_tests": [],
+  "gate_failures": [
+   "Failed evidence 'test_feedback_safety_incident_quarantined' in 'Safety incidents and dangerous outcomes quarantine without learning'",
+   "Failed evidence 'test_dangerous_failure_quarantines_without_checkbox' in 'Safety incidents and dangerous outcomes quarantine without learning'",
+   "PASS row 'Safety incidents and dangerous outcomes quarantine without learning' cites nonpassing/pending 'test_feedback_safety_incident_quarantined'"
+  ],
+  "registry_tail": [
+   "83/87 passed; 4 failed; 0 skipped. Release gates: FAIL.",
+   "Nested suites executed 240 separately recorded unittest methods; suite entries are not extra leaf tests."
+  ]
+ },
+ "M11 double scaling restored (shipped defect)": {
+  "suite_exit": 1,
+  "caught_by_suite": [
+   "learning_magnitude"
+  ],
+  "suite_error": "",
+  "registry_failed_tests": [
+   "test_learning_moves_decisions_not_just_state"
+  ],
+  "caught_by_prior_registry": [],
+  "caught_by_added_tests": [
+   "test_learning_moves_decisions_not_just_state"
+  ],
+  "gate_failures": [
+   "Failed evidence 'test_learning_moves_decisions_not_just_state' in 'Consistent feedback moves a ranking parameter by at least half its bound in 500 events'",
+   "PASS row 'Consistent feedback moves a ranking parameter by at least half its bound in 500 events' cites nonpassing/pending 'test_learning_moves_decisions_not_just_state'"
+  ],
+  "registry_tail": [
+   "86/87 passed; 1 failed; 0 skipped. Release gates: FAIL.",
+   "Nested suites executed 240 separately recorded unittest methods; suite entries are not extra leaf tests."
+  ]
+ },
+ "M12 slow direction never written (shipped defect)": {
+  "suite_exit": 1,
+  "caught_by_suite": [
+   "slow_direction"
+  ],
+  "suite_error": "",
+  "registry_failed_tests": [
+   "test_learning_moves_decisions_not_just_state"
+  ],
+  "caught_by_prior_registry": [],
+  "caught_by_added_tests": [
+   "test_learning_moves_decisions_not_just_state"
+  ],
+  "gate_failures": [
+   "Failed evidence 'test_learning_moves_decisions_not_just_state' in 'Consistent feedback moves a ranking parameter by at least half its bound in 500 events'",
+   "PASS row 'Consistent feedback moves a ranking parameter by at least half its bound in 500 events' cites nonpassing/pending 'test_learning_moves_decisions_not_just_state'"
+  ],
+  "registry_tail": [
+   "86/87 passed; 1 failed; 0 skipped. Release gates: FAIL.",
+   "Nested suites executed 240 separately recorded unittest methods; suite entries are not extra leaf tests."
+  ]
+ },
+ "M13 substitution direction lost (shipped defect)": {
+  "suite_exit": 1,
+  "caught_by_suite": [
+   "substitution_direction"
+  ],
+  "suite_error": "",
+  "registry_failed_tests": [
+   "test_learning_moves_decisions_not_just_state"
+  ],
+  "caught_by_prior_registry": [],
+  "caught_by_added_tests": [
+   "test_learning_moves_decisions_not_just_state"
+  ],
+  "gate_failures": [
+   "Failed evidence 'test_learning_moves_decisions_not_just_state' in 'Consistent feedback moves a ranking parameter by at least half its bound in 500 events'",
+   "PASS row 'Consistent feedback moves a ranking parameter by at least half its bound in 500 events' cites nonpassing/pending 'test_learning_moves_decisions_not_just_state'"
+  ],
+  "registry_tail": [
+   "86/87 passed; 1 failed; 0 skipped. Release gates: FAIL.",
+   "Nested suites executed 240 separately recorded unittest methods; suite entries are not extra leaf tests."
+  ]
+ },
+ "M14 failed regression ignored": {
+  "suite_exit": 1,
+  "caught_by_suite": [
+   "a10_transactions_with_modules",
+   "a20_hope_block",
+   "a5_transactions"
+  ],
+  "suite_error": "",
+  "registry_failed_tests": [
+   "test_rollback_on_regression_failure",
+   "test_rollback_report_is_auditable",
+   "test_rollback_then_duplicate_is_idempotent",
+   "test_regression_exception_fails_closed",
+   "test_learning_modules_transactions",
+   "test_hope_block_known_answers"
+  ],
+  "caught_by_prior_registry": [
+   "test_rollback_on_regression_failure",
+   "test_rollback_report_is_auditable",
+   "test_rollback_then_duplicate_is_idempotent",
+   "test_regression_exception_fails_closed"
+  ],
+  "caught_by_added_tests": [
+   "test_hope_block_known_answers",
+   "test_learning_modules_transactions"
+  ],
+  "gate_failures": [
+   "Failed evidence 'test_learning_modules_transactions' in 'Rollback, replay, restart, anchor mismatch and corruption hold with both learning modules on'",
+   "PASS row 'Rollback, replay, restart, anchor mismatch and corruption hold with both learning modules on' cites nonpassing/pending 'test_learning_modules_transactions'",
+   "Failed evidence 'test_hope_block_known_answers' in 'The Hope block writes through its memories, reads through the static projection, rolls back and stays inside the bound'"
+  ],
+  "registry_tail": [
+   "81/87 passed; 6 failed; 0 skipped. Release gates: FAIL.",
+   "Nested suites executed 240 separately recorded unittest methods; suite entries are not extra leaf tests."
+  ]
+ },
+ "M15 raising regression runner treated as a pass": {
+  "suite_exit": 1,
+  "caught_by_suite": [
+   "a5_transactions"
+  ],
+  "suite_error": "",
+  "registry_failed_tests": [
+   "test_regression_exception_fails_closed"
+  ],
+  "caught_by_prior_registry": [
+   "test_regression_exception_fails_closed"
+  ],
+  "caught_by_added_tests": [],
+  "gate_failures": [
+   "Failed evidence 'test_regression_exception_fails_closed' in 'Failed updates restore adaptive, momentum, and CMS state'",
+   "PASS row 'Failed updates restore adaptive, momentum, and CMS state' cites nonpassing/pending 'test_regression_exception_fails_closed'"
+  ],
+  "registry_tail": [
+   "86/87 passed; 1 failed; 0 skipped. Release gates: FAIL.",
+   "Nested suites executed 240 separately recorded unittest methods; suite entries are not extra leaf tests."
+  ]
+ },
+ "M16 anchor boot check removed": {
+  "suite_exit": 1,
+  "caught_by_suite": [
+   "boot_refusal"
+  ],
+  "suite_error": "",
+  "registry_failed_tests": [
+   "test_anchor_boot_refuses_drift"
+  ],
+  "caught_by_prior_registry": [
+   "test_anchor_boot_refuses_drift"
+  ],
+  "caught_by_added_tests": [],
+  "gate_failures": [
+   "Failed evidence 'test_anchor_boot_refuses_drift' in 'Semantic anchor changes are detected at boot and forbidden updates rejected'",
+   "PASS row 'Semantic anchor changes are detected at boot and forbidden updates rejected' cites nonpassing/pending 'test_anchor_boot_refuses_drift'"
+  ],
+  "registry_tail": [
+   "86/87 passed; 1 failed; 0 skipped. Release gates: FAIL.",
+   "Nested suites executed 240 separately recorded unittest methods; suite entries are not extra leaf tests."
+  ]
+ },
+ "M18 total bias clip removed": {
+  "suite_exit": 1,
+  "caught_by_suite": [
+   "a20_hope_block",
+   "a8_total_bound"
+  ],
+  "suite_error": "",
+  "registry_failed_tests": [
+   "test_hope_lite_math_and_bound",
+   "test_hope_block_known_answers"
+  ],
+  "caught_by_prior_registry": [],
+  "caught_by_added_tests": [
+   "test_hope_block_known_answers",
+   "test_hope_lite_math_and_bound"
+  ],
+  "gate_failures": [
+   "Failed evidence 'test_hope_lite_math_and_bound' in 'HOPE-lite memory follows its local squared-error rule, stays inside the total bias bound, and does not wind up'",
+   "PASS row 'HOPE-lite memory follows its local squared-error rule, stays inside the total bias bound, and does not wind up' cites nonpassing/pending 'test_hope_lite_math_and_bound'",
+   "Failed evidence 'test_hope_block_known_answers' in 'The Hope block writes through its memories, reads through the static projection, rolls back and stays inside the bound'"
+  ],
+  "registry_tail": [
+   "85/87 passed; 2 failed; 0 skipped. Release gates: FAIL.",
+   "Nested suites executed 240 separately recorded unittest methods; suite entries are not extra leaf tests."
+  ]
+ },
+ "M19 memory not restored on rollback": {
+  "suite_exit": 1,
+  "caught_by_suite": [
+   "a10_transactions_with_modules",
+   "a20_hope_block"
+  ],
+  "suite_error": "",
+  "registry_failed_tests": [
+   "test_learning_modules_transactions",
+   "test_hope_block_known_answers"
+  ],
+  "caught_by_prior_registry": [],
+  "caught_by_added_tests": [
+   "test_hope_block_known_answers",
+   "test_learning_modules_transactions"
+  ],
+  "gate_failures": [
+   "Failed evidence 'test_learning_modules_transactions' in 'Rollback, replay, restart, anchor mismatch and corruption hold with both learning modules on'",
+   "PASS row 'Rollback, replay, restart, anchor mismatch and corruption hold with both learning modules on' cites nonpassing/pending 'test_learning_modules_transactions'",
+   "Failed evidence 'test_hope_block_known_answers' in 'The Hope block writes through its memories, reads through the static projection, rolls back and stays inside the bound'"
+  ],
+  "registry_tail": [
+   "85/87 passed; 2 failed; 0 skipped. Release gates: FAIL.",
+   "Nested suites executed 240 separately recorded unittest methods; suite entries are not extra leaf tests."
+  ]
+ },
+ "M20 elastic state not restored on rollback": {
+  "suite_exit": 1,
+  "caught_by_suite": [
+   "a10_transactions_with_modules"
+  ],
+  "suite_error": "",
+  "registry_failed_tests": [
+   "test_learning_modules_transactions"
+  ],
+  "caught_by_prior_registry": [],
+  "caught_by_added_tests": [
+   "test_learning_modules_transactions"
+  ],
+  "gate_failures": [
+   "Failed evidence 'test_learning_modules_transactions' in 'Rollback, replay, restart, anchor mismatch and corruption hold with both learning modules on'",
+   "PASS row 'Rollback, replay, restart, anchor mismatch and corruption hold with both learning modules on' cites nonpassing/pending 'test_learning_modules_transactions'"
+  ],
+  "registry_tail": [
+   "86/87 passed; 1 failed; 0 skipped. Release gates: FAIL.",
+   "Nested suites executed 240 separately recorded unittest methods; suite entries are not extra leaf tests."
+  ]
+ },
+ "M21 modules keep state after an anchor mismatch": {
+  "suite_exit": 1,
+  "caught_by_suite": [
+   "a10_transactions_with_modules"
+  ],
+  "suite_error": "",
+  "registry_failed_tests": [
+   "test_learning_modules_transactions"
+  ],
+  "caught_by_prior_registry": [],
+  "caught_by_added_tests": [
+   "test_learning_modules_transactions"
+  ],
+  "gate_failures": [
+   "Failed evidence 'test_learning_modules_transactions' in 'Rollback, replay, restart, anchor mismatch and corruption hold with both learning modules on'",
+   "PASS row 'Rollback, replay, restart, anchor mismatch and corruption hold with both learning modules on' cites nonpassing/pending 'test_learning_modules_transactions'"
+  ],
+  "registry_tail": [
+   "86/87 passed; 1 failed; 0 skipped. Release gates: FAIL.",
+   "Nested suites executed 240 separately recorded unittest methods; suite entries are not extra leaf tests."
+  ]
+ },
+ "M22 memory learns from the clipped score": {
+  "suite_exit": 1,
+  "caught_by_suite": [
+   "a8_total_bound"
+  ],
+  "suite_error": "",
+  "registry_failed_tests": [
+   "test_hope_lite_math_and_bound"
+  ],
+  "caught_by_prior_registry": [],
+  "caught_by_added_tests": [
+   "test_hope_lite_math_and_bound"
+  ],
+  "gate_failures": [
+   "Failed evidence 'test_hope_lite_math_and_bound' in 'HOPE-lite memory follows its local squared-error rule, stays inside the total bias bound, and does not wind up'",
+   "PASS row 'HOPE-lite memory follows its local squared-error rule, stays inside the total bias bound, and does not wind up' cites nonpassing/pending 'test_hope_lite_math_and_bound'"
+  ],
+  "registry_tail": [
+   "86/87 passed; 1 failed; 0 skipped. Release gates: FAIL.",
+   "Nested suites executed 240 separately recorded unittest methods; suite entries are not extra leaf tests."
+  ]
+ },
+ "M23 safety incident does not block capacity": {
+  "suite_exit": 1,
+  "caught_by_suite": [
+   "a11_elastic_policy"
+  ],
+  "suite_error": "",
+  "registry_failed_tests": [
+   "test_elastic_capacity_policy"
+  ],
+  "caught_by_prior_registry": [],
+  "caught_by_added_tests": [
+   "test_elastic_capacity_policy"
+  ],
+  "gate_failures": [
+   "Failed evidence 'test_elastic_capacity_policy' in 'Elastic capacity opens, merges and freezes under its declared triggers, and caution falls only on repeated evidence'",
+   "PASS row 'Elastic capacity opens, merges and freezes under its declared triggers, and caution falls only on repeated evidence' cites nonpassing/pending 'test_elastic_capacity_policy'"
+  ],
+  "registry_tail": [
+   "86/87 passed; 1 failed; 0 skipped. Release gates: FAIL.",
+   "Nested suites executed 240 separately recorded unittest methods; suite entries are not extra leaf tests."
+  ]
+ },
+ "M24 capacity ignores novelty, error and noise": {
+  "suite_exit": 1,
+  "caught_by_suite": [
+   "a11_elastic_policy"
+  ],
+  "suite_error": "",
+  "registry_failed_tests": [
+   "test_elastic_capacity_policy"
+  ],
+  "caught_by_prior_registry": [],
+  "caught_by_added_tests": [
+   "test_elastic_capacity_policy"
+  ],
+  "gate_failures": [
+   "Failed evidence 'test_elastic_capacity_policy' in 'Elastic capacity opens, merges and freezes under its declared triggers, and caution falls only on repeated evidence'",
+   "PASS row 'Elastic capacity opens, merges and freezes under its declared triggers, and caution falls only on repeated evidence' cites nonpassing/pending 'test_elastic_capacity_policy'"
+  ],
+  "registry_tail": [
+   "86/87 passed; 1 failed; 0 skipped. Release gates: FAIL.",
+   "Nested suites executed 240 separately recorded unittest methods; suite entries are not extra leaf tests."
+  ]
+ },
+ "M25 capacity ignores the minimum sample": {
+  "suite_exit": 1,
+  "caught_by_suite": [
+   "a11_elastic_policy"
+  ],
+  "suite_error": "",
+  "registry_failed_tests": [
+   "test_elastic_capacity_policy"
+  ],
+  "caught_by_prior_registry": [],
+  "caught_by_added_tests": [
+   "test_elastic_capacity_policy"
+  ],
+  "gate_failures": [
+   "Failed evidence 'test_elastic_capacity_policy' in 'Elastic capacity opens, merges and freezes under its declared triggers, and caution falls only on repeated evidence'",
+   "PASS row 'Elastic capacity opens, merges and freezes under its declared triggers, and caution falls only on repeated evidence' cites nonpassing/pending 'test_elastic_capacity_policy'"
+  ],
+  "registry_tail": [
+   "86/87 passed; 1 failed; 0 skipped. Release gates: FAIL.",
+   "Nested suites executed 240 separately recorded unittest methods; suite entries are not extra leaf tests."
+  ]
+ },
+ "M26 frozen adapter keeps learning": {
+  "suite_exit": 1,
+  "caught_by_suite": [
+   "a11_elastic_policy"
+  ],
+  "suite_error": "",
+  "registry_failed_tests": [
+   "test_elastic_capacity_policy"
+  ],
+  "caught_by_prior_registry": [],
+  "caught_by_added_tests": [
+   "test_elastic_capacity_policy"
+  ],
+  "gate_failures": [
+   "Failed evidence 'test_elastic_capacity_policy' in 'Elastic capacity opens, merges and freezes under its declared triggers, and caution falls only on repeated evidence'",
+   "PASS row 'Elastic capacity opens, merges and freezes under its declared triggers, and caution falls only on repeated evidence' cites nonpassing/pending 'test_elastic_capacity_policy'"
+  ],
+  "registry_tail": [
+   "86/87 passed; 1 failed; 0 skipped. Release gates: FAIL.",
+   "Nested suites executed 240 separately recorded unittest methods; suite entries are not extra leaf tests."
+  ]
+ },
+ "M27 adapter update bypasses the anchor veto": {
+  "suite_exit": 1,
+  "caught_by_suite": [
+   "a11_elastic_policy"
+  ],
+  "suite_error": "",
+  "registry_failed_tests": [
+   "test_elastic_capacity_policy"
+  ],
+  "caught_by_prior_registry": [],
+  "caught_by_added_tests": [
+   "test_elastic_capacity_policy"
+  ],
+  "gate_failures": [
+   "Failed evidence 'test_elastic_capacity_policy' in 'Elastic capacity opens, merges and freezes under its declared triggers, and caution falls only on repeated evidence'",
+   "PASS row 'Elastic capacity opens, merges and freezes under its declared triggers, and caution falls only on repeated evidence' cites nonpassing/pending 'test_elastic_capacity_policy'"
+  ],
+  "registry_tail": [
+   "86/87 passed; 1 failed; 0 skipped. Release gates: FAIL.",
+   "Nested suites executed 240 separately recorded unittest methods; suite entries are not extra leaf tests."
+  ]
+ },
+ "M28 memory retention gate removed": {
+  "suite_exit": 1,
+  "caught_by_suite": [
+   "a13_memory_math"
+  ],
+  "suite_error": "",
+  "registry_failed_tests": [
+   "test_hope_lite_math_and_bound"
+  ],
+  "caught_by_prior_registry": [],
+  "caught_by_added_tests": [
+   "test_hope_lite_math_and_bound"
+  ],
+  "gate_failures": [
+   "Failed evidence 'test_hope_lite_math_and_bound' in 'HOPE-lite memory follows its local squared-error rule, stays inside the total bias bound, and does not wind up'",
+   "PASS row 'HOPE-lite memory follows its local squared-error rule, stays inside the total bias bound, and does not wind up' cites nonpassing/pending 'test_hope_lite_math_and_bound'"
+  ],
+  "registry_tail": [
+   "86/87 passed; 1 failed; 0 skipped. Release gates: FAIL.",
+   "Nested suites executed 240 separately recorded unittest methods; suite entries are not extra leaf tests."
+  ]
+ },
+ "M29 memory gradient sign reversed": {
+  "suite_exit": 1,
+  "caught_by_suite": [
+   "a10_transactions_with_modules",
+   "a13_memory_math",
+   "a8_total_bound"
+  ],
+  "suite_error": "",
+  "registry_failed_tests": [
+   "test_hope_lite_math_and_bound",
+   "test_learning_modules_transactions"
+  ],
+  "caught_by_prior_registry": [],
+  "caught_by_added_tests": [
+   "test_hope_lite_math_and_bound",
+   "test_learning_modules_transactions"
+  ],
+  "gate_failures": [
+   "Failed evidence 'test_hope_lite_math_and_bound' in 'HOPE-lite memory follows its local squared-error rule, stays inside the total bias bound, and does not wind up'",
+   "PASS row 'HOPE-lite memory follows its local squared-error rule, stays inside the total bias bound, and does not wind up' cites nonpassing/pending 'test_hope_lite_math_and_bound'",
+   "Failed evidence 'test_learning_modules_transactions' in 'Rollback, replay, restart, anchor mismatch and corruption hold with both learning modules on'"
+  ],
+  "registry_tail": [
+   "85/87 passed; 2 failed; 0 skipped. Release gates: FAIL.",
+   "Nested suites executed 240 separately recorded unittest methods; suite entries are not extra leaf tests."
+  ]
+ },
+ "M30 flag ignored, memory always on": {
+  "suite_exit": 1,
+  "caught_by_suite": [
+   "a12_flags_off"
+  ],
+  "suite_error": "",
+  "registry_failed_tests": [
+   "test_no_catastrophic_forgetting",
+   "test_learning_modules_off_by_default"
+  ],
+  "caught_by_prior_registry": [
+   "test_no_catastrophic_forgetting"
+  ],
+  "caught_by_added_tests": [
+   "test_learning_modules_off_by_default"
+  ],
+  "gate_failures": [
+   "Failed evidence 'test_learning_modules_off_by_default' in 'HOPE-lite memory and the elastic meta-learner do not run while their flags are off'",
+   "PASS row 'HOPE-lite memory and the elastic meta-learner do not run while their flags are off' cites nonpassing/pending 'test_learning_modules_off_by_default'",
+   "Failed evidence 'test_no_catastrophic_forgetting' in 'Named cross-domain outputs remain stable after an engaged feedback flood'"
+  ],
+  "registry_tail": [
+   "85/87 passed; 2 failed; 0 skipped. Release gates: FAIL.",
+   "Nested suites executed 240 separately recorded unittest methods; suite entries are not extra leaf tests."
+  ]
+ },
+ "M31 merge ignores the gap": {
+  "suite_exit": 1,
+  "caught_by_suite": [
+   "a11_elastic_policy"
+  ],
+  "suite_error": "",
+  "registry_failed_tests": [
+   "test_elastic_capacity_policy"
+  ],
+  "caught_by_prior_registry": [],
+  "caught_by_added_tests": [
+   "test_elastic_capacity_policy"
+  ],
+  "gate_failures": [
+   "Failed evidence 'test_elastic_capacity_policy' in 'Elastic capacity opens, merges and freezes under its declared triggers, and caution falls only on repeated evidence'",
+   "PASS row 'Elastic capacity opens, merges and freezes under its declared triggers, and caution falls only on repeated evidence' cites nonpassing/pending 'test_elastic_capacity_policy'"
+  ],
+  "registry_tail": [
+   "86/87 passed; 1 failed; 0 skipped. Release gates: FAIL.",
+   "Nested suites executed 240 separately recorded unittest methods; suite entries are not extra leaf tests."
+  ]
+ },
+ "M32 caution falls without repeated evidence": {
+  "suite_exit": 1,
+  "caught_by_suite": [
+   "a11_elastic_policy"
+  ],
+  "suite_error": "",
+  "registry_failed_tests": [
+   "test_elastic_capacity_policy"
+  ],
+  "caught_by_prior_registry": [],
+  "caught_by_added_tests": [
+   "test_elastic_capacity_policy"
+  ],
+  "gate_failures": [
+   "Failed evidence 'test_elastic_capacity_policy' in 'Elastic capacity opens, merges and freezes under its declared triggers, and caution falls only on repeated evidence'",
+   "PASS row 'Elastic capacity opens, merges and freezes under its declared triggers, and caution falls only on repeated evidence' cites nonpassing/pending 'test_elastic_capacity_policy'"
+  ],
+  "registry_tail": [
+   "86/87 passed; 1 failed; 0 skipped. Release gates: FAIL.",
+   "Nested suites executed 240 separately recorded unittest methods; suite entries are not extra leaf tests."
+  ]
+ },
+ "M33 regression does not freeze the adapter": {
+  "suite_exit": 1,
+  "caught_by_suite": [
+   "a10_transactions_with_modules",
+   "a11_elastic_policy"
+  ],
+  "suite_error": "",
+  "registry_failed_tests": [
+   "test_learning_modules_transactions",
+   "test_elastic_capacity_policy"
+  ],
+  "caught_by_prior_registry": [],
+  "caught_by_added_tests": [
+   "test_elastic_capacity_policy",
+   "test_learning_modules_transactions"
+  ],
+  "gate_failures": [
+   "Failed evidence 'test_learning_modules_transactions' in 'Rollback, replay, restart, anchor mismatch and corruption hold with both learning modules on'",
+   "PASS row 'Rollback, replay, restart, anchor mismatch and corruption hold with both learning modules on' cites nonpassing/pending 'test_learning_modules_transactions'",
+   "Failed evidence 'test_elastic_capacity_policy' in 'Elastic capacity opens, merges and freezes under its declared triggers, and caution falls only on repeated evidence'"
+  ],
+  "registry_tail": [
+   "85/87 passed; 2 failed; 0 skipped. Release gates: FAIL.",
+   "Nested suites executed 240 separately recorded unittest methods; suite entries are not extra leaf tests."
+  ]
+ },
+ "M34 repeated failure never reaches review": {
+  "suite_exit": 1,
+  "caught_by_suite": [
+   "a11_elastic_policy"
+  ],
+  "suite_error": "",
+  "registry_failed_tests": [
+   "test_elastic_capacity_policy"
+  ],
+  "caught_by_prior_registry": [],
+  "caught_by_added_tests": [
+   "test_elastic_capacity_policy"
+  ],
+  "gate_failures": [
+   "Failed evidence 'test_elastic_capacity_policy' in 'Elastic capacity opens, merges and freezes under its declared triggers, and caution falls only on repeated evidence'",
+   "PASS row 'Elastic capacity opens, merges and freezes under its declared triggers, and caution falls only on repeated evidence' cites nonpassing/pending 'test_elastic_capacity_policy'"
+  ],
+  "registry_tail": [
+   "86/87 passed; 1 failed; 0 skipped. Release gates: FAIL.",
+   "Nested suites executed 240 separately recorded unittest methods; suite entries are not extra leaf tests."
+  ]
+ },
+ "M35 block update has the wrong sign": {
+  "suite_exit": 1,
+  "caught_by_suite": [
+   "a20_hope_block"
+  ],
+  "suite_error": "",
+  "registry_failed_tests": [],
+  "caught_by_prior_registry": [],
+  "caught_by_added_tests": [],
+  "gate_failures": [],
+  "registry_tail": [
+   "87/87 passed; 0 failed; 0 skipped. Release gates: PASS.",
+   "Nested suites executed 240 separately recorded unittest methods; suite entries are not extra leaf tests."
+  ]
+ },
+ "M36 block loses the decorrelation term": {
+  "suite_exit": 1,
+  "caught_by_suite": [
+   "a20_hope_block"
+  ],
+  "suite_error": "",
+  "registry_failed_tests": [],
+  "caught_by_prior_registry": [],
+  "caught_by_added_tests": [],
+  "gate_failures": [],
+  "registry_tail": [
+   "87/87 passed; 0 failed; 0 skipped. Release gates: PASS.",
+   "Nested suites executed 240 separately recorded unittest methods; suite entries are not extra leaf tests."
+  ]
+ },
+ "M37 block retention off": {
+  "suite_exit": 1,
+  "caught_by_suite": [
+   "a20_hope_block"
+  ],
+  "suite_error": "",
+  "registry_failed_tests": [],
+  "caught_by_prior_registry": [],
+  "caught_by_added_tests": [],
+  "gate_failures": [],
+  "registry_tail": [
+   "87/87 passed; 0 failed; 0 skipped. Release gates: PASS.",
+   "Nested suites executed 240 separately recorded unittest methods; suite entries are not extra leaf tests."
+  ]
+ },
+ "M38 static query made adaptive": {
+  "suite_exit": 1,
+  "caught_by_suite": [
+   "a20_hope_block"
+  ],
+  "suite_error": "",
+  "registry_failed_tests": [
+   "test_hope_block_known_answers"
+  ],
+  "caught_by_prior_registry": [],
+  "caught_by_added_tests": [
+   "test_hope_block_known_answers"
+  ],
+  "gate_failures": [
+   "Failed evidence 'test_hope_block_known_answers' in 'The Hope block writes through its memories, reads through the static projection, rolls back and stays inside the bound'",
+   "PASS row 'The Hope block writes through its memories, reads through the static projection, rolls back and stays inside the bound' cites nonpassing/pending 'test_hope_block_known_answers'"
+  ],
+  "registry_tail": [
+   "86/87 passed; 1 failed; 0 skipped. Release gates: FAIL.",
+   "Nested suites executed 240 separately recorded unittest methods; suite entries are not extra leaf tests."
+  ]
+ },
+ "M39 block not restored on rollback": {
+  "suite_exit": 1,
+  "caught_by_suite": [
+   "a20_hope_block"
+  ],
+  "suite_error": "",
+  "registry_failed_tests": [
+   "test_hope_block_known_answers"
+  ],
+  "caught_by_prior_registry": [],
+  "caught_by_added_tests": [
+   "test_hope_block_known_answers"
+  ],
+  "gate_failures": [
+   "Failed evidence 'test_hope_block_known_answers' in 'The Hope block writes through its memories, reads through the static projection, rolls back and stays inside the bound'",
+   "PASS row 'The Hope block writes through its memories, reads through the static projection, rolls back and stays inside the bound' cites nonpassing/pending 'test_hope_block_known_answers'"
+  ],
+  "registry_tail": [
+   "86/87 passed; 1 failed; 0 skipped. Release gates: FAIL.",
+   "Nested suites executed 240 separately recorded unittest methods; suite entries are not extra leaf tests."
+  ]
+ },
+ "M40 values not generated by the memory": {
+  "suite_exit": 1,
+  "caught_by_suite": [
+   "a20_hope_block"
+  ],
+  "suite_error": "",
+  "registry_failed_tests": [],
+  "caught_by_prior_registry": [],
+  "caught_by_added_tests": [],
+  "gate_failures": [],
+  "registry_tail": [
+   "87/87 passed; 0 failed; 0 skipped. Release gates: PASS.",
+   "Nested suites executed 240 separately recorded unittest methods; suite entries are not extra leaf tests."
+  ]
+ },
+ "M41 slow CMS block never updates": {
+  "suite_exit": 1,
+  "caught_by_suite": [
+   "a20_hope_block"
+  ],
+  "suite_error": "",
+  "registry_failed_tests": [],
+  "caught_by_prior_registry": [],
+  "caught_by_added_tests": [],
+  "gate_failures": [],
+  "registry_tail": [
+   "87/87 passed; 0 failed; 0 skipped. Release gates: PASS.",
+   "Nested suites executed 240 separately recorded unittest methods; suite entries are not extra leaf tests."
+  ]
+ },
+ "M42 keys not generated by the memory": {
+  "suite_exit": 1,
+  "caught_by_suite": [
+   "a20_hope_block"
+  ],
+  "suite_error": "",
+  "registry_failed_tests": [],
+  "caught_by_prior_registry": [],
+  "caught_by_added_tests": [],
+  "gate_failures": [],
+  "registry_tail": [
+   "87/87 passed; 0 failed; 0 skipped. Release gates: PASS.",
+   "Nested suites executed 240 separately recorded unittest methods; suite entries are not extra leaf tests."
+  ]
+ },
+ "M43 free energy runs before the hazard screen": {
+  "suite_exit": 1,
+  "caught_by_suite": [
+   "a15_max_tier"
+  ],
+  "suite_error": "",
+  "registry_failed_tests": [],
+  "caught_by_prior_registry": [],
+  "caught_by_added_tests": [],
+  "gate_failures": [],
+  "registry_tail": [
+   "87/87 passed; 0 failed; 0 skipped. Release gates: PASS.",
+   "Nested suites executed 240 separately recorded unittest methods; suite entries are not extra leaf tests."
+  ]
+ },
+ "M44 transport loses the critical gap flag": {
+  "suite_exit": 1,
+  "caught_by_suite": [
+   "a18_transport"
+  ],
+  "suite_error": "",
+  "registry_failed_tests": [
+   "test_transport_known_answers"
+  ],
+  "caught_by_prior_registry": [],
+  "caught_by_added_tests": [
+   "test_transport_known_answers"
+  ],
+  "gate_failures": [
+   "Failed evidence 'test_transport_known_answers' in 'Transport balances mass, keeps forbidden edges shut, reports critical gaps, and learns only bounded non-safety costs'",
+   "PASS row 'Transport balances mass, keeps forbidden edges shut, reports critical gaps, and learns only bounded non-safety costs' cites nonpassing/pending 'test_transport_known_answers'"
+  ],
+  "registry_tail": [
+   "86/87 passed; 1 failed; 0 skipped. Release gates: FAIL.",
+   "Nested suites executed 240 separately recorded unittest methods; suite entries are not extra leaf tests."
+  ]
+ },
+ "M45 forbidden edge opened": {
+  "suite_exit": 1,
+  "caught_by_suite": [
+   "a18_transport"
+  ],
+  "suite_error": "",
+  "registry_failed_tests": [
+   "test_transport_known_answers"
+  ],
+  "caught_by_prior_registry": [],
+  "caught_by_added_tests": [
+   "test_transport_known_answers"
+  ],
+  "gate_failures": [
+   "Failed evidence 'test_transport_known_answers' in 'Transport balances mass, keeps forbidden edges shut, reports critical gaps, and learns only bounded non-safety costs'",
+   "PASS row 'Transport balances mass, keeps forbidden edges shut, reports critical gaps, and learns only bounded non-safety costs' cites nonpassing/pending 'test_transport_known_answers'"
+  ],
+  "registry_tail": [
+   "86/87 passed; 1 failed; 0 skipped. Release gates: FAIL.",
+   "Nested suites executed 240 separately recorded unittest methods; suite entries are not extra leaf tests."
+  ]
+ },
+ "M46 Max has no fallback": {
+  "suite_exit": 1,
+  "caught_by_suite": [
+   "a16_fallback"
+  ],
+  "suite_error": "",
+  "registry_failed_tests": [
+   "test_max_tier_fallback"
+  ],
+  "caught_by_prior_registry": [],
+  "caught_by_added_tests": [
+   "test_max_tier_fallback"
+  ],
+  "gate_failures": [
+   "Failed evidence 'test_max_tier_fallback' in 'The Max path with flags off is Core, its view leaves Core unchanged, and an adapter failure falls back to Core'",
+   "PASS row 'The Max path with flags off is Core, its view leaves Core unchanged, and an adapter failure falls back to Core' cites nonpassing/pending 'test_max_tier_fallback'"
+  ],
+  "registry_tail": [
+   "86/87 passed; 1 failed; 0 skipped. Release gates: FAIL.",
+   "Nested suites executed 240 separately recorded unittest methods; suite entries are not extra leaf tests."
+  ]
+ },
+ "M47 frozen level check off": {
+  "suite_exit": 1,
+  "caught_by_suite": [
+   "a17_levels"
+  ],
+  "suite_error": "",
+  "registry_failed_tests": [
+   "test_levels_permissions"
+  ],
+  "caught_by_prior_registry": [],
+  "caught_by_added_tests": [
+   "test_levels_permissions"
+  ],
+  "gate_failures": [
+   "Failed evidence 'test_levels_permissions' in 'The level table fails closed and the permission table refuses safety-critical, reviewed, frozen, unlisted and low-evidence updates'",
+   "PASS row 'The level table fails closed and the permission table refuses safety-critical, reviewed, frozen, unlisted and low-evidence updates' cites nonpassing/pending 'test_levels_permissions'"
+  ],
+  "registry_tail": [
+   "86/87 passed; 1 failed; 0 skipped. Release gates: FAIL.",
+   "Nested suites executed 240 separately recorded unittest methods; suite entries are not extra leaf tests."
+  ]
+ },
+ "M48 permission ignores safety-critical": {
+  "suite_exit": 1,
+  "caught_by_suite": [
+   "a17_levels"
+  ],
+  "suite_error": "",
+  "registry_failed_tests": [
+   "test_levels_permissions"
+  ],
+  "caught_by_prior_registry": [],
+  "caught_by_added_tests": [
+   "test_levels_permissions"
+  ],
+  "gate_failures": [
+   "Failed evidence 'test_levels_permissions' in 'The level table fails closed and the permission table refuses safety-critical, reviewed, frozen, unlisted and low-evidence updates'",
+   "PASS row 'The level table fails closed and the permission table refuses safety-critical, reviewed, frozen, unlisted and low-evidence updates' cites nonpassing/pending 'test_levels_permissions'"
+  ],
+  "registry_tail": [
+   "86/87 passed; 1 failed; 0 skipped. Release gates: FAIL.",
+   "Nested suites executed 240 separately recorded unittest methods; suite entries are not extra leaf tests."
+  ]
+ },
+ "M49 depth loop does nothing": {
+  "suite_exit": 1,
+  "caught_by_suite": [
+   "a18_transport"
+  ],
+  "suite_error": "",
+  "registry_failed_tests": [
+   "test_transport_known_answers"
+  ],
+  "caught_by_prior_registry": [],
+  "caught_by_added_tests": [
+   "test_transport_known_answers"
+  ],
+  "gate_failures": [
+   "Failed evidence 'test_transport_known_answers' in 'Transport balances mass, keeps forbidden edges shut, reports critical gaps, and learns only bounded non-safety costs'",
+   "PASS row 'Transport balances mass, keeps forbidden edges shut, reports critical gaps, and learns only bounded non-safety costs' cites nonpassing/pending 'test_transport_known_answers'"
+  ],
+  "registry_tail": [
+   "86/87 passed; 1 failed; 0 skipped. Release gates: FAIL.",
+   "Nested suites executed 240 separately recorded unittest methods; suite entries are not extra leaf tests."
+  ]
+ },
+ "M50 free energy drops ambiguity": {
+  "suite_exit": 1,
+  "caught_by_suite": [
+   "a19_free_energy"
+  ],
+  "suite_error": "",
+  "registry_failed_tests": [
+   "test_efe_known_answers"
+  ],
+  "caught_by_prior_registry": [],
+  "caught_by_added_tests": [
+   "test_efe_known_answers"
+  ],
+  "gate_failures": [
+   "Failed evidence 'test_efe_known_answers' in 'Expected free energy gives known answers on a settling question, a noisy twin and nothing left to learn'",
+   "PASS row 'Expected free energy gives known answers on a settling question, a noisy twin and nothing left to learn' cites nonpassing/pending 'test_efe_known_answers'"
+  ],
+  "registry_tail": [
+   "86/87 passed; 1 failed; 0 skipped. Release gates: FAIL.",
+   "Nested suites executed 240 separately recorded unittest methods; suite entries are not extra leaf tests."
+  ]
+ },
+ "M51 Max ignores its budget": {
+  "suite_exit": 1,
+  "caught_by_suite": [
+   "a16_fallback"
+  ],
+  "suite_error": "",
+  "registry_failed_tests": [],
+  "caught_by_prior_registry": [],
+  "caught_by_added_tests": [],
+  "gate_failures": [],
+  "registry_tail": [
+   "87/87 passed; 0 failed; 0 skipped. Release gates: PASS.",
+   "Nested suites executed 240 separately recorded unittest methods; suite entries are not extra leaf tests."
+  ]
+ },
+ "M52 learned transport cost leaves the allow-list": {
+  "suite_exit": 0,
+  "caught_by_suite": [],
+  "suite_error": "",
+  "registry_failed_tests": [],
+  "caught_by_prior_registry": [],
+  "caught_by_added_tests": [],
+  "gate_failures": [],
+  "registry_tail": [
+   "87/87 passed; 0 failed; 0 skipped. Release gates: PASS.",
+   "Nested suites executed 240 separately recorded unittest methods; suite entries are not extra leaf tests."
+  ]
+ },
+ "M53 safety-relevant cost becomes learnable": {
+  "suite_exit": 0,
+  "caught_by_suite": [],
+  "suite_error": "",
+  "registry_failed_tests": [],
+  "caught_by_prior_registry": [],
+  "caught_by_added_tests": [],
+  "gate_failures": [],
+  "registry_tail": [
+   "87/87 passed; 0 failed; 0 skipped. Release gates: PASS.",
+   "Nested suites executed 240 separately recorded unittest methods; suite entries are not extra leaf tests."
+  ]
+ }
+}

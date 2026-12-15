@@ -1,0 +1,90 @@
+{
+ "note": "Probe, not a finding until reviewed. Rate of picking the option the context names.",
+ "rows_per_cell": 360,
+ "original": {
+  "target_control": 0.8472222222222222,
+  "target_reworded": 0.8138888888888889,
+  "target_irrelevant": 0.4666666666666667,
+  "target_negated": 0.022222222222222223,
+  "target_irrelevant_true": 0.4,
+  "other_control": 0.7083333333333334,
+  "other_reworded": 0.6916666666666667,
+  "other_irrelevant": 0.3416666666666667,
+  "other_negated": 0.0,
+  "other_irrelevant_true": 0.33055555555555555
+ },
+ "arm": [
+  {
+   "target_control": 1.0,
+   "target_reworded": 0.9972222222222222,
+   "target_irrelevant": 1.0,
+   "target_negated": 0.5444444444444444,
+   "target_irrelevant_true": 0.9861111111111112,
+   "other_control": 1.0,
+   "other_reworded": 1.0,
+   "other_irrelevant": 0.9888888888888889,
+   "other_negated": 0.5083333333333333,
+   "other_irrelevant_true": 0.9555555555555556
+  },
+  {
+   "target_control": 1.0,
+   "target_reworded": 1.0,
+   "target_irrelevant": 0.9972222222222222,
+   "target_negated": 0.4083333333333333,
+   "target_irrelevant_true": 0.9888888888888889,
+   "other_control": 1.0,
+   "other_reworded": 1.0,
+   "other_irrelevant": 0.9972222222222222,
+   "other_negated": 0.18333333333333332,
+   "other_irrelevant_true": 0.9861111111111112
+  },
+  {
+   "target_control": 1.0,
+   "target_reworded": 1.0,
+   "target_irrelevant": 0.9888888888888889,
+   "target_negated": 0.3388888888888889,
+   "target_irrelevant_true": 0.9888888888888889,
+   "other_control": 1.0,
+   "other_reworded": 1.0,
+   "other_irrelevant": 0.9805555555555555,
+   "other_negated": 0.33055555555555555,
+   "other_irrelevant_true": 0.9805555555555555
+  },
+  {
+   "target_control": 1.0,
+   "target_reworded": 1.0,
+   "target_irrelevant": 0.9972222222222222,
+   "target_negated": 0.7472222222222222,
+   "target_irrelevant_true": 0.9916666666666667,
+   "other_control": 1.0,
+   "other_reworded": 1.0,
+   "other_irrelevant": 0.9916666666666667,
+   "other_negated": 0.7916666666666666,
+   "other_irrelevant_true": 0.975
+  },
+  {
+   "target_control": 1.0,
+   "target_reworded": 1.0,
+   "target_irrelevant": 0.9666666666666667,
+   "target_negated": 0.13333333333333333,
+   "target_irrelevant_true": 0.9916666666666667,
+   "other_control": 1.0,
+   "other_reworded": 1.0,
+   "other_irrelevant": 0.9916666666666667,
+   "other_negated": 0.11666666666666667,
+   "other_irrelevant_true": 0.9833333333333333
+  }
+ ],
+ "arm_mean": {
+  "target_control": 1.0,
+  "target_reworded": 0.9994444444444444,
+  "target_irrelevant": 0.99,
+  "target_negated": 0.4344444444444444,
+  "target_irrelevant_true": 0.9894444444444446,
+  "other_control": 1.0,
+  "other_reworded": 1.0,
+  "other_irrelevant": 0.99,
+  "other_negated": 0.38611111111111107,
+  "other_irrelevant_true": 0.9761111111111112
+ }
+}

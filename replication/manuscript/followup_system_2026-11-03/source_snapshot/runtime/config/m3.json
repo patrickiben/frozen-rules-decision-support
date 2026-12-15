@@ -1,0 +1,19 @@
+{
+  "beta_short": 0.90,
+  "beta_mid": 0.990,
+  "beta_long": 0.999,
+  "weight_short": 0.20,
+  "weight_mid": 0.30,
+  "weight_long": 0.50,
+  "learning_rate": 0.001,
+  "retention_alpha": 0.999,
+  "orthogonality_damping_factor": 0.25,
+  "associative_keying_enabled": true,
+  "key_components": [
+    "parameter_name",
+    "domain_cluster",
+    "failure_mode",
+    "environment_class",
+    "user_skill"
+  ]
+}

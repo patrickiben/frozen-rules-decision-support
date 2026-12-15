@@ -1,0 +1,51 @@
+{
+  "method": "Built-in browser: the same comparison run over document.body.innerText, because these sites return 403 to the script. Recheck by hand when a page changes.",
+  "sources": {
+    "nhtsa_winter": {
+      "checked_on": "2026-11-01",
+      "quotes": {
+        "nhtsa_battery": "67e33a66937529342444a8e15bb3c0941defc671ed93316368560d3ac204503a",
+        "nhtsa_cold_tires": "73d8a12281189f795806267fc1d8c9afacb010a694ad6e8b31c91698e73c0e64",
+        "nhtsa_coolant": "cf6bd7523ceba8bbd5db811557dd24cd7fdc606122aaba0077bc4618bd79b0d9",
+        "nhtsa_enclosed": "da62f4545b75d2ea2d42b31ef6e2ed31992aeacd7234a2ae2ce6c9166ff6f517",
+        "nhtsa_ev": "ced0dcfb30608d808af75ece84cb7ec4e03c59b8500cac7360b32b1de4a5cef0",
+        "nhtsa_ev_charged": "fe194bfb63fc35d747b15336f1db4ba22ab667c02c6bea82a7f83fb3ca1e9657",
+        "nhtsa_fluid": "a73e4a4ab280efdde2582ceffdf0496422d8943d68ff9532503a06732814897e",
+        "nhtsa_gas": "b33f55b8c36475650343c162dcbd3556814f73c57404d3e16fd0b6fb40acf315",
+        "nhtsa_kit_comfort": "25f9ddbc4dc8960b5f281ab6502c531bab593487c0cd81bcb0c09f20cab05e6a",
+        "nhtsa_kit_medical": "4826b9d6821f3523da308f1cac2830b26ae5a3e4fbe9ac8e40b4606c87939b1f",
+        "nhtsa_kit_phone": "fdb6497a471ffe6b96c0c2aa09c1e59f0cd179515c65862972faf88ed5414dd1",
+        "nhtsa_kit_safety": "d9586a67f7ce8a8e04baa0ce6d02aee64c91f2b67593dd496d8e2f16159c54b2",
+        "nhtsa_kit_snow": "af0101dad0c9c58b1068171539bac55cc7a64191e26d2f10429d9e63ded08865",
+        "nhtsa_kit_traction": "66dff95f96b4680b69afdd37c0e078000116d0c2301dddd522d44139ecbc2dfc",
+        "nhtsa_lights": "52a27a8dcf48deda234852b9bc3879eea8aa33a121f8290c35fddc3c85a1d276",
+        "nhtsa_not_tire_number": "ca68a683703b2320c578054409b19b86623dac9d39c899b2f6eabc3eac3ecf0b",
+        "nhtsa_penny": "a40e6800ef751f7948c5b4c48da263ebfba2a5c2161acea3271b19fc684bf3f6",
+        "nhtsa_penny_result": "7b46951cc9c4cbef4827533f98b12428fcdc0a239677c93c1c57825c7d2d0571",
+        "nhtsa_pressure": "c18f302d232a60a84a21f74a44a23982b33e04fd887794d12be7d2961e42dd0b",
+        "nhtsa_rotation": "f1304a6f8202b85afd3a459b734493069c5edbeb989c6bd5bd2980530ff996d6",
+        "nhtsa_stay": "19193c2b7d3b5c072514102fdf69aa8bc5811bb8ec750f23dbe6c2bc9638d358",
+        "nhtsa_temp_drop": "48aafcca3340e41be0b4c6ace14e16fa6287b1de1fa1e17be130d88929f11ad6",
+        "nhtsa_tread": "cfde4e67baae56fc1b1289d4009990de2578d833f426f0601844bce6b0a3e23a",
+        "nhtsa_uneven": "c8cc0d89b27aa3d3ef957ca21701c59298bc33d79b150a67f413a3f3451850dc",
+        "nhtsa_visible": "a8b6397d3f81e1d99b0cd76f379f1c0277dcedfec68ea8f4bb8336570358dde6",
+        "nhtsa_wipers": "80ed744ed2216e239e935a24a623478d8147f5815b41c051e569912d5fb9088e"
+      },
+      "url": "https://www.nhtsa.gov/winter-driving-tips"
+    },
+    "osha_flood": {
+      "checked_on": "2026-11-01",
+      "quotes": {
+        "osha_flood_abandon": "1eb17ef00297ffb1e2fe684dcb7876fa11834a57874fa80a106b09fb1196e3d7",
+        "osha_flood_power_lines": "a69fdbec407e343d93d1ed0b7b568abd6c5c401a19c43a444557b410763e0c8e"
+      },
+      "url": "https://www.osha.gov/flood/response"
+    },
+    "mat_atwood_paracord": {
+      "checked_on": "2026-11-01",
+      "quotes": {
+        "mat_atwood_paracord_atwood_550_paracord_tensile": "3055138dd6aa452ff9d02a90047f38a02f0b14fd7589ebed45217e359579c453"
+      }
+    }
+  }
+}

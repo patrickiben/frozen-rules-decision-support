@@ -1,0 +1,49 @@
+{
+ "kind": "hope",
+ "optimizer": "m3",
+ "iterations": 300,
+ "lr": 0.0003,
+ "batch": 16,
+ "length": 160,
+ "val_loss": 0.9895913998285929,
+ "val_baseline": 0.2594295345660713,
+ "loss_minus_baseline": 0.7301618652625216,
+ "low": 0.6827893716593584,
+ "high": 0.7695664041986068,
+ "val_regret": 0.17533806670043206,
+ "seconds": 353,
+ "skipped_gradients": 0,
+ "history": [
+  {
+   "iteration": 100,
+   "train_loss": 0.6463711261749268,
+   "val_loss": 0.6095994909604391,
+   "val_baseline": 0.25901824509104093,
+   "val_gain": -0.35058124586939815,
+   "val_regret": 0.17305095386173988,
+   "seconds": 108,
+   "skipped": 0
+  },
+  {
+   "iteration": 200,
+   "train_loss": 0.9470416307449341,
+   "val_loss": 0.9912533064683279,
+   "val_baseline": 0.2575960606750515,
+   "val_gain": -0.7336572457932764,
+   "val_regret": 0.17179302366243468,
+   "seconds": 225,
+   "skipped": 0
+  },
+  {
+   "iteration": 300,
+   "train_loss": 1.0448020696640015,
+   "val_loss": 0.9895913998285929,
+   "val_baseline": 0.2594295345660713,
+   "val_gain": -0.7301618652625216,
+   "val_regret": 0.17533806670043206,
+   "seconds": 351,
+   "skipped": 0
+  }
+ ],
+ "parameters": 21859
+}
