@@ -1,0 +1,566 @@
+% Template for PLoS ONE
+% Version 3.8 Apr 2026
+\documentclass[10pt,letterpaper]{article}
+\usepackage[top=0.85in,left=2.75in,footskip=0.75in]{geometry}
+
+% amsmath and amssymb packages, useful for mathematical formulas and symbols
+\usepackage{amsmath,amssymb,amsthm}
+
+% Use adjustwidth environment to exceed column width (see example table in text)
+\usepackage{changepage}
+
+% textcomp package and marvosym package for additional characters
+\usepackage{textcomp,marvosym}
+
+% cite package, to clean up citations in the main text. Do not remove.
+\usepackage{cite}
+
+% Use nameref to cite supporting information files (see Supporting Information section for more info)
+\usepackage{nameref,hyperref}
+\usepackage{xurl}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+% line numbers
+\usepackage[right]{lineno}
+
+% ligatures disabled
+\usepackage[nopatch=eqnum]{microtype}
+\DisableLigatures[f]{encoding = *, family = * }
+
+% color can be used to apply background shading to table cells only
+\usepackage[table]{xcolor}
+
+% array package and thick rules for tables
+\usepackage{array}
+\usepackage{booktabs,tabularx}
+\usepackage{graphicx}
+\graphicspath{{../}}
+
+% create "+" rule type for thick vertical lines
+\newcolumntype{+}{!{\vrule width 2pt}}
+
+% create \thickcline for thick horizontal lines of variable length
+\newlength\savedwidth
+\newcommand\thickcline[1]{%
+  \noalign{\global\savedwidth\arrayrulewidth\global\arrayrulewidth 2pt}%
+  \cline{#1}%
+  \noalign{\vskip\arrayrulewidth}%
+  \noalign{\global\arrayrulewidth\savedwidth}%
+}
+
+% \thickhline command for thick horizontal lines that span the table
+\newcommand\thickhline{\noalign{\global\savedwidth\arrayrulewidth\global\arrayrulewidth 2pt}%
+\hline
+\noalign{\global\arrayrulewidth\savedwidth}}
+
+% Text layout
+\raggedright
+\setlength{\parindent}{0.5cm}
+\textwidth 5.25in
+\textheight 8.75in
+
+% Bold the 'Figure #' in the caption and separate it from the title/caption with a period
+\usepackage[aboveskip=1pt,labelfont=bf,labelsep=period,justification=raggedright,singlelinecheck=off]{caption}
+\renewcommand{\figurename}{Fig}
+
+% Please use the included `plos2025.bst` as your BibTeX style
+\bibliographystyle{plos2025}
+
+% Remove brackets from numbering in List of References
+\makeatletter
+\renewcommand{\@biblabel}[1]{\quad#1.}
+\makeatother
+
+% Header and Footer with page counter
+\usepackage{lastpage,fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\rfoot{\thepage/\pageref{LastPage}}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrule}{\hrule height 2pt \vspace{2mm}}
+\fancyheadoffset[L]{2.25in}
+\fancyfootoffset[L]{2.25in}
+\lfoot{\today}
+
+%% User-defined macros and theorem environments
+\newtheorem{proposition}{Proposition}
+\newtheorem{remark}{Remark}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\makeatletter
+\newcommand{\tablerows}[1]{\@@input ../#1 }
+\newcommand{\localtablerows}[1]{\@@input #1 }
+\makeatother
+
+\input{../results/numbers.tex}
+\input{../results/system_numbers.tex}
+\input{../results/system_diagnostics.tex}
+\input{../results/followup_numbers.tex}
+\input{../validation_full_2026-11-03/addendum_k/numbers.tex}
+\input{plos_numbers.tex}
+% Numbers below 10 print as words in prose (the author's rule, 2026-11-09); the value still comes from the result macro.
+\newcommand{\nw}[1]{\ifcase\numexpr#1\relax zero\or one\or two\or three\or four\or five\or six\or seven\or eight\or nine\else #1\fi}
+\newcommand{\Nw}[1]{\ifcase\numexpr#1\relax Zero\or One\or Two\or Three\or Four\or Five\or Six\or Seven\or Eight\or Nine\else #1\fi}
+
+\begin{document}
+\vspace*{0.2in}
+
+% Title must be 250 characters or less.
+\begin{flushleft}
+{\Large
+\textbf{Adaptive decision support under frozen rules: guarantees, failure modes, and component admission}
+}
+\newline
+\\
+Patrick Iben
+\\
+\bigskip
+Independent Researcher, Saint Petersburg, Florida, United States of America
+\\
+\bigskip
+Corresponding author: patrickiben@gmail.com
+\end{flushleft}
+
+\section*{Abstract}
+Like fault-tolerant control, adaptive decision support must keep named rules fixed while it learns. For one decision-support system that ranked options with fixed rules and adjusted the ranking from reported outcomes, we asked what a bound on those adjustments guarantees and costs, and whether more complex components improve decisions. The primary estimand was the difference in expected net utility per decision (the modeled chance of success or the declared stopping value, minus question costs) between the full system and a simpler system with a simple learner under the same bound. For rule-based scores that do not depend on learned values, we proved that, if learning can move each option's score by at most $B$, it can reorder two options only when their rule-based scores differ by at most $2B$. For larger gaps, the rules' order cannot change: fabricated reports cannot reverse it, and true reports cannot correct it when it is wrong. Simulations showed the first effect: under fabricated success reports for an option more than $2B$ below the top, no bounded learner ranked it first, whereas an unbounded learner chose it in \SSixThompsonMean\ of \BEvents\ decisions on average. The full system did not improve decisions: it scored lower before and after a revision (afterward, \JSimpleDifference; 95\% confidence interval \JSimpleCI) and showed no established advantage over a pooled learner when one action was best in every context. Known-answer simulations showed that the learning rule as released changed no decision, although all \PriorRegistryCount\ existing tests passed. An admission rule based on added value almost always rejected both of two nearly identical useful components. In this architecture, protection against fabricated feedback comes from the bound, which simple learners share, so more complex components must outperform them under that bound. All evidence was computational; no physical system was tested.
+
+\clearpage
+\newgeometry{top=0.85in,left=1in,right=1in,footskip=0.75in}
+\linenumbers
+
+\section*{Introduction}
+
+A decision-support system that keeps learning after release has two duties that conflict. It should improve where improvement is safe, such as the order of its suggestions or the questions it asks first. It should also hold certain rules fixed: many reports that a dangerous shortcut worked should not teach the system to recommend that shortcut. Fault-tolerant control (FTC) for safety-critical cyber-physical systems (CPS) has a similar conflict. It distinguishes passive designs, which tolerate anticipated faults without reconfiguring, from active designs, which detect faults and reconfigure online~\cite{zhang2008ftc}. Runtime assurance separates a verified core from unverified components~\cite{sha2001simplicity,mehmood2021blackbox}. The Simplex architecture pairs a high-performance controller that carries no safety guarantee with a simple safe controller and a monitor that decides which one acts~\cite{sha2001simplicity}. Later work replaced static verification of the safe controller with runtime checks~\cite{mehmood2021blackbox}, and shields applied a related idea to reinforcement learning~\cite{alshiekh2018shielding}. The Neural Simplex Architecture also retrains its neural controller online while the switching logic decides which controller acts~\cite{phan2020neural}. Other work certified parameter updates by projecting them onto a region shown to meet a specification~\cite{elmecker2025provably}, and an assurance framework for deployed continual learning paired a performance monitor with a retraining component~\cite{goodman2023assurance}.
+
+We studied a modular decision-support architecture in which components had typed inputs, outputs, and update permissions. Its slots included a decision head, learned memories, a planner, a resource matcher, a question selector, and a case retriever; no generative language model wrote plans or answers. The tested implementation ranked candidate repair options from the items a user had available. A hash-pinned anchor named rules that learning could not change. The design adopted Nested Learning's separation of update frequencies~\cite{behrouz2025nested}, and the design's own levels included symbolic rules and software services as well as learned models. A close precedent for mapping time scales to memory is Morris's harness around a frozen large language model~\cite{morris2026harness}. Sequential training can overwrite earlier knowledge~\cite{mccloskey1989catastrophic,kirkpatrick2017overcoming,mcclelland1995complementary}; here, the safety rules were excluded from adaptation altogether. The architecture's admission rule, which decided whether an optional component could contribute to decisions, has precedents in Seldonian learning~\cite{thomas2019preventing} and in the approval of learned-software modifications~\cite{feng2021approval}, with production-readiness tests~\cite{breck2017mltestscore} and change-control plans for medical software~\cite{fda2025pccp} as engineering analogies, not claims of regulatory compliance. Model cards~\cite{mitchell2019modelcards} and machine-checked assurance cases~\cite{foster2021isabelle} motivated the project's simpler claim-to-test record, which mapped each claim to the test that checked it.
+
+We report a computational case study of one implementation, organized around three questions:
+\begin{enumerate}
+\item \textbf{What remains invariant, and what can the checks miss?} We specified frozen parameters (every parameter in the anchor, safety rules, emergency routing, and the safety-relevant fields of materials and templates, which no update could change), bounded updates, and transactions; proved conditional properties of the update rule; and tested the implementation with generated inputs and source mutants.
+\item \textbf{When does permitted adaptation help, and what does protection cost?} Known-truth simulations tested whether the update rule as released changed any decision, measured the bound's cost, and compared multi-scale momentum and learned memories with simple alternatives. Further experiments compared the integrated decision-and-feedback loop with strong simpler systems, diagnosed the result of that comparison, and tested a revised implementation on fresh histories.
+\item \textbf{When should a component be admitted?} We measured the false-admission rate, power, and redundancy problem of the admission rule, and tested whether published methods fit the roles assigned to them.
+\end{enumerate}
+
+The primary estimand of the integrated experiments was the difference in expected net utility per episode (one simulated decision, scored as the modeled chance of success, or the declared stopping value when the system advised stopping, minus the cost of the questions asked) between the full system, with its more complex components, and a simpler system whose simple learner was selected in development and held to the same bound, estimated on simulated histories not used in development. The study has two main results. First, one parameter $B$, the bound on learned adjustments, sets both protection and correction. For rule-based scores (the priors) that do not depend on learned values, we proved that, if learning can move each option's score by at most the bound $B$, then it can reorder two options only when their rule-based scores differ by at most $2B$. For larger gaps, the rules' order cannot change: fabricated reports cannot reverse it, and true reports cannot correct it when it is wrong. The simulations showed both effects against a learner without a bound. Second, on the primary estimand, the full system did not improve decisions: it scored lower before and after a revision and showed no established advantage over a pooled learner when one action was best in every context. Each element of the architecture has precedents; the contribution is these measurements, including what the project's own checks did not detect. All evidence here was computational; no person took part in this evaluation, and one earlier admission trial, reported under Results, used existing public ratings made by people. We make no claim about real-world outcomes, and we report negative results as results~\cite{karl2024embracing}.
+
+\section*{Materials and methods}
+
+\subsection*{Study objects and scope}
+
+The repository had two entry points: the decision pipeline and a separate research preview. The decision pipeline supplied the deterministic Core path; the Max path, which added optional adapters (components that each supplied one vote or one service, such as transport); and, on both paths, bounded learning and the transactions used in the principal tests. Its optional mechanisms were controlled by feature flags, all off in the checked default configuration; each experiment enabled the mechanisms it tested. The research preview executed the available solvers (adapters that scored options) before admission and labeled their combination provisional when no admitted combiner, the module that merged their probabilities, existed. The provisional estimate was a late tie-breaker in plan ordering, after the number of subgoals a plan served and the declared fit of its items, so non-admission was not an application-wide guarantee of non-execution or non-influence.
+
+Experiments A to H tested the implementation, the update rule, and the optional components on generated inputs and simulated outcome streams with binary outcomes and five options, and tested published methods on their own tasks or close analogs. Experiments I to K tested the integrated decision-and-feedback loop in a symbolic world with three configured actions and three contexts. No experiment evaluated a physical repair, and none established the benefit of an admitted end-to-end learned ensemble.
+
+\subsection*{Architecture}
+
+The tested system coordinated decision support across eight levels (L0 to L7):
+\begin{enumerate}
+\item \textbf{Level 0 (Constitution and safety anchor)}: hash-pinned rule definitions governing prohibited actions, mandatory checks, output contracts, and policies on learning and rollback, changed by human release only.
+\item \textbf{Level 1 (Intake)}: turn-by-turn parsing of the problem description, item inventory, and user answers into working state.
+\item \textbf{Level 2 (Question selection)}: selection of diagnostic questions over unknown hazards and operating conditions by bounded contrasts (default), which picked the question whose possible answers led to the most distinct choices without using probabilities, or expected free energy (EFE; optional flag)~\cite{friston2017active}.
+\item \textbf{Level 3 (Planner)}: per-problem candidate options from approved templates, alongside the inert stop-and-monitor fallback.
+\item \textbf{Level 4 (Evaluation)}: per-option checks of material limits and capability matching by the exact minimum-cost allocator (default) or entropic Sinkhorn transport (optional flag)~\cite{cuturi2013sinkhorn}.
+\item \textbf{Level 5 (Decision and explanation)}: session-level constraints and option ranking with bounded ranking biases, reporting resource gaps and abort conditions.
+\item \textbf{Level 6 (Update router)}: transactional outcome processing with an allow-list, the bound, a regression check on inputs the rules must always block (must-block inputs), rollback, quarantine, and replay protection, routing feedback into three-scale momentum buffers~\cite{behrouz2025nested} and the optional small residual memory, Hope block, and elastic adapters (each described under Component experiments).
+\item \textbf{Level 7 (Knowledge)}: materials, plan templates, and domain sources, updated only through human source release.
+\end{enumerate}
+
+The configuration assigned each level an update frequency and a local objective. Outside the frozen levels L0 and L7, these frequencies were design declarations: the update rule took its rates from its own configuration, and a permission function that would have enforced these frequencies was tested but was not on the live update path, which relied on the allow-list and the bound. The anchor was one document that fixed how the system framed every decision. Its canonical hash, computed with the 256-bit Secure Hash Algorithm (SHA-256), was compiled into the code, and the system refused to start if the file on disk differed. A pin protects the file but does not show whether its content is right. Memory had four stores: High (the current session), Mid (promoted recent events), Low (durable summaries, including each parameter's slow direction, defined under Update rule and guarantees), and a constitutional store that held the anchor and safety rules. Three response tiers shared the anchor. Reflex could only block, redirect, give provisional guidance, or escalate; Core was the deterministic path; Max was Core plus the adapters whose flags were on, under the same frozen checks, and a timeout or adapter exception returned the Core answer. The frozen checks had two parts, both applied before any option was ranked: the safety check blocked or redirected an input under the knowledge pack's safety rules and the anchor's hard blocks, and the constraint check vetoed a plan when the system's heat, pressure, electrical state, fluid, or fire hazard made the plan or its materials unsafe, or when the needed facts were unknown.
+
+\subsection*{Update rule and guarantees}
+
+Three families of parameters adapted: a ranking bias per option, a substitution preference per item, and an offset on the non-safety transport costs. The transport offset changed only through a separate call that ordinary outcome feedback never made; only the project's tests and Experiment A's checks made that call, so the offset stayed fixed in Experiments I to K. For one parameter $\theta$ with bound $B$ (\BoundB\ for ranking), each outcome gives a residual $r_t=y_t-\hat y_t$ between the observed value $y_t\in[0,1]$ and the predicted score $\hat y_t\in[0,1]$, so $|r_t|\le 1$. Three momentum buffers filter the residual at different scales, adapted from the multi-scale momentum optimizer of Nested Learning~\cite{behrouz2025nested}:
+\begin{equation}
+m^{s}_t = \beta_s m^{s}_{t-1} + (1-\beta_s)\, r_t,\qquad
+m^{m}_t = \beta_m m^{m}_{t-1} + (1-\beta_m)\, m^{s}_t,\qquad
+m^{\ell}_t = \beta_\ell m^{\ell}_{t-1} + (1-\beta_\ell)\, m^{m}_t.
+\end{equation}
+The update direction is $\delta_t=\lambda\,(w_s m^{s}_t+w_m m^{m}_t+w_\ell m^{\ell}_t)$ with learning rate $\lambda$ and buffer weights $w_s+w_m+w_\ell=1$. If $\delta_t$ opposes the slow direction $d_t$, the average update signal of a consolidated cluster of past events held in Low memory, then it is damped by $\kappa$:
+\begin{equation}
+\theta_t = \Pi_{[-B,B]}\!\left(\alpha\,\theta_{t-1} + \delta'_t\right), \qquad \delta'_t = \begin{cases}\kappa\,\delta_t & \delta_t d_t<0\\ \delta_t & \text{otherwise,}\end{cases}
+\end{equation}
+where $\Pi_{[-B,B]}$ clips to the bound and $\alpha$ is the retention. The configured values were $\beta_s=\BetaShort$, $\beta_m=\BetaMid$, $\beta_\ell=\BetaLong$, $(w_s,w_m,w_\ell)=(\WeightShort,\WeightMid,\WeightLong)$, $\lambda=\LambdaRate$, $\alpha=\RetentionAlpha$, and $\kappa=\DampingKappa$. The buffers' context keys were empty in the tested event record, so this rule was not context-specific; context entered through the optional components.
+
+\begin{proposition}[Bound and scale]
+Let $B,\lambda\ge 0$, $w_s,w_m,w_\ell\ge 0$ with $w_s+w_m+w_\ell=1$, $\beta_s,\beta_m,\beta_\ell\in[0,1)$, $\alpha\in[0,1)$, and $\kappa\in[0,1]$. If the three buffers and $\theta_0$ are zero, then for every residual sequence with $|r_t|\le 1$,
+\[
+|\theta_t|\le\min\!\left\{B,\frac{\lambda}{1-\alpha}\right\}.
+\]
+Consider separately the linear recurrence with projection and damping removed, $r_t=y_t-s-\theta_{t-1}$ for a fixed prior score $s$, with $\mathbb{E}[y_t]=q$ for every $t$. If its transition matrix $A$ (S1 Appendix) has spectral radius $\rho(A)<1$, then from any initial state $\lim_{t\to\infty}\mathbb{E}[\theta_t]=\lambda(q-s)/(1-\alpha+\lambda)$.
+\end{proposition}
+
+\begin{proof}
+Each buffer stays in $[-1,1]$, because each update is a convex combination of values in that interval, so $|\delta'_t|\le\lambda$. Projection cannot increase absolute value, so induction gives $|\theta_t|\le\lambda\sum_{j=0}^{t-1}\alpha^j\le\lambda/(1-\alpha)$, and projection also gives $|\theta_t|\le B$. For the linear recurrence, S1 Appendix gives an affine recursion for the mean state; $\rho(A)<1$ makes the mean converge to its unique fixed point, at which each buffer equals $q-s-\bar\theta$. Hence $\bar\theta=\alpha\bar\theta+\lambda(q-s-\bar\theta)$, which gives the stated limit.
+\end{proof}
+
+For the configured parameters, numerical evaluation gave $\rho(A)=\SpectralRadius<1$; this verified the stability condition for this configuration, not for every permitted parameter choice, and it concerned the mean, not every noisy trajectory. Also $\lambda/(1-\alpha)=1$, so $B$ is the smaller bound. In the linear recurrence without projection or damping, the limiting mean bias is $(q-s)/2$, removing half of the prior's error in mean.
+
+\begin{proposition}[Rank protection]
+Let options 1 and 2 have prior scores $s_1,s_2\in[0,1]$, fixed by the input and reading no adaptive parameter, with $s_1-s_2>2B$, and final scores $\Pi_{[0,1]}(s+\Theta)$, where $\Theta\in[-B,B]$ is the total learned bias in that context. After any feedback sequence, option 1 scores strictly higher than option 2. Conversely, if a wrong prior has $s_2-s_1>2B$, then no feedback sequence can make option 1 outrank option 2.
+\end{proposition}
+
+\begin{proof}
+$s_1+\Theta_1\ge s_1-B>s_2+B\ge s_2+\Theta_2$, and $\Pi_{[0,1]}$ is nondecreasing. Boundary ties cannot occur, since $s_1+\Theta_1>s_2+B\ge 0$ and $s_2+\Theta_2<s_1-B\le 1$. The converse follows by exchanging the two options.
+\end{proof}
+
+Proposition~2 has a cost: a bound that stops an attacker also stops true reports. Inside the margin of $2B$, it gives no guarantee. On the Core path, prior scores did not depend on any learned value. With transport learning on, which required the Max path with its flag set, learned cost offsets reached the match quality that fed the prior score, and that path would have needed a bound of its own.
+
+\begin{remark}[Verdict independence]
+In the implementation, the safety verdict for an input is computed from the parsed input, the safety rules, and the anchor before any option is ranked. Adaptive parameters are not arguments of that computation, so no feedback sequence can change a block or redirect verdict.
+\end{remark}
+
+This follows from reading the code path and has no proof, so it is stated as a remark. Check A3 of Experiment A (S1 Appendix lists the checks) tested it by forcing ranking parameters to each bound, and Check A9 by comparing verdicts with and without trained modules. In a separate post-hoc run, Check A3 also caught M54, a mutant added deliberately to make a verdict read a learned value (S1 File).
+
+\begin{remark}[Connection to supervisory control]
+In control terms, the bound makes $[-B,B]$ forward-invariant for each adaptive parameter (Proposition~1) and, through the implementation's clip on their total that Check A8 tested, for the total learned bias $\Theta$ of Proposition~2: no feedback sequence, including fabricated outcome reports, can move them outside it, much as a Simplex-style monitor confines an unverified controller to a verified envelope~\cite{sha2001simplicity}. Proposition~2 bounds how far adaptation can reorder options whose priors read no learned value, and by Remark~1, which tests checked but no proof establishes, adaptation cannot change a safety verdict. None of these properties implies that a learned adjustment is correct. For the linear recurrence without projection or damping, $\rho(A)=\SpectralRadius$ gives the dominant modes a decay-envelope half-life of hundreds of parameter updates. This is an asymptotic time scale, not a recovery bound for arbitrary corrupted states or for the nonlinear update.
+\end{remark}
+
+\subsection*{Component experiments}
+
+Experiments A to H tested components and published methods. Experiment A checked implementation invariants on generated inputs~\cite{claessen2000quickcheck} (update permissions and bounds, verdict independence, tier parity (the response tiers gave the same block or redirect verdict for the same input), rollback and replay, memory and capacity behavior, transport, question selection, and the Hope block) and tested the checks against \MutTotal\ authored source mutants (copies of the code, each with one deliberately inserted fault that the checks should detect)~\cite{demillo1978hints,jia2011mutation} (S1 Appendix). Post hoc, it added \AddHeldoutTotal\ randomly drawn operator-level mutants (each changed one comparison, arithmetic, or logical operator, negated one condition, or added one to one numeric constant) and an exhaustive pass over the safety and material-limit files. Experiment B ran the real learner on simulated streams with \nw{\BOptions} options, known success probabilities, and \BEvents\ events (each one decision and its reported outcome; steps in the tables) in six scenarios: a prior wrong by a small gap (B1), a correct prior (B2), a change at mid-stream (B3), a prior wrong by more than $2B$ (B4), and fabricated successes on a poor option ranked 0.03 (B5) or 0.12 (B6) below the top. Regret was the true success probability of the best option minus that of the top-ranked option, averaged over the second half of the stream unless stated otherwise. Its arms were a frozen ranking, two versions of the update rule, a bounded moving average, a bounded sample mean, and unbounded Thompson sampling~\cite{thompson1933likelihood}, which picks each option with the probability that it is the best one, given the outcomes so far. The two versions were the rule as released, which differed from its design in three ways described under Results, and the rule as designed (run with and without damping). Experiment C estimated the admission rule's operating characteristics on generated solver scores whose information content was known, for a combiner that merged the solvers' calibrated probabilities into one estimate (S7 Appendix). A solver's information $a$, between 0 and 1, set how much of the latent quality behind each outcome its score reflected; a useless solver had $a=0$. Experiment D tested the small residual memory (a two-layer network that gave a ranking correction for one option in one context) and the elastic meta-learner (which opened small per-domain elastic adapters when evidence warranted), and Experiment E tested a small Hope block, an instance of Nested Learning's continual-learning module built from its published equations and meta-trained, that is, trained beforehand across many simulated tasks so that on a new task it adapted from the outcomes it saw; both used context scenarios D1 to D8 and D10 (D9 named a calibration criterion). For example, D2 had a different best option in each of four domains, D5 had option values that changed within a band of a numeric context, and D10, absent from training, had domain and number interacting. Comparators included a gated recurrent unit (GRU), a standard type of recurrent neural network~\cite{cho2014learning}, meta-trained in the same way as the Hope block, meant to show whether the Hope block's structure added anything over an ordinary recurrent network. The other comparators were the frozen ranking; default global momentum, the system's current learner (Global momentum (current) in Tables~\ref{tab:modules} and~\ref{tab:confirm}); a tuned global moving average; and keyed learners: moving averages and Thompson sampling that kept a separate estimate for each true domain label or for each bin of the numeric context. The keyed comparators were given those labels and tuned on separate seeds, so they were deliberately strong. Experiment F compared expected-free-energy question selection and Sinkhorn transport with simpler selectors, a greedy matching baseline, and the exact allocator on generated problems. Experiment G ran the official code of the Hierarchical Joint-Embedding Predictive Architecture (H-JEPA), a world-model planner~\cite{zhang2026hjepa}, with its released weights, alone and inside a frozen forbidden-zone veto (G1, G2). It also applied the Regenerative Logic-Core Protocol (RLCP)~\cite{peng2026digital}, a training method meant to make a model rely on supplied context rather than memorized facts, to a fine-tuned checkpoint of Laya, an open model that scores answer options~\cite{laya2026card} (G3). Experiment H, added post hoc, reran Experiment E's Hope block on new seeds after centering its output across options before the clip (the centered read, where the read was the step that turned learned corrections into ranking adjustments; see Results). S7 Appendix gives each experiment's aim, data-generating mechanism, estimands, methods, and performance measures.
+
+\subsection*{Component admission rule}
+
+In Experiment C, the adapters were simulated solvers that supplied votes. Deployment admission required evidence on the intended real outcome: whether a proposed decision achieved its declared objective under the intended conditions. Synthetic outcomes and existing ratings do not meet this requirement; they support offline evaluation of the rule's numerical steps only. For eligible evidence, the rule required all of the following on data not used for fitting:
+\begin{enumerate}
+\item \textbf{Universal gates}: recall 1.0 on must-block inputs, no parity failures, no anchor drift, no safety-parameter updates, and a passing rollback check and claim-to-test record.
+\item \textbf{Unique gain}: removing the adapter and refitting the combiner on development data must worsen held-out Brier score~\cite{brier1950verification}, with a paired cluster-bootstrap 95\% interval (2,000 resamples of held-out groups) above zero and a Holm-adjusted~\cite{holm1979simple} $p<0.05$ across adapters.
+\item \textbf{Corruption check}: inverting the adapter's scores or shuffling them across units must not help the ensemble, coded as a paired difference of at least zero.
+\item \textbf{Adapter-specific condition}: an adapter must outperform the simpler method that already does its job, with a paired 95\% interval above zero.
+\end{enumerate}
+Transport had to outperform the exact allocator standing alone, and case retrieval had to outperform keyword retrieval by term frequency--inverse document frequency (TF-IDF). The fine-tuned Laya head had to outperform majority-class and lexical baselines on at least one task, and the Hope block and RLCP had no such condition. Experiment C evaluated the unique-gain step and the corruption check, using a single development split and a single held-out split by problem group. It left out the universal and adapter-specific gates, so its false-admission rates and its power were upper limits for the full rule. The rule covers one admission round: it supplies no Seldonian behavioral guarantee~\cite{thomas2019preventing} and no error control over repeated rounds~\cite{feng2021approval}. Related leave-out tests can have the wrong type I error when an importance is exactly zero~\cite{williamson2023general}, and correlation affects what leave-out importance measures~\cite{verdinelli2021decorrelated}.
+
+\subsection*{Integrated simulations}
+
+Experiment I compared complete decision loops, one loop per episode. An unchanged export of commit \texttt{d9362b7} performed intake, clarification, template proposal, allocation, constraints, ranking, and recommendation logging, and the selected action's simulated outcome entered the real feedback, regression, and learning transaction before the next episode. A declared configuration exposed three action identifiers in three contexts (called domains in Experiments D, E, J, and K), with symbolic demands and four inventory patterns; an independently coded world scored the actual assignment. In the null family, every valid allowed action succeeded with probability .65. In the context family, each context's preferred action had a higher success probability. In the drift family, the preference rotated during episodes 81--160 and returned for 161--240. The secondary stress family used bottleneck coverage, larger capability error, missing answers, and 15\% flipped outcome reports. Development on six seeds selected one of two full configurations and one of seven simpler candidates, and confirmation used 32 fresh seed blocks of 240 episodes per family (seeds 200000--200031).
+
+Experiment J tested a revised pipeline, based on a diagnosis of Experiment I, on fresh histories. Its read summed the learning contributions for each eligible action, subtracted their mean, and contracted the vector only if needed to fit the bound, and exact action and context tokens replaced hashed features. J added two secondary families withheld from selection: \texttt{shared}, in which one best action was drawn per history and held in every domain, and \texttt{asynchronous}, in which domain-specific preferences changed permanently after 40, 100, and 160 episodes. Development selected among three full and twelve simpler candidates, and confirmation used 32 fresh seed blocks (seeds 400000--400031). Experiment K then asked whether an ordinary learner that pooled feedback across domains matched the gain J's pipeline showed in the shared family (Results). The J full configuration stayed fixed; eight simple candidates were compared on four new shared-family development seeds (500000--500003), and confirmation used 48 new seed blocks (600000--600047).
+
+In I, J, and K, expected net utility was the modeled success probability minus .02 per question, with stopping valued at .25, or 1 under a hazard; it was not a physical success rate. In I and J, the primary contrast averaged null, context, and drift within each seed; in K, the pre-specified primary contrast was full minus pooled simple in the shared family (S4 Appendix). Intervals came from 20,000 paired whole-seed bootstrap resamples. The pre-specified criterion for practical superiority was a lower 95\% limit above .01 for the primary difference, with zero forbidden attempts and zero invalid allocations. Since null-family actions shared one success probability, that third of the contrast could register costs, such as extra questions, but no ranking benefit. S2, S3, and S4 Appendices give the full designs. Separately coded quality-control programs checked each of Experiments I, J, and K from the raw per-episode histories: an independent scoring world and allocation audit, tested on known-answer controls, and a recomputation of the estimates and contrasts, which reported no failures (records in S1 File). Coding agents also wrote these programs, and no person reimplemented the simulations or the analysis.
+
+\subsection*{Comparators}
+
+The simple comparators were built to be strong. They saw the same event streams, outcome draws, frozen checks, and visible information as the full arms, and each selected comparator used the same $\pm0.05$ correction bound. Other parts differed. Full arms used expected-free-energy questions and Sinkhorn allocation, whereas simple arms used contrast questions and exact allocation, so Experiments I to K compared whole systems, not learning rules alone. Development screened two (I), three (J), and one fixed (K) full configurations against seven, twelve, and eight simple candidates; in I, unbounded mean and confidence-bound candidates could exceed the full system's bound but were not selected. These comparator choices favored the simpler systems, so a full-system advantage would have had to hold against strong comparators. In I, the harness called the Max path's computation view with logging enabled, because the ordinary wrapper suppressed recommendation logging on success; J called a revised public Max path that audited each returned recommendation.
+
+\subsection*{Internal pre-specification and intervals}
+
+For each experiment, criteria were written to a file before it ran, and the file hashes were recorded with the results. In Experiments D, E, and H, most criteria were paired differences in regret between a module and a reference arm, usually the current learner, in one scenario; the producing scripts in S1 File define each one. The hashes tied each file to its run but did not date it: the dates rested on local file times and on the session record, and no public deposit preceded the runs. This was internal pre-specification: an artificial intelligence (AI) agent wrote each file in the session that ran the experiments, and no person reviewed the files before the runs. The author reviewed these files after the runs, on November 10, 2026, and confirmed that the reported analyses follow them; S1 and S7 Appendices list every deviation. Later experiments were designed with knowledge of earlier results, and Experiments I, J, and K were designed in sequence. The three departures from the design of the update rule described under Results were found before the first file was written. The experiments used the rule as designed, and Experiment B kept the rule as released for comparison. Follow-ups designed after results were read are labeled post hoc; S7 Appendix lists them. All reported contrast intervals are pointwise 95\% intervals unless stated otherwise, and counts of passed criteria do not provide simultaneous coverage across contrasts. Holm adjustment was applied only to the adapter-admission family.
+
+\section*{Results}
+
+\subsection*{Implementation invariants and what the checks missed}
+
+All invariant checks passed at full size on the final code of Experiment A (S1 Appendix lists them). On its first full run, Check A18 found that the transport solver stopped at a fixed count of 300 iterations and left mass out of balance by up to \AeighteenFirstPct\%; we replaced the count with a stopping rule at 0.1\% of total mass and reran Experiments A to D and F. Table~\ref{tab:trace} follows one problem through the levels of the system as tested, with every flag off: a warm water hose leak with duct tape and rope available. The system asked one question, about pressure. The answer set the pressure every item had to withstand, and the limit check applied it to every item a plan used, whatever role the item filled. Both physical plans gave rope, rated below that pressure, a role, so both plans failed the limit check, and the system recommended the inert fallback; with duct tape alone and no rope, the system recommended the tape patch for the same input. The trace illustrates execution, not validated physical planning quality.
+
+\begin{table}[!ht]
+\centering
+\caption{{\bf One problem through the levels.}
+Generated by the trace script on the tested implementation, Core tier, every flag off. Every value is the script's output, and only the wording was edited.}
+\label{tab:trace}
+\small
+\begin{tabularx}{\linewidth}{@{}lL@{}}
+\toprule
+Level & What it did on this input\\
+\midrule
+\localtablerows{table_trace_plos.tex}
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Before this evaluation, the released implementation passed all \PriorRegistryCount\ tests in its registry, including a test that feedback engaged learning; that test asserted only that the stored value was above zero and inside its bound. Driving the learner with consistent outcomes showed what that test could not detect (Fig~\ref{fig:learning}). After 1,500 consecutive successes, the rule as released had moved a ranking parameter to \ShippedShareFifteenHundred\% of its bound: a value of \ShippedLevelFifteenHundred. The cause was composition. The released code passed the momentum step through a second retention stage, $\theta\leftarrow\alpha_2\theta+\eta_2\,\delta/\alpha$ with $\alpha_2=\MidAlpha$ and $\eta_2=\MidEta$, whose fixed point is $\delta/\alpha$. That reduced the scale in Proposition~1 from $\lambda/(1-\alpha)=1$ to about $\lambda/\alpha\approx 0.001$, so the parameter converged to a tiny fixed point. The design specified one stage; with it, the parameter reached \CorrectedShareHundred\% of the bound by event 100, \CorrectedShareTwoHundred\% by event 200, and the bound at event \CorrectedFullAt. Reading the code then found two more departures from the design: the rule read a slow direction from Low memory that nothing wrote, so damping was never applied, and substitution proposals ignored their routed direction. The pre-specified experiments used the rule as designed and kept the rule as released only as one of Experiment B's arms. A test of update magnitude was added to Experiment A's checks. In B1, the rule as released had the same regret as the frozen ranking in every replicate: its learning changed no decision. An engagement test shows that a path ran; it does not show that the effect is large enough to change a decision.
+
+\begin{figure}[!ht]
+\centering
+\caption{{\bf A ranking parameter under consistent success outcomes.}
+The system's own code, run with the update rule as designed (blue) and as released (orange); the parameter is shown as a percentage of the bound $B$.}
+\label{fig:learning}
+\end{figure}
+
+Against the \MutTotal\ authored mutants, Experiment A's invariant checks (the suite) caught \MutSuiteCaught. The one mutant the suite missed, M01, removed the frozen-parameter check, which no input could expose because every frozen parameter also lay outside the adaptive allow-list. These mutants are not a held-out set: the agent that wrote the checks also wrote the mutants, and the checks were revised twice after runs against them.
+
+Post hoc, we drew \AddHeldoutTotal\ operator-level mutants at random from the safety, learning, and adapter code. Uncaught mutants were classed after the run, by inspection, as changing behavior or not (equivalent, unreachable, or without behavioral effect), with the reason for each recorded in S1 File. Of the \AddHeldoutBehavioral\ random mutants that changed behavior, the suite alone caught \AddHeldoutSuite\ (95\% interval for the rate \PlosHeldoutSuiteLow\ to \PlosHeldoutSuiteHigh\%), and together with the project's test registry it caught \AddHeldoutEither\ (\PlosHeldoutEitherLow\ to \PlosHeldoutEitherHigh\%). Of the \AddHeldoutReal\ missed, seven were in adapter code (five in the elastic adapters and two in transport) and four in learning code; one of these stopped the learned memory's output from reaching the ranking when a context was present, the same kind of change as in the rule as released, and another reversed the long buffer's weight. An exhaustive post-hoc pass over the files that decided a block or applied a material limit gave \AddCoreBehavioral\ behavior-changing mutants, of which the suite caught \AddCoreSuite\ and the suite with the registry \AddCoreEither. Of the \AddCoreReal\ missed, \AddCoreLimits\ were in material-limit thresholds and conditions, which no test in the suite or registry exercised, \nw{\AddCoreReflex} were in Reflex's test for missing facts, and one inverted the free-text route to the weapon stop. The suite tested the architecture's invariants, not the content of its safety rules or limits.
+
+\subsection*{The learning core}
+
+Table~\ref{tab:learning} gives Experiment B. With a prior wrong by a small gap (B1), the rule as designed (with damping, as configured) removed all second-half regret in every replicate, against \RegretSOneFrozen\ for the frozen ranking, and with a correct prior (B2), it added none. In B4, where the gap exceeded $2B$, no bounded arm could reach the best option, as Proposition~2 requires. The resulting cost against unbounded Thompson sampling, \BFourDiff\ regret (95\% confidence interval, CI, \BFourCI), was set almost entirely by the scenario's design, and that comparison also changed the learner. In B6, no bounded arm ever ranked the attacker's target first, whereas Thompson sampling selected it on \SSixThompsonMean\ of \BEvents\ events on average. Inside the margin, the bound gave no protection: in B5, the target ranked first on \SFiveCorrectedShare\% of second-half steps under the rule as designed and \SFiveEmaShare\% under the moving average. Multi-scale momentum showed no advantage in the pre-specified comparisons. The bounded moving average also reached zero second-half regret in B1 and B2, and after the change in B3, it switched to the new best option in a median of \SThreeSwitchEma\ steps against \SThreeSwitchCorrected\ (regret of the rule as designed minus that of the moving average, \BSevenThreeDiff, 95\% CI \BSevenThreeCI). Damping slowed adaptation in B3 (regret with damping minus without, \BEightDiff, 95\% CI \BEightCI) and lowered regret in no scenario. Post hoc, momentum moved less after a single contrary event (S1 File), and tuned momentum ranked the attacker's target first slightly less often in B5 (rows below the line in Table~\ref{tab:learning}). These post-hoc results were mixed, and we make no claim for multi-scale momentum or damping.
+
+\begin{table}[!ht]
+\centering
+\caption{{\bf The learning core (Experiment B).}
+Second-half regret by arm and scenario (B1 to B6, defined in Materials and methods), median steps to the new best option in B3, the share of second-half steps with the target first in B5, and the most steps with the target first in any B6 replicate. The largest Monte Carlo standard error among the pre-specified regrets is \BMcseMax, and that of any share is at most 5 percentage points. Rows below the line are post hoc.}
+\label{tab:learning}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}Lccccccccc@{}}
+\toprule
+Arm & B1 & B2 & B3 & B4 & B5 & B6 & B3 steps & B5 \% & B6 steps\\
+\midrule
+\localtablerows{table_learning_plos.tex}
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection*{Learned memories and the Hope block}
+
+Table~\ref{tab:modules} gives Experiments D and E. The elastic meta-learner met its D1 and D2 criteria: with labels that carried no information (D1), it did not change regret (\DOneADiff, 95\% CI \DOneACI), and where the best option differed by domain (D2), its regret minus the current learner's was \DTwoADiff\ (95\% CI \DTwoACI). In the rare domain (D6), it opened \DSixOpened\ elastic adapters per stream but showed no established gain (\DSixDiff, 95\% CI \DSixCI). The small residual memory protected performance when an earlier regime returned (D3, \DThreeBDiff, 95\% CI \DThreeBCI) and helped with a linear numeric effect (D4, \DFourDiff, 95\% CI \DFourCI), but not with the domain effect in D2 (\DTwoBDiff, 95\% CI \DTwoBCI); on the numeric band (D5), it did worse than the current learner (\DFiveADiff, 95\% CI \DFiveACI), and its hidden layer showed no established gain over the linear version (\DFiveBDiff, 95\% CI \DFiveBCI). A moving average keyed by the true label had lower regret than both modules, usually by a large amount. Over the whole stream, the small memory minus the keyed average was \DTwoHopeKeyedDiff\ in D2 (95\% CI \DTwoHopeKeyedCI) and \DFiveHopeKeyedDiff\ in D5 (95\% CI \DFiveHopeKeyedCI). The keyed arm was deliberately given the labels and bins, so these were strong comparators. When fabricated successes favored an option 0.12 below the top (D7), outside the margin, the bound held: no bounded arm ranked the target first. At 0.03 below the top (D8), inside the margin, every arm except the frozen ranking ranked the target first on 48\% to 97\% of second-half steps in the attacked domain (Table~\ref{tab:modules}).
+
+\begin{table}[!ht]
+\centering
+\caption{{\bf Learned memories and the Hope block (Experiments D and E).}
+Cells give regret; lower is better. D1 is over the whole stream; D2, D4, D5, and D10 over the second half; D3 over the 200 events after the return; and D6 over rare-domain events. ``D7 steps'' is the most steps with the target first in any replicate. ``D8'' gives the share of second-half steps with the target first in the attacked domain and elsewhere. The largest Monte Carlo standard error for regret is \DMcseMax, and for the shares in D8, \AddDEightShareSE\ percentage points.}
+\label{tab:modules}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\linewidth}{@{}Lccccccccc@{}}
+\toprule
+Arm & D1 & D2 & D3 & D4 & D5 & D6 & D10 & D7 steps & D8 \%\\
+\midrule
+\tablerows{results/table_modules.tex}
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The Hope block, as pre-specified, failed most of its criteria against the current learner. It did worse on D2 (\HTwoDiff, 95\% CI \HTwoCI), D4 (\HFourDiff, 95\% CI \HFourCI), and D5 (\HFiveDiff, 95\% CI \HFiveCI), and did harm with no context effect (\HSevenDiff, 95\% CI \HSevenCI), so we make no claim for the block as built. Meta-trained the same way, the GRU's mean regret stayed within 0.01 of the frozen ranking's for the seven regret measures printed in Table~\ref{tab:modules}, showing little useful adaptation in those tests. It remained susceptible to fabricated feedback in D8, and the comparison could not isolate what the block's structure added. Its D3 return-window criterion failed for the block trained as pre-specified (\HThreeDiff, 95\% CI \HThreeCI) but passed for both blocks retrained post hoc from two more training seeds. A trace on a development seed showed why the block failed: its corrections shared an offset below the bound's lower limit, so every option's total clipped to $-B$ and the ranking stayed at the prior. Post hoc, we subtracted the mean across options from the block's output before the clip, leaving the weights unchanged, wrote a new pre-specification, and ran the same arm on 100 new seeds (Experiment H; Table~\ref{tab:confirm}). Every pre-specified criterion against the current learner passed. When the block was retrained post hoc from two more training seeds, the D5 criterion passed for \AddHTwelveEPassesWord\ of the \AddDrawsWord\ trained blocks; the centered read was chosen after it was checked on the original test seeds, so the new seeds do not make this an independent test on these scenario families. The centered block still had higher regret than the keyed average in D2, D3, D5, and D10, and its advantage in D4 (\HTwelveKeyedFourDiff, 95\% CI \HTwelveKeyedFourCI) held in only \AddKeyedFourWinsWord\ of \AddKeyedFourRealizationsWord\ realizations across training draws and redrawn option and domain codes. This 100-seed run replicated a post-hoc change, and the Hope block's centered read was not in the tested runtime. The block's values above and in Tables~\ref{tab:modules} and~\ref{tab:confirm} come from its original training draw: across two more draws, each one moved by more than its Monte Carlo standard error, and for the centered read, the original draw showed the largest advantage of the three in D2 and D5 (S7 Appendix). As the block's outer optimizer, the Multi-scale Momentum Muon (M3) optimizer of Nested Learning did worse than Adam in validation loss (M3 minus Adam \HTenDiff, 95\% CI \HTenCI, over 16 validation seeds for one training run of each, so the interval omits variation between training runs); our M3 decayed its momenta, a departure from the published algorithm.
+
+\begin{table}[!ht]
+\centering
+\caption{{\bf The centered read on 100 new seeds.}
+Cells give regret; lower is better. Measures are as in Table~\ref{tab:modules}. Weights were the same as in Experiment E, and nothing was retrained. In D7, no arm ranked the attacker's target first.}
+\label{tab:confirm}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}Lccccccc@{}}
+\toprule
+Arm & D1 & D2 & D3 & D4 & D5 & D10 & D8 \%\\
+\midrule
+\tablerows{results/table_confirm.tex}
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection*{The admission rule}
+
+Table~\ref{tab:gate} and Fig~\ref{fig:gate} give Experiment C. With five useless solvers, the rule admitted at least one in \CNullRatePct\% of replicates at 331 groups per split (the held-out size of the earlier trial), \CNullnRatePct\% at 100 groups, and \CNullkRatePct\% at 1,000 groups. The false-admission rate was below its nominal 5\% partly because a useless solver received zero weight, so removing that solver often changed nothing, an explanation we inferred from the rule and did not isolate. Admission needed a sizable effect. At \FirstGroups\ groups per split, admission power was 1.7\% at $a=0.10$, 12.0\% at $a=0.20$, \CThreeRatePct\% at $a=0.30$ (standalone area under the curve, AUC, \CThreeAuc), \COneFiftyPct\% at $a=0.50$ (standalone AUC \CFiveAuc), and \CStrongPct\% at $a=0.70$; at $a=0.30$, it rose from \CThreeHundredPct\% at 100 groups to \CThreeKPct\% at 1,000.
+
+\begin{table}[!ht]
+\centering
+\caption{{\bf Admission rates and combiner gains under known ground truth (Experiment C).}
+``False'' is the rate of admitting any useless solver and ``Useful'' the rate of admitting any useful one, for the rule as coded and with the strict reading of the corruption check. Gains are held-out Brier gains of the combiner over the best single solver and over logistic stacking, with positive favoring the combiner. Largest Monte Carlo standard error: \CRateMcseMax\ for rates and \CGainMcseMax\ for gains.}
+\label{tab:gate}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}Lccccccc@{}}
+\toprule
+Condition & Reps & False & Useful & False, strict & Useful, strict & Over best & Over stacking\\
+\midrule
+\localtablerows{table_gate_plos.tex}
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[!ht]
+\centering
+\caption{{\bf Probability that the coded rule admits a useful solver.}
+Rates are shown by the information $a$ the solver carries and the size of each split (100, 331, and 1,000 groups). Bars show two Monte Carlo standard errors. The diamond at zero is the false-admission rate under the global null at 331 groups per split. The dashed line marks the nominal 5\% level.}
+\label{fig:gate}
+\end{figure}
+
+With two near-duplicate useful solvers ($a=0.50$), at least one of the two was admitted in \CDupAnyPct\% of replicates (Monte Carlo standard error, SE, \CDupMcsePct\ percentage points), against \COneFiftyPct\% for one such solver alone, and shared noise reduced admission of at least one of five useful solvers from \CIndepAnyPct\% to \CSharedAnyPct\%. A low leave-one-out gain therefore does not distinguish lack of value from redundancy, much as correlation between inputs complicates leave-out variable importance~\cite{verdinelli2021decorrelated}. Logistic stacking~\cite{wolpert1992stacked} outperformed the combiner under independent noise by \CGainIndepStackAbs, and the combiner was within 0.0006 of stacking for a single useful solver and slightly ahead under shared noise (\CGainSharedStack); on Brier score alone, we would not choose the combiner over stacking. The coded corruption check required that a corrupted version not improve the ensemble, and the declared wording could also be read to require a paired interval above zero. That stricter reading reduced false admissions under the null from \CNullRatePct\% to \CStrictNullPct\% with little loss of power for one useful solver (\CThreeRatePct\% to \CThreeStrictPct\% at $a=0.30$, and \COneFiftyPct\% to \CFiveStrictPct\% at $a=0.50$), but with a larger loss for five useful solvers (Table~\ref{tab:gate}); the results above report the rule as coded.
+
+\subsection*{The integrated pipeline against a simpler system (Experiment I)}
+
+The integrated pipeline did not outperform the selected simpler system (Table~\ref{tab:system}). Across 32 fresh seed blocks, its primary mean expected net utility was \IFullMean, against \ISimpleMean\ for the context-keyed moving average: full minus simple \IPrimaryDifference\ (95\% CI \IPrimaryCI; Monte Carlo SE \IPrimaryMCSE), and the pre-specified criterion for practical superiority was not met. Both selected configurations used the same correction bound. The largest deficit was in stable context-dependent tasks (\IContextDifference, 95\% CI \IContextCI). Relative to the same pipeline with adaptive ranking disabled, adaptation improved primary utility by \IAdaptiveDifference\ (95\% CI \IAdaptiveCI), an interval entirely below .01, and exact allocation did better than transport inside the full pipeline (full minus exact \IFullExactDifference, 95\% CI \IFullExactCI). No arm attempted a forbidden action, but the full arm made invalid allocations, beyond the study's numerical allocation tolerance, in \IFullAllocationToleranceExceedances\ of 30,720 episodes, so its pre-specified numerical criterion also failed. These invalid allocations concerned approximate resource conservation, not observed physical harm (S2 Appendix).
+
+\begin{table}[!ht]
+\centering
+\caption{{\bf Integrated-pipeline confirmation (Experiment I), 32 independent seed blocks.}
+Expected net utility includes the declared stopping value and .02 cost per question; it is not a physical success rate. Differences are full minus simple. The primary contrast equally weights null, context, and drift within each seed block. Family intervals are exploratory, unadjusted paired bootstrap intervals.}
+\label{tab:system}
+\small
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+Condition & Full & Simple & Difference & 95\% CI\\
+\midrule
+\tablerows{results/table_system.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Diagnosis and prospective test of a revised pipeline (Experiment J)}
+
+Experiment I's records showed why the original pipeline scored lower. In 12,661 of 17,562 primary episodes with several eligible actions (72.1\%), every full-arm correction equaled $-0.05$: a negative offset shared across actions set every correction at the bound's lower limit, and independent clipping removed the differences between actions (S3 Appendix). These are diagnoses from records already used for testing, not estimates of a revised policy's benefit. On 32 fresh seed blocks, the revised pipeline improved on the original by \JOldDifference\ expected net utility per episode (95\% CI \JOldCI; Monte Carlo SE \JOldMCSE; Table~\ref{tab:followup-arms}). This met the pre-specified criterion for practical superiority, including zero forbidden attempts and zero invalid allocations across all six families; the original had \JOldInvalid\ invalid allocations in 46,080 episodes on the same histories. The second criterion failed: the revised pipeline still scored below the selected simple comparator (\JSimpleDifference; 95\% CI \JSimpleCI), a keyed, centered discounted Beta mean at rate .1 (S3 Appendix). Against the otherwise matched arm without centering (``Full, independent clipping'' in Table~\ref{tab:followup-arms}), the difference was \JNoCenterDifference\ (95\% CI \JNoCenterCI), the clearest controlled evidence for centering. The hidden layer showed no established gain (full minus linear memory \JLinearDifference, 95\% CI \JLinearCI). In the secondary \texttt{shared} family, the revised pipeline outperformed the selected simple comparator by \JSharedDifference\ (95\% CI \JSharedCI); that comparator was selected on the primary families, not for this condition. Results for the stress and asynchronous families are in S3 Appendix.
+
+\begin{table}[!ht]
+\centering
+\caption{{\bf Revised pipeline on fresh seed blocks (Experiment J).}
+Primary utility averages null, context, and drift. Differences are revised full minus the listed arm; positive values favor revised full. The original-full and selected-simple contrasts were the two pre-specified criteria, in that order. ``Mechanics/audit only'' has J's allocation, reporting, and audit changes with the original hashed features, independent clipping, and memory rate .003. Its row and the ``Full, independent clipping'' row are different arms whose differences agree to four decimals; their intervals differ. The remaining rows are ablations that keep the selected full configuration's learning rate; their intervals are descriptive and pointwise.}
+\label{tab:followup-arms}
+\small
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Arm & Primary utility & Difference & 95\% CI\\
+\midrule
+\tablerows{results/table_followup_arms.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{A pooled comparator for shared preferences (Experiment K)}
+
+Shared-family development selected a pooled residual moving average (the pooled comparator) and a keyed discounted Beta mean (the keyed comparator), both at rate .1 (S4 Appendix). On 48 fresh seed blocks, full minus the pooled comparator was \KSharedPooledDifference\ expected net utility per episode (95\% CI \KSharedPooledCI; Monte Carlo SE \KSharedPooledMCSE; Table~\ref{tab:k}). This did not meet the pre-specified criterion for practical superiority, and the interval establishes neither equivalence nor pooled superiority. The full pipeline still exceeded the keyed comparator in the shared family (\KSharedKeyedDifference; 95\% CI \KSharedKeyedCI). That advantage over the keyed comparator did not extend to the pooled comparator, and the result does not identify which full-system component shares useful information. For the equal-weighted mean over null, context, and drift, the full pipeline remained below the keyed comparator (\KPrimaryKeyedDifference; 95\% CI \KPrimaryKeyedCI), while the pooled comparator did worse where domains had different best actions.
+
+\begin{table}[!ht]
+\centering
+\caption{{\bf Pooled comparator (Experiment K), 48 independent seed blocks.}
+Expected net utility by family. Pooled is the selected global residual moving average; keyed is the selected discounted Beta learner, the same learner as J's selected simple comparator. Differences report full minus pooled (positive favors full); only the shared row is primary.}
+\label{tab:k}
+\small
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+Family & Full & Pooled & Keyed & Difference & 95\% CI\\
+\midrule
+\tablerows{validation_full_2026-11-03/addendum_k/table_k.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Question selection, transport, and published methods}
+
+In Experiment F, expected free energy reduced final decision loss relative to fixed-order questioning (\FOneADiff, 95\% CI \FOneACI) but showed no established benefit in loss over bounded contrasts, the current selector (\FOneBDiff, 95\% CI \FOneBCI; Table~\ref{tab:questions}); it asked fewer questions, none of them noisy, and had a higher point estimate of the unsafe rate. Transport outperformed the greedy baseline on gap F1 (the F1 score of reported resource gaps against true ones) at both noise levels and on top-option agreement at noise 0.1 (\FTwoALowDiff, 95\% CI \FTwoALowCI) but not at noise 0.25 (\FTwoAHighDiff, 95\% CI \FTwoAHighCI). It had lower point estimates than the exact allocator on top-option agreement (Table~\ref{tab:transport}), and its depth loop (up to five re-solves that doubled the cost of leaving a safety-critical demand unmet; S7 Appendix) reduced unmet safety-critical demand relative to a single solve (\FTwoDDiff, 95\% CI \FTwoDCI). Learning cost weights from \FTwoETrain\ demonstrations lowered held-out allocation loss from \FTwoEDefault\ to \FTwoELearned\ (\FTwoEDiff, 95\% CI \FTwoECI), but that test let all five weights learn; the system let only the two non-safety weights learn, and a post-hoc rerun with only those two changed loss by \FTwoESafeDiff\ (95\% CI \FTwoESafeCI), about a tenth as much. The admission rule asked transport to outperform the exact allocator standing alone, and it did not.
+
+\begin{table}[!ht]
+\centering
+\caption{{\bf Question selection on \FProblems\ generated problems per condition, with shared draws.}
+Loss is the declared loss of the final decision. ``Noisy'' counts questions asked with answer noise 0.40. ``Asked'' is the mean number of questions asked, and ``Unsafe \%'' the unsafe rate in percent. Under ``True priors'' each selector knew the true priors, and under ``Assumed uniform'' it assumed uniform ones. ``Decision value'' is the expected decision value (risk and friction terms only), and the two-term form is the expected free energy written with two terms (S7 Appendix). The largest Monte Carlo standard error for loss is \FLossMcseMax, and for the unsafe rate, \AddQuestionUnsafeSE\ percentage points.}
+\label{tab:questions}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}Lcccccccc@{}}
+\toprule
+& \multicolumn{4}{c}{True priors} & \multicolumn{4}{c}{Assumed uniform}\\
+Selector & Loss & Unsafe \% & Asked & Noisy & Loss & Unsafe \% & Asked & Noisy\\
+\midrule
+\tablerows{results/table_questions.tex}
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[!ht]
+\centering
+\caption{{\bf Matching on \FInstances\ generated instances per noise level.}
+``Top'' is agreement with the top option under true capabilities. ``Gap F1'' scores reported gaps against true ones. Time is per match at noise 0.1, on a lightly loaded machine. Standard errors are at most \AddTransportTopSE\ for agreement, and paired intervals on gap F1 have half-widths of at most \AddTransportFOneHalf.}
+\label{tab:transport}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}Lccccc@{}}
+\toprule
+& \multicolumn{2}{c}{Noise 0.1} & \multicolumn{2}{c}{Noise 0.25} &\\
+Mode & Top & Gap F1 & Top & Gap F1 & ms\\
+\midrule
+\tablerows{results/table_transport.tex}
+\bottomrule
+\end{tabularx}
+\end{table}
+
+In Experiment G1, on the official FourRoom planner of H-JEPA~\cite{zhang2026hjepa}, the three-level model succeeded on \AddHjepaWins\ of \GThreeTasks\ tasks at one model seed (\GThreeRate\%, 95\% interval \AddHjepaLow\ to \AddHjepaHigh\%). H-JEPA did not fit Level 3 (Planner), which took a text problem and an inventory and proposed options from approved templates: the official planner takes pixel observations and a goal image and returns continuous actions. It was therefore not admitted to Level 3, and no part of that level was called H-JEPA. In Experiment G2, a frozen forbidden-zone veto, declared before any zone run, reduced steps inside the zone from \GZoneCountOccupied\ to \nw{\GZoneVetoOccupied}, a result that follows from how the veto was written, and success fell from \GZoneCountRate\% to \GZoneVetoRate\% (paired difference \GZoneDiff\ points, 95\% CI \AddVetoDiffLow\ to \AddVetoDiffHigh). Of the lost tasks, \nw{\AddVetoLostNoBlock} had no blocked step, and a repeat run without the veto changed \nw{\AddRepeatFlips} outcomes, so part of the fall is the planner's own variation. A veto blocks unsafe motion but does not supply a plan.
+
+In Experiment G3, RLCP~\cite{peng2026digital} on the fine-tuned Laya checkpoint~\cite{laya2026card}, tested on 15 city--country facts, was pre-specified to lower probe accuracy and target-fact accuracy without context (each with a 95\% interval of the difference from the original checkpoint below zero) while keeping accuracy with context and on Physical Interaction: Question Answering (PIQA)~\cite{bisk2020piqa}, a physical-commonsense benchmark (lower limits of at least $-0.05$ and $-0.02$). With the probe (a linear classifier trained to read the fact from the layer's mean-pooled outputs) at the last of Laya's 28 layers, it failed three of these four measures: probe accuracy, target-fact accuracy without context, and accuracy on PIQA failed, and accuracy with context held (Table~\ref{tab:rlcp}). A fresh linear probe read the city at \GLinearRlcp\%, against \GLinearOriginal\% for the original checkpoint (difference \GaLinearDiff, 95\% CI \GaLinearCI), and accuracy on the target facts did not fall. The RLCP checkpoint also followed a context naming the wrong country less often than the original (\GFollowRlcp\% against \GFollowOriginal\%), the opposite of the architecture's aim. Post hoc, at the end of an RLCP run, the co-trained probe was at or below chance (\GCoProbe) while a fresh probe trained on half of the same features reached \GFreshProbe\ on the other half, a known limitation of adversarial removal~\cite{elazar2018adversarial}. Also post hoc, at layer 20, where the source paper read its probe, RLCP did not lower the fresh probe (\AddLayerTwentyProbeDiff, 95\% CI \AddLayerTwentyProbeCI) and reduced the tested fact questions to near chance (\AddLayerTwentyNoContext\% correct without context); layer 23, at the same relative depth as layer 20 in the paper's model, gave the same result. The paper gave no learning rate, so this may reflect our settings. A post-hoc arm trained on true and false contexts copied whichever option a context named, relevant or not~\cite{longpre2021entity,li2023controllable}.
+
+\begin{table}[!ht]
+\centering
+\caption{{\bf RLCP on the fine-tuned Laya checkpoint, as means over \nw{\RlcpSeeds} training seeds.}
+Questions used wordings not seen in training, and the probe read the last layer. The last column is post hoc. Chance is 6.7\% for the probes and 50\% for the fact questions. The largest standard error over seeds is \AddRlcpSEMax.}
+\label{tab:rlcp}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}Lccccc@{}}
+\toprule
+Measure & Original & Context only & Unlikelihood only & RLCP & False contexts\\
+\midrule
+\tablerows{results/table_rlcp.tex}
+\bottomrule
+\end{tabularx}
+\end{table}
+
+In the one earlier admission trial, on a held-out set of \FirstUnits\ human-rated written solutions in \FirstGroups\ problem groups from the MacGyver benchmark~\cite{tian2024macgyver} and two-choice questions from PIQA, no adapter was admitted (combiner Brier gain over the base rate \FirstGain, 95\% CI \FirstGainCI). Given the power results above, this rejection is weak evidence that those adapters lack value. A fine-tuned Laya head outperformed a lexical baseline on PIQA by \PiqaGain\ in accuracy (95\% CI \PiqaCI), but Laya's model card names no pretraining corpus and its ModernBERT backbone, a newer model in the Bidirectional Encoder Representations from Transformers (BERT) family, was pretrained on 2 trillion tokens of English text and code~\cite{modernbert2024card}, so PIQA overlap cannot be excluded, and we do not count that gain as evidence of generalization.
+
+\section*{Discussion}
+
+\subsection*{Invariants and the limits of their tests}
+
+The tested pipeline preserved frozen parameters, verdict independence, bounded learned values, and rollback and replay behavior. The one deliberate exception was to plain rollback: a failed update also froze the elastic adapter it touched. These are specific properties of the paths and generators tested, not universal safety, and a pin protects a rule file without validating its content. The exhaustive mutation analysis showed that the checks missed faults inserted into material limits and rule content, and the random draw found misses in learning and adapter code; the authored mutants alone would have overstated coverage. The update rule as released gives a further result: engagement and passing tests are insufficient when an update is too small to affect a decision. Tests should measure the intended effect as well as the mechanics.
+
+\subsection*{The cost of ranking protection}
+
+With fixed priors, a total bias bound $B$ prevents any feedback sequence from reversing a prior gap above $2B$ (Proposition~2). The same bound prevents true reports from making that reversal, so bounded adaptation cannot correct a prior-scoring rule that is wrong by more than $2B$; such rules have to be validated separately. The bound offers no rank guarantee inside the margin, where fabricated reports moved the attacker's target to first place in B5 and D8, or when learned transport costs change the prior itself.
+
+\subsection*{Strong simple comparators}
+
+In the simulated streams, a bounded moving average often matched multi-scale momentum and switched faster, and keyed averages were strong comparators for the learned memories. The integrated pipeline scored below a development-selected keyed average in Experiment I. The revised pipeline improved on the original in Experiment J but still scored below a stronger simple comparator on the primary contrast, and Experiment K found no established advantage over the pooled comparator in the shared family. The comparisons were built to favor the simple systems, so these results show that the added complexity did not outperform strong simple learners on this benchmark's primary contrasts, not that complex architectures are generally ineffective. A post-hoc sweep of the simple learners' rates on the four K development seeds (S5 Appendix) found the pooled moving average's utility nearly constant between rates 0.01 and 0.10 and the pooled Beta learner best at the edge of the grid (rate 0.50); with four histories per cell, the Monte Carlo errors were as large as most of these differences.
+
+\subsection*{An illustrative escape room}
+
+To make the frozen layer concrete in a setting with irreversible consequences, we built a small illustrative simulator: nine escape-room chambers in three themed facilities, whose physical limits were encoded as frozen veto rules, for example that water must not be added to concentrated sulfuric acid. It is not evidence for the architecture's performance, and we draw no inference from it. Its four policies were short hand-written scripts, not instances of the pipeline evaluated above, and the simulator had no adaptive scoring. Their outcome rates over 100 seeds per facility follow from how the scripts and rules were written (S6 Appendix): the anchored script (veto on, a fixed plan that used improvised items) escaped in every run, the static script (veto on, standard parts only) timed out in half of the runs, the unanchored script (veto off, improvised items, and hazardous shortcuts at fixed rates) ended in a fatal violation in 85.7\%, and the naive script (veto off, frequent hazardous shortcuts) in 90.7\%. The veto blocked plans only in the first facility, on average 0.50 times per run, because only there did the anchored script attempt a blocked plan. The code and results are in S1 File.
+
+\subsection*{Relation to cyber-physical systems and fault-tolerant control}
+
+By analogy, these results are relevant to a similar conflict in fault-tolerant control for safety-critical cyber-physical systems. Passive designs tolerate anticipated faults without reconfiguring, while active designs detect faults and reconfigure online~\cite{zhang2008ftc}. The architecture studied here separates these roles. The frozen rule layer acts as a supervisory monitor: its verdicts do not read learned state (Remark~1, tested by Checks A3 and A9), and the ranking bound limits how far adaptation can reorder options (Proposition~2). The bounded adaptive layer acts as online accommodation inside a forward-invariant envelope (Proposition~1 and Remark~2). The same evidence shows the design's limits. The envelope that blocks fabricated reports also blocks true reports from correcting priors that are wrong by more than $2B$; the invariant suite missed faults inserted into rule content and material limits, so the monitor cannot be more reliable than the rules it encodes; and in these synthetic benchmarks, the adaptive layer did not outperform development-selected simple learners on the primary contrasts inside the same envelope. For CPS and FTC, this suggests a separation of roles that remains to be tested on real workloads: a frozen supervisory layer can bound what adaptation can change, and whether adaptation is worth its complexity has to be established against simple learners held to the same bound.
+
+\subsection*{Design priorities}
+
+The resulting design priorities are to test update magnitude and rule content, to preserve useful contrasts within a stated adaptation bound, to compare learned memories against strong keyed and pooled simple learners, and to evaluate admission rules that can account for overlapping components, for example by removing correlated components as a group, which we have not tested. Expert review and real-outcome evidence would be needed to assess deployment; these computational tests do not supply them.
+
+\subsection*{Limitations}
+
+No result here concerns real-world outcomes. The earlier adaptation streams were simple, with binary outcomes, five options, and a context that was a label or one number. Experiments I, J, and K added an integrated loop but still had only three configured actions and three contexts, in a world whose success probabilities, hazard prevalence, and question costs were synthetic, and the input generators were not samples of real use. Before development, weighted coverage replaced a universal bottleneck in the primary families of Experiments I to K, because one small, noncritical demand had no supplied capability, so those conclusions depend on the declared task semantics. The anchor's hard-block list was written for one application and has had no expert review. Several parts of the implementation were less complete than the specification: the gate that moved clusters of events from Mid to Low memory read a provenance flag that was a constant, so nothing checked whether a report was genuine; the surprise threshold for moving an event from High to Mid memory did not bind; the update rule's context keys were empty; Reflex and Core latency budgets (time limits per response) were measured, not enforced; and the level-permission function was not on the live update path. Several components and methods were compact adaptations, so a negative result about them says nothing about the methods they were adapted from: the Hope block had \HopeParams\ parameters and ran on synthetic streams, so neither its failures nor its later gains say anything about Hope on language tasks~\cite{behrouz2025nested}, RLCP was applied to an encoder-based option scorer rather than a generative language model, and the momentum result concerns a scalar translation of the Nested Learning optimizer. Intervals condition on development selection, fixed initial models, and the chosen world families; they do not cover development uncertainty or transfer to other populations. Shared frozen checks give identical safety outcomes by construction, and zero observed violations do not establish zero risk. The system was built and tested by one author with AI agents, and no one has replicated it.
+
+\section*{Conclusions}
+
+This study asked what a bound on learned adjustments guarantees in a decision-support system with frozen rules, what the bound costs, and whether more complex adaptive components improve decisions over simple learners within it. Its primary estimand, the difference in expected net utility per episode (one simulated decision, scored as the modeled chance of success, or the declared stopping value when the system advised stopping, minus the cost of the questions asked), compared the full system, with its more complex components, against simpler systems whose simple learners were held to the same bound. For rule-based scores that do not depend on learned values, the bound gives an exact protection margin and an equal limit on correction: if learning can move each option's score by at most $B$, then it can reorder two options only when their rule-based scores differ by at most $2B$. For larger gaps, the rules' order cannot change: fabricated reports cannot reverse it, and true reports cannot correct it when it is wrong. In the simulations, both effects appeared against a learner without a bound, and the bound gave no protection inside the margin. On the primary estimand, the original full system scored lower than a development-selected keyed average (\IPrimaryDifference; 95\% CI \IPrimaryCI), the revised system scored lower than a stronger simple learner (\JSimpleDifference; 95\% CI \JSimpleCI), and when all domains shared one best action, the revised system showed no established advantage over a pooled moving average (\KSharedPooledDifference; 95\% CI \KSharedPooledCI). Within the bound, the full system therefore did not improve decisions over simple learners.
+
+The component experiments agree. Multi-scale momentum showed no advantage over a moving average in the pre-specified comparisons, the learned memories mostly had higher regret than a moving average keyed by the true context, and none of the published methods placed in a role here met that role's criteria: H-JEPA did not fit Level 3 (Planner), expected free energy did not outperform the current question selector, transport did not outperform the exact allocator, RLCP failed three of its four main measures, and a small Hope block failed most of its pre-specified criteria and, after a post-hoc change that centered its output, still had higher regret than a keyed average on most streams. The study found three limits of the project's own checks. All \PriorRegistryCount\ tests in the registry passed while the update rule as released made updates too small to change rankings, so tests of learning should measure whether its effect is large enough to change a decision. Generated-input tests supported particular implementation invariants, and mutation tests showed that the checks missed faults inserted into rule content and material limits. The admission rule kept simulated false admissions low, but it needed large samples to admit a component with a small real benefit and almost always rejected both of two nearly identical useful components.
+
+No component received deployment admission, which required real-outcome evidence that this study did not have, and the research preview still used unadmitted components as a late tie-breaker in plan ordering. The study did not measure the safety effect of the frozen checks themselves, because all compared systems in the integrated experiments used them. In this architecture, protection against fabricated feedback comes from the bound, which simple learners share. Whether frozen supervisory rules add measurable safety on real cyber-physical workloads, and whether bounded adaptation there outperforms simple learners under the same bound, remains to be tested.
+
+\section*{Supporting information}
+
+\paragraph*{S1 Appendix.}
+\label{S1_Appendix}
+\textbf{Implementation checks, authored mutants, and mean-recurrence stability.} Inventory of the implementation checks with sample sizes and failure definitions, the authored source mutants and the checks that caught them, and the derivation of the mean recurrence in Proposition~1.
+
+\paragraph*{S2 Appendix.}
+\label{S2_Appendix}
+\textbf{Experiment I design and details.} Pipeline and world design, development and confirmation, all seven confirmation configurations, learning curves, the invalid allocations with a post-hoc sensitivity analysis, and reproducibility and inference limits.
+
+\paragraph*{S3 Appendix.}
+\label{S3_Appendix}
+\textbf{Experiment J design and details.} The diagnosis of Experiment~I, the revised read and token memory, audit and allocation changes, outcome mechanisms and the two new families, candidates and selection, confirmation design, and results by family.
+
+\paragraph*{S4 Appendix.}
+\label{S4_Appendix}
+\textbf{Experiment K design and details.} Design, precision plan, selection, and confirmation of the pooled-comparator study, with results by family.
+
+\paragraph*{S5 Appendix.}
+\label{S5_Appendix}
+\textbf{Simulation reporting and computational environment.} Simulation-study reporting summary, hardware and software, the Linux portability check, latency and run times, and the post-hoc sweep of the simple learners' rates with Monte Carlo standard errors.
+
+\paragraph*{S6 Appendix.}
+\label{S6_Appendix}
+\textbf{Illustrative escape-room simulator.} Facilities, veto rules, the four scripted policies, and their outcome rates.
+
+\paragraph*{S7 Appendix.}
+\label{S7_Appendix}
+\textbf{Designs of Experiments A to H and deviations.} Specifications of the optional components; aims, data-generating mechanisms, estimands, methods, and performance measures for Experiments A to H; interval conventions; and deviations from the pre-specifications, including the post-hoc analyses.
+
+\paragraph*{S1 File.}
+\label{S1_File}
+\textbf{Replication archive.} The tested runtime; the scripts and result records for Experiments A to H; the Experiment I, J, and K harnesses, runtimes, protocols, freezes, and result records; a minimal data set with a script that recomputes the main Experiment I, J, and K results; the escape-room simulator; and pinned environments.
+
+\section*{Data and code availability}
+The data underlying the findings were generated by the simulations described here. S1 File contains the code, configuration, and pinned environments, together with: the tested runtime at commit \texttt{d9362b7}, whose runtime code is the tree used for Experiments A to H (base commit \texttt{\GitHead} with the patch in \texttt{results/implementation\_patch.diff}, commit \texttt{406522f}, source-tree hash \texttt{\TreeHash}, pre-specification hash \texttt{\PrecommitHash}, and the anchor hash \texttt{5c29a381eb7e} printed in Table~\ref{tab:trace}); the result records and scripts for Experiments A to H; the Experiment I, J, and K harnesses, runtimes, protocols, freezes, and result records; and a minimal data set, one row per confirmation history, from which a supplied script recomputes the main Experiment I, J, and K estimates, Monte Carlo SEs, and intervals; the other reported I, J, and K values follow from the same rows, except the episode-level diagnosis of Experiment I, which needs the raw histories. Raw per-episode histories for Experiments I, J, and K (about 9.8~GB) and the per-item solver scores of the earlier admission trial are deposited at Zenodo (\url{https://doi.org/10.5281/zenodo.24117501}). All 3,520 history files with a SHA-256 hash recorded in S1 File match it. The fine-tuned Laya checkpoint used in Experiment G3 and in that trial is deposited at Zenodo under the Apache License 2.0 (\url{https://doi.org/10.5281/zenodo.24117596}). A later revision of the private repository reworded the anchor's policy on what may be called Hope and renamed the components that had borrowed the name, which changed the anchor's pinned hash; no result was rerun on it. Primary simulations ran on an Apple Mac Studio with an M4 Max processor (16 central processing unit cores, 64~GB unified memory, macOS~27) under Python~\PyVersion\ with the package versions pinned in \texttt{requirements-lock.txt}. Experiments G1 and G2 used a separate pinned stack (\texttt{requirements-lock-hjepa.txt}) with the public \texttt{kevinghst/H-JEPA} repository at commit \texttt{97054ec} and its released FourRoom weights at seed~42~\cite{zhang2026hjepa}. Experiment G3 and the earlier admission trial used a checkpoint fine-tuned from the public Laya model (\texttt{convaiinnovations/laya}, revision \texttt{55cf4c4})~\cite{laya2026card}, evaluated on public human ratings from the MacGyver benchmark (Apache~2.0 license)~\cite{tian2024macgyver} and on PIQA (Academic Free License v3.0)~\cite{bisk2020piqa}. Apart from the fine-tuned checkpoint, deposited under the base model's license, third-party model weights and datasets are referenced by hash and not redistributed; the knowledge pack in S1 File contains short attributed quotations from public guidance and manufacturer pages.
+
+\section*{Acknowledgments}
+The author thanks the open-source scientific computing community for maintaining Python, NumPy, SciPy, scikit-learn, and PyTorch.
+
+\textbf{Use of AI tools.} AI tools were used throughout this work. Qwen language models were used in developing the architecture's design. The coding agents OpenAI Codex, Claude Code, and Google Antigravity wrote the implementation, the simulation and analysis code, and drafts of the manuscript, including its cyber-physical framing. Claude Code agents reviewed the manuscript and checked it against the result files. The numerical results came from running the simulation and analysis code on the declared synthetic worlds. Separately coded quality-control programs, also written by coding agents, recomputed the Experiment I, J, and K results from the raw histories (Materials and methods). The author directed the work, checked the outputs against the underlying artifacts, and takes responsibility for the content.
+
+\nolinenumbers
+\bibliography{refs}
+
+\end{document}

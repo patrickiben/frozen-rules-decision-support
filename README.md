@@ -2,7 +2,7 @@
 
 Patrick Iben · Independent Researcher · ORCID [0009-0005-2443-7973](https://orcid.org/0009-0005-2443-7973) · Submitted to *PLOS ONE* (11 November 2026) · Preprint [doi:10.5281/zenodo.24207064](https://doi.org/10.5281/zenodo.24207064)
 
-[Preprint PDF](preprint/Iben_adaptive_decision_support_frozen_rules_preprint.pdf) · [Supplement S1–S7](preprint/Iben_adaptive_decision_support_frozen_rules_supplement_S1-S7.pdf) · [Submitted Manuscript](manuscript/Manuscript.pdf) · [Replication Archive (S1 File)](replication/README.md) · [Educational Companion](education/README.md) · [Raw Data (Zenodo)](https://doi.org/10.5281/zenodo.24117501) · [Checkpoint (Zenodo)](https://doi.org/10.5281/zenodo.24117596) · [License](LICENSE)
+[Preprint PDF](preprint/Iben_adaptive_decision_support_frozen_rules_preprint.pdf) · [Supplement S1–S7](preprint/Iben_adaptive_decision_support_frozen_rules_supplement_S1-S7.pdf) · [Submitted Manuscript](manuscript/Manuscript.pdf) · [Replication Archive (S1 File)](replication/README.md) · [Educational Companion](education/README.md) · [Interactive Lab](https://patrickiben.github.io/frozen-rules-decision-support/education/FrozenRules_Interactive_Lab.html) · [Raw Data (Zenodo)](https://doi.org/10.5281/zenodo.24117501) · [Checkpoint (Zenodo)](https://doi.org/10.5281/zenodo.24117596) · [License](LICENSE)
 
 Adaptive decision support, like control of safety-critical cyber-physical systems, must keep named rules fixed while it learns. For a decision-support system that ranks options with hash-pinned fixed rules and adjusts rankings from reported outcomes under a hard bound $B$ ($B = 0.05$), we proved that learning can reorder two options only when their rule-based prior scores differ by at most $2B$ ($0.10$)—provided the rule-based scores do not depend on learned values. For larger gaps, fabricated reports cannot reverse the rules' order, and true reports cannot correct it when the rules are wrong.
 
@@ -59,9 +59,9 @@ To run only the manifest and source-freeze verification (without PyTorch), pass 
 | Path | What it holds |
 | :--- | :--- |
 | `preprint/` | Zenodo preprint PDF (`Iben_adaptive_decision_support_frozen_rules_preprint.pdf`) and combined supplement (`Iben_adaptive_decision_support_frozen_rules_supplement_S1-S7.pdf`) |
-| `manuscript/` | Submitted *PLOS ONE* `Manuscript.pdf` (SHA-256 `5c984ac151e9751486bc5fcce03a5b8333524a2dcffd10b02b9a4fe1fc613130`), `Fig1.tif`, `Fig2.tif`, `S1_Appendix.pdf`–`S7_Appendix.pdf`, and `BUNDLE_MANIFEST.md` |
+| `manuscript/` | Submitted *PLOS ONE* `Manuscript.pdf` (SHA-256 `5c984ac151e9751486bc5fcce03a5b8333524a2dcffd10b02b9a4fe1fc613130`), `anchored_nested_learning_plos.tex`, `Fig1.tif`, `Fig2.tif`, `S1_Appendix.pdf`–`S7_Appendix.pdf`, and `BUNDLE_MANIFEST.md` |
 | `replication/` | Complete unpacked `S1_File` replication archive (704 files, `MANIFEST.json` intact): tested runtime, Experiment A–K analysis and harness code, minimal confirmation datasets, escape-room simulator, PLOS table/figure producers, and `prepare_replay.py` |
-| `education/` | Educational companion suite: 4-page concise study guide (`STUDY_GUIDE.pdf`/`.md`), full 10-lesson companion with 12 section readings, 7 supplement modules, 6 worked examples, and 12-question self-test (`COMPANION.pdf`/`.md`), coverage map, and automated verification receipt (`VALIDATION.json`) |
+| `education/` | 7-artifact multimodal G14 educational companion suite: 1-page visual case study (`FrozenRules_One_Pager.pdf`), 16-slide 16:9 Beamer deck (`FrozenRules_Slides.pdf`), offline HTML5 studio (`FrozenRules_Interactive_Lab.html`), 6-page Study Guide & Transfer Workbook (`FrozenRules_Study_Guide.pdf`/`.md`), 17-page Complete Companion (`FrozenRules_Companion.pdf`/`.md`), 33-page Interleaved Companion (`FrozenRules_Companion_Interleaved.pdf`), and `G14_MANIFEST.json` |
 | `SHA256SUMS.txt` | SHA-256 checksums for top-level, `preprint/`, `manuscript/`, and `education/` files (all 703 replication members are hashed in `replication/MANIFEST.json`) |
 | `CITATION.cff` | Machine-readable citation metadata |
 

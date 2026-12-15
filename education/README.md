@@ -1,31 +1,23 @@
-# Educational companion: Adaptive decision support under frozen rules
+# Educational Companion Suite: Adaptive Decision Support Under Frozen Rules
 
-Choose the depth you need:
+This folder contains the 7-artifact multimodal educational companion suite built as a plain-language, passage-by-passage walkthrough of every substantive line (`123..561`) of [`anchored_nested_learning_plos.tex`](../manuscript/anchored_nested_learning_plos.tex).
 
-- **Concise study guide:** [PDF](STUDY_GUIDE.pdf) or [Markdown](STUDY_GUIDE.md), four pages on the question, the main results, and what the study does not show.
-- **Complete companion:** [PDF](COMPANION.pdf) or [Markdown](COMPANION.md), with ten guided lessons (P01 to P10), twelve section readings (R01 to R12), seven supplement modules (S01 to S07), six worked examples (W01 to W06), and a twelve-question self-test (T01 to T12) with explained answers.
-- **Coverage and checks:** [coverage map](COMPLETE_COVERAGE.md), [check results](VALIDATION.json), and [file hashes](ARTIFACTS.json).
+- **Locked Manuscript Source:** [`manuscript/anchored_nested_learning_plos.tex`](../manuscript/anchored_nested_learning_plos.tex) · [`manuscript/Manuscript.pdf`](../manuscript/Manuscript.pdf) (`SHA-256: 5c984ac151e97514...`)
+- **Zenodo Preprint & Archives:** Preprint [`doi:10.5281/zenodo.24207064`](https://doi.org/10.5281/zenodo.24207064) · Raw Data [`doi:10.5281/zenodo.24117501`](https://doi.org/10.5281/zenodo.24117501) · Checkpoint [`doi:10.5281/zenodo.24117596`](https://doi.org/10.5281/zenodo.24117596)
+- **Live Interactive Learning Studio:** [`FrozenRules_Interactive_Lab.html`](https://patrickiben.github.io/frozen-rules-decision-support/education/FrozenRules_Interactive_Lab.html)
 
-## Basis
+## Deliverables (7 Artifacts)
 
-Both editions explain *Adaptive decision support under frozen rules: guarantees, failure modes, and component admission*, as submitted to *PLOS ONE* on 11 November 2026 (manuscript SHA-256 `5c984ac151e9751486bc5fcce03a5b8333524a2dcffd10b02b9a4fe1fc613130`). The manuscript is under review. The raw simulation histories are public at Zenodo (https://doi.org/10.5281/zenodo.24117501).
+| Artifact | Format | Scope | Best Used For |
+| :--- | :--- | :--- | :--- |
+| **[FrozenRules_One_Pager.pdf](FrozenRules_One_Pager.pdf)** | PDF (`1` page) | Executive visual case study, 6 verdict badges, Experiments I–K contrast chart, engineering decision protocol, and provenance sidebar | 2-minute overview and quick reference |
+| **[FrozenRules_Slides.pdf](FrozenRules_Slides.pdf)** | PDF (`16` slides, 16:9) | General-audience talk opening with *What Are We Doing?* and *Why Do We Care?* through Proposition 2, the 0.87% update bug, Experiments B–K, mutation testing, admission collapse, and global nonclaims | Seminar presentation or visual overview |
+| **[FrozenRules_Interactive_Lab.html](FrozenRules_Interactive_Lab.html)** | HTML5 (`offline`, zero CDN) | Live 2B Rank-Protection Margin Sandbox, Experiments I–K 95% CI Explorer, Shared-Offset Clipping vs. Centered Read Simulator, Collinear Admission Collapse Chart, 12-item Transfer Quiz, and searchable 28-passage reader | Hands-on exploration in any browser |
+| **[FrozenRules_Study_Guide.pdf](FrozenRules_Study_Guide.pdf)** | PDF (`6` pages) | Plain-English visual glossary, headline comparison table, 10 sequential lessons with self-checks, 5 core mechanisms, 5 verbatim global nonclaims, locked 12-item transfer assessment with answer keys, and 28-passage map | Structured self-study ([Markdown source](FrozenRules_Study_Guide.md)) |
+| **[FrozenRules_Companion.pdf](FrozenRules_Companion.pdf)** | PDF (`17` pages) | Complete 28-passage plain-language reading companion covering lines `123..561` with all 6 G14 pedagogic fields, worked `Try it` checks, and verified answers | Linear plain-language reading ([canonical Markdown](FrozenRules_Companion.md)) |
+| **[FrozenRules_Companion_Interleaved.pdf](FrozenRules_Companion_Interleaved.pdf)** | PDF (`33` pages) | Every compiled manuscript excerpt, equation, proposition, and table (with all 735 result macros expanded) paired directly above its plain-language walkthrough | Side-by-side technical and plain-language study |
+| **[G14_MANIFEST.json](G14_MANIFEST.json)** | JSON | Cryptographic SHA-256 lockfile covering the manuscript source, all 7 companion deliverables, 28-passage line-coverage map (`123..561`), 12-term glossary, and 5 verbatim global nonclaims | Automated fidelity and lock verification |
 
-## What was checked
+## Scope & Boundaries
 
-A script checked both editions against the manuscript and its seven appendices:
-
-- every number in the text appears in those sources, apart from labeled illustrative inputs and arithmetic on reported values;
-- every cited line range starts and ends at a section boundary;
-- each guided lesson has its six parts, and the self-test has four core, four boundary, and four transfer questions;
-- the five global nonclaims are quoted word for word;
-- readability is at grade 7.7 for the study guide and 7.8 for the companion, with no sentence longer than 30 words.
-
-The script was itself tested by planting seven faults in copies of the text, such as a changed result and a deleted nonclaim. It caught all seven.
-
-## What was not done
-
-No reader from the intended audience has reviewed these editions, no person has reviewed them for claims they might add to the paper, and the self-test has not been given to readers.
-
-## Scope
-
-All evidence in the paper was computational; no physical system was tested. These editions restate the paper and add no results.
+All evidence in this study is computational; no physical system was tested, and no component received deployment admission. These editions restate the submitted *PLOS ONE* manuscript and add no new results.

@@ -1,0 +1,409 @@
+{
+  "schema_version": "g14-companion-manifest/v3",
+  "edition": "frozen-rules-decision-support-multimodal-7-artifact",
+  "built_date": "2026-12-14",
+  "manuscript": {
+    "title": "Adaptive decision support under frozen rules: guarantees, failure modes, and component admission",
+    "author": "Patrick Iben",
+    "orcid": "0009-0005-2443-7973",
+    "submission_venue": "PLOS ONE",
+    "submission_date": "11 November 2026",
+    "preprint_doi": "10.5281/zenodo.24207064",
+    "data_doi": "10.5281/zenodo.24117501",
+    "checkpoint_doi": "10.5281/zenodo.24117596"
+  },
+  "canonical_sources": {
+    "manuscript_tex": {
+      "path": "manuscript/anchored_nested_learning_plos.tex",
+      "sha256": "6c4510f52c0000faf83f7b44759ece7bf41f643e32dee6611a3f878c03103c06"
+    },
+    "manuscript_pdf": {
+      "path": "manuscript/Manuscript.pdf",
+      "sha256": "5c984ac151e9751486bc5fcce03a5b8333524a2dcffd10b02b9a4fe1fc613130"
+    },
+    "companion_md": {
+      "path": "education/FrozenRules_Companion.md",
+      "sha256": "b73d667e62adf93867b74949ab369bec9413c52509ed0bcdd88443e7f4032ec8"
+    }
+  },
+  "coverage_contract": {
+    "substantive_line_range": [
+      123,
+      561
+    ],
+    "passage_count": 28,
+    "contiguous_full_coverage": true
+  },
+  "global_nonclaims": [
+    {
+      "id": "NC1",
+      "verbatim": "All evidence was computational; no physical system was tested."
+    },
+    {
+      "id": "NC2",
+      "verbatim": "We make no claim about real-world outcomes, and we report negative results as results."
+    },
+    {
+      "id": "NC3",
+      "verbatim": "No component received deployment admission, which required real-outcome evidence that this study did not have."
+    },
+    {
+      "id": "NC4",
+      "verbatim": "Shared frozen checks give identical safety outcomes by construction, and zero observed violations do not establish zero risk."
+    },
+    {
+      "id": "NC5",
+      "verbatim": "The system was built and tested by one author with AI agents, and no one has replicated it."
+    }
+  ],
+  "jargon_glossary_count": 12,
+  "transfer_assessment_count": 12,
+  "entries": [
+    {
+      "id": "P01",
+      "section": "Abstract",
+      "title": "Abstract: frozen rules, the 2B margin, and the main negative results",
+      "line_range": [
+        123,
+        129
+      ],
+      "evidence_status": "MODELED_LOCKED"
+    },
+    {
+      "id": "P02",
+      "section": "Introduction",
+      "title": "The conflict between learning online and holding safety rules fixed",
+      "line_range": [
+        130,
+        135
+      ],
+      "evidence_status": "SCOPE"
+    },
+    {
+      "id": "P03",
+      "section": "Introduction",
+      "title": "Three research questions, primary estimand, and headline findings",
+      "line_range": [
+        136,
+        144
+      ],
+      "evidence_status": "SCOPE"
+    },
+    {
+      "id": "P04",
+      "section": "Materials and methods",
+      "title": "Study objects, two entry points, and experimental scope",
+      "line_range": [
+        145,
+        152
+      ],
+      "evidence_status": "DEFINITION"
+    },
+    {
+      "id": "P05",
+      "section": "Materials and methods",
+      "title": "Eight-level architecture, hash-pinned anchor, and three response tiers",
+      "line_range": [
+        153,
+        168
+      ],
+      "evidence_status": "DEFINITION"
+    },
+    {
+      "id": "P06",
+      "section": "Materials and methods",
+      "title": "Three-scale momentum update rule and parameter configuration",
+      "line_range": [
+        169,
+        182
+      ],
+      "evidence_status": "DEFINITION"
+    },
+    {
+      "id": "P07",
+      "section": "Materials and methods",
+      "title": "Proposition 1: hard bound, scale limit, and linear mean convergence",
+      "line_range": [
+        183,
+        196
+      ],
+      "evidence_status": "ANALYTIC"
+    },
+    {
+      "id": "P08",
+      "section": "Materials and methods",
+      "title": "Proposition 2 and Remarks 1\u20132: the 2B rank-protection margin",
+      "line_range": [
+        197,
+        216
+      ],
+      "evidence_status": "ANALYTIC"
+    },
+    {
+      "id": "P09",
+      "section": "Materials and methods",
+      "title": "Design of Component Experiments A through H",
+      "line_range": [
+        217,
+        220
+      ],
+      "evidence_status": "DEFINITION"
+    },
+    {
+      "id": "P10",
+      "section": "Materials and methods",
+      "title": "The four-gate component admission rule and its limits",
+      "line_range": [
+        221,
+        231
+      ],
+      "evidence_status": "DEFINITION"
+    },
+    {
+      "id": "P11",
+      "section": "Materials and methods",
+      "title": "Integrated decision-loop simulations (Experiments I, J, and K)",
+      "line_range": [
+        232,
+        239
+      ],
+      "evidence_status": "DEFINITION"
+    },
+    {
+      "id": "P12",
+      "section": "Materials and methods",
+      "title": "Comparator design and internal pre-specification",
+      "line_range": [
+        240,
+        247
+      ],
+      "evidence_status": "SCOPE"
+    },
+    {
+      "id": "P13",
+      "section": "Results",
+      "title": "Implementation invariants, Sinkhorn tolerance fix, and Table 1 trace",
+      "line_range": [
+        248,
+        268
+      ],
+      "evidence_status": "MODELED_LOCKED"
+    },
+    {
+      "id": "P14",
+      "section": "Results",
+      "title": "The 0.87% silent update bug: passing 76 tests while changing zero decisions",
+      "line_range": [
+        269,
+        277
+      ],
+      "evidence_status": "MODELED_LOCKED"
+    },
+    {
+      "id": "P15",
+      "section": "Results",
+      "title": "Mutation testing: authored mutants vs. random and exhaustive safety-file scans",
+      "line_range": [
+        278,
+        281
+      ],
+      "evidence_status": "MODELED_LOCKED"
+    },
+    {
+      "id": "P16",
+      "section": "Results",
+      "title": "The learning core (Experiment B and Table 2)",
+      "line_range": [
+        282,
+        301
+      ],
+      "evidence_status": "MODELED_LOCKED"
+    },
+    {
+      "id": "P17",
+      "section": "Results",
+      "title": "Learned memories, elastic adapters, and Experiment D (Table 3)",
+      "line_range": [
+        302,
+        321
+      ],
+      "evidence_status": "MODELED_LOCKED"
+    },
+    {
+      "id": "P18",
+      "section": "Results",
+      "title": "The Hope block failure, centered-read fix (Experiment H), and Table 4",
+      "line_range": [
+        322,
+        338
+      ],
+      "evidence_status": "MODELED_LOCKED"
+    },
+    {
+      "id": "P19",
+      "section": "Results",
+      "title": "The admission rule: low false alarms, modest power, and the duplicate blind spot",
+      "line_range": [
+        339,
+        367
+      ],
+      "evidence_status": "MODELED_LOCKED"
+    },
+    {
+      "id": "P20",
+      "section": "Results",
+      "title": "Integrated pipeline confirmation (Experiment I and Table 6)",
+      "line_range": [
+        368,
+        386
+      ],
+      "evidence_status": "MODELED_LOCKED"
+    },
+    {
+      "id": "P21",
+      "section": "Results",
+      "title": "Diagnosing Experiment I and testing the revised pipeline (Experiment J and Table 7)",
+      "line_range": [
+        387,
+        405
+      ],
+      "evidence_status": "MODELED_LOCKED"
+    },
+    {
+      "id": "P22",
+      "section": "Results",
+      "title": "Testing a pooled comparator for shared preferences (Experiment K and Table 8)",
+      "line_range": [
+        406,
+        424
+      ],
+      "evidence_status": "MODELED_LOCKED"
+    },
+    {
+      "id": "P23",
+      "section": "Results",
+      "title": "Question selection and Sinkhorn transport (Experiment F, Tables 9\u201310)",
+      "line_range": [
+        425,
+        461
+      ],
+      "evidence_status": "MODELED_LOCKED"
+    },
+    {
+      "id": "P24",
+      "section": "Results",
+      "title": "Published methods (H-JEPA, RLCP) and the earlier human-rated admission trial",
+      "line_range": [
+        462,
+        482
+      ],
+      "evidence_status": "MEASURED_DATED"
+    },
+    {
+      "id": "P25",
+      "section": "Discussion",
+      "title": "Discussion: invariant limits, protection cost, strong comparators, and escape room",
+      "line_range": [
+        483,
+        500
+      ],
+      "evidence_status": "INTERPRETIVE"
+    },
+    {
+      "id": "P26",
+      "section": "Discussion",
+      "title": "CPS/FTC analogy, design priorities, and study limitations",
+      "line_range": [
+        501,
+        512
+      ],
+      "evidence_status": "SCOPE"
+    },
+    {
+      "id": "P27",
+      "section": "Conclusions",
+      "title": "Conclusions: what the bound gives, what failed, and what remains open",
+      "line_range": [
+        513,
+        520
+      ],
+      "evidence_status": "INTERPRETIVE"
+    },
+    {
+      "id": "P28",
+      "section": "Supporting information, Data, and Acknowledgments",
+      "title": "Supporting information (S1\u2013S7, S1 File), Zenodo DOIs, and AI disclosure",
+      "line_range": [
+        521,
+        561
+      ],
+      "evidence_status": "SCOPE"
+    }
+  ],
+  "shipped_artifacts": [
+    {
+      "id": "one_pager_pdf",
+      "modality": "ONE_PAGER",
+      "kind": "PDF",
+      "path": "education/FrozenRules_One_Pager.pdf",
+      "bytes": 484018,
+      "sha256": "354c3c170e2cd89ed4a584f173786e2cea6114bfbf3385536681efd5e7eb0d25"
+    },
+    {
+      "id": "slides_pdf",
+      "modality": "DECK",
+      "kind": "PDF",
+      "path": "education/FrozenRules_Slides.pdf",
+      "bytes": 268302,
+      "sha256": "d47d86e66495a028efcaf4b3d2ccb65d379b605b3643c310e1a763840b606393"
+    },
+    {
+      "id": "interactive_lab_html",
+      "modality": "INTERACTIVE",
+      "kind": "HTML",
+      "path": "education/FrozenRules_Interactive_Lab.html",
+      "bytes": 89874,
+      "sha256": "72ef0e29081aab82826fd7b7931ab9059edda964d31c262d0dda386f1c558092"
+    },
+    {
+      "id": "study_guide_pdf",
+      "modality": "DOCUMENT",
+      "kind": "PDF",
+      "path": "education/FrozenRules_Study_Guide.pdf",
+      "bytes": 128243,
+      "sha256": "c5edd2ef4c6ee83875bf7d438db940d7d18b8f4bb8eba6fb31892aa50081780e"
+    },
+    {
+      "id": "study_guide_md",
+      "modality": "DOCUMENT",
+      "kind": "MARKDOWN",
+      "path": "education/FrozenRules_Study_Guide.md",
+      "bytes": 21410,
+      "sha256": "8ea26b7f45ddd7e1750dc3de99a196dfbea08730e7696bb4f5a2b3848c534088"
+    },
+    {
+      "id": "companion_pdf",
+      "modality": "DOCUMENT",
+      "kind": "PDF",
+      "path": "education/FrozenRules_Companion.pdf",
+      "bytes": 121021,
+      "sha256": "db3b2e61de574bf057526b53f8c1daaacc58f6f1385db3ed3d19745b71452f2a"
+    },
+    {
+      "id": "companion_md",
+      "modality": "DOCUMENT",
+      "kind": "MARKDOWN",
+      "path": "education/FrozenRules_Companion.md",
+      "bytes": 54499,
+      "sha256": "b73d667e62adf93867b74949ab369bec9413c52509ed0bcdd88443e7f4032ec8"
+    },
+    {
+      "id": "companion_interleaved_pdf",
+      "modality": "DOCUMENT",
+      "kind": "PDF",
+      "path": "education/FrozenRules_Companion_Interleaved.pdf",
+      "bytes": 354343,
+      "sha256": "33d24ed0ca6cca00d66beae10e2ebedb824cc95d5d0b9b9803ee6989f8370344"
+    }
+  ]
+}
