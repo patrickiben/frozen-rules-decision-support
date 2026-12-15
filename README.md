@@ -1,5 +1,11 @@
 # Adaptive decision support under frozen rules: guarantees, failure modes, and component admission
 
+How did a system pass 76 tests and still make the same decisions after 1,500 reports of success?
+
+**[YouTube tutorial](https://youtu.be/feaMq6auJt0)** · **[Educational companion (PDF)](https://github.com/patrickiben/frozen-rules-decision-support/blob/main/education/FrozenRules_Companion.pdf)** · [Interactive demo](https://patrickiben.github.io/patrickiben/studies/frozen/) · [Chapters and transcript](https://patrickiben.github.io/patrickiben/studies/frozen/transcript.html)
+
+<a href="https://youtu.be/feaMq6auJt0"><img src="https://raw.githubusercontent.com/patrickiben/patrickiben/f41bb95ceaf617689c6065fbbe698aeb86ec2109/docs/studies/frozen/cover.png" width="448" alt="Watch 76 Tests Passed. Did the System Learn?"></a>
+
 Patrick Iben · Independent Researcher · ORCID [0009-0005-2443-7973](https://orcid.org/0009-0005-2443-7973) · Submitted to *PLOS ONE* (11 November 2026) · Preprint [doi:10.5281/zenodo.24207064](https://doi.org/10.5281/zenodo.24207064)
 
 [Preprint PDF](preprint/Iben_adaptive_decision_support_frozen_rules_preprint.pdf) · [Supplement S1–S7](preprint/Iben_adaptive_decision_support_frozen_rules_supplement_S1-S7.pdf) · [Submitted Manuscript](manuscript/Manuscript.pdf) · [Replication Archive (S1 File)](replication/README.md) · [Educational Companion](education/README.md) · [Interactive Lab](https://patrickiben.github.io/frozen-rules-decision-support/education/FrozenRules_Interactive_Lab.html) · [Raw Data (Zenodo)](https://doi.org/10.5281/zenodo.24117501) · [Checkpoint (Zenodo)](https://doi.org/10.5281/zenodo.24117596) · [License](LICENSE)
