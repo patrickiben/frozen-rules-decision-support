@@ -2,9 +2,9 @@
 
 How did a system pass 76 tests and still make the same decisions after 1,500 reports of success?
 
-**[YouTube tutorial](https://youtu.be/feaMq6auJt0)** · **[Educational companion (PDF)](https://github.com/patrickiben/frozen-rules-decision-support/blob/main/education/FrozenRules_Companion.pdf)** · [Interactive demo](https://patrickiben.github.io/patrickiben/studies/frozen/) · [Chapters and transcript](https://patrickiben.github.io/patrickiben/studies/frozen/transcript.html)
+**[YouTube tutorial](https://youtu.be/w6sFw_LR8KM)** · **[Educational companion (PDF)](https://github.com/patrickiben/frozen-rules-decision-support/blob/main/education/FrozenRules_Companion.pdf)** · [Interactive demo](https://patrickiben.github.io/patrickiben/studies/frozen/) · [Chapters and transcript](https://patrickiben.github.io/patrickiben/studies/frozen/transcript.html)
 
-<a href="https://youtu.be/feaMq6auJt0"><img src="https://raw.githubusercontent.com/patrickiben/patrickiben/f41bb95ceaf617689c6065fbbe698aeb86ec2109/docs/studies/frozen/cover.png" width="448" alt="Watch 76 Tests Passed. Did the System Learn?"></a>
+<a href="https://youtu.be/w6sFw_LR8KM"><img src="https://raw.githubusercontent.com/patrickiben/patrickiben/main/docs/studies/frozen/cover.png" width="448" alt="Watch Why 76 Passing Tests Missed a Learning Failure"></a>
 
 Patrick Iben · Independent Researcher · ORCID [0009-0005-2443-7973](https://orcid.org/0009-0005-2443-7973) · Submitted to *PLOS ONE* (11 November 2026) · Preprint [doi:10.5281/zenodo.24207064](https://doi.org/10.5281/zenodo.24207064)
 
