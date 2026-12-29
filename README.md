@@ -1,6 +1,8 @@
 # Adaptive decision support under frozen rules: guarantees, failure modes, and component admission
 
-How did a system pass 76 tests and still make the same decisions after 1,500 reports of success?
+**The original learning rule passed 76 tests. After 1,500 consecutive reports of success, it still changed no decision in the simulation.** What would it take for new evidence to change a ranking?
+
+There is a mathematical limit as well as an implementation problem. Suppose each score can move by at most **0.05** and learning cannot alter the underlying rule scores. Even if one option moves up and the other down, a gap greater than **0.10** is out of reach. That protects the ranking against fabricated feedback. It can also lock in a mistake.
 
 **[YouTube tutorial](https://youtu.be/w6sFw_LR8KM)** · **[Educational companion (PDF)](https://github.com/patrickiben/frozen-rules-decision-support/blob/main/education/FrozenRules_Companion.pdf)** · [Interactive demo](https://patrickiben.github.io/patrickiben/studies/frozen/) · [Chapters and transcript](https://patrickiben.github.io/patrickiben/studies/frozen/transcript.html)
 
@@ -10,7 +12,9 @@ Patrick Iben · Independent Researcher · ORCID [0009-0005-2443-7973](https://or
 
 [Preprint PDF](preprint/Iben_adaptive_decision_support_frozen_rules_preprint.pdf) · [Supplement S1–S7](preprint/Iben_adaptive_decision_support_frozen_rules_supplement_S1-S7.pdf) · [Submitted Manuscript](manuscript/Manuscript.pdf) · [Replication Archive (S1 File)](replication/README.md) · [Study guide (PDF)](education/FrozenRules_Study_Guide.pdf) · [Slides (PDF)](education/FrozenRules_Slides.pdf) · [All teaching materials](education/README.md) · [Interactive Lab](https://patrickiben.github.io/frozen-rules-decision-support/education/FrozenRules_Interactive_Lab.html) · [Raw Data (Zenodo)](https://doi.org/10.5281/zenodo.24117501) · [Checkpoint (Zenodo)](https://doi.org/10.5281/zenodo.24117596) · [License](LICENSE)
 
-Adaptive decision support, like control of safety-critical cyber-physical systems, must keep named rules fixed while it learns. For a decision-support system that ranks options with hash-pinned fixed rules and adjusts rankings from reported outcomes under a hard bound $B$ ($B = 0.05$), we proved that learning can reorder two options only when their rule-based prior scores differ by at most $2B$ ($0.10$)—provided the rule-based scores do not depend on learned values. For larger gaps, fabricated reports cannot reverse the rules' order, and true reports cannot correct it when the rules are wrong.
+## When does a more complex system earn its place?
+
+The paper derives the bound for a system with fixed rules, compares alternative ways to learn from reported outcomes and tests whether adding a component improves decisions. The general bound is twice the maximum adjustment per option, $2B$. At exactly $2B$, the two adjusted scores can at most tie.
 
 Across three pre-specified simulation studies (Experiments I, J, and K), the primary estimand was the difference in expected net utility per episode (modeled chance of success minus question costs) between the full system and a simpler comparator held to the same bound. Positive values favor the full system.
 
