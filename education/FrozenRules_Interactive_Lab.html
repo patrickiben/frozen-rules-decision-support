@@ -22,7 +22,7 @@
   * { box-sizing: border-box; }
   body {
     margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
-    background: var(--bg); color: #1c2430; line-height: 1.5;
+    background: var(--bg); color: #1c2430; line-height: 1.5; overflow-wrap: anywhere;
   }
   header {
     background: var(--navy); color: #fff; padding: 26px 24px 22px;
@@ -58,13 +58,29 @@
   .nc-list { margin: 0; padding-left: 20px; }
   .nc-list li { margin-bottom: 6px; font-size: 0.93rem; }
   .controls {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
     gap: 14px; background: #f8fafc; border: 1px solid var(--border);
     border-radius: 8px; padding: 14px 16px; margin-bottom: 16px;
   }
-  .ctrl label { display: block; font-size: 0.83rem; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
-  .ctrl input[type="range"] { width: 100%; accent-color: var(--teal); }
-  .ctrl select { width: 100%; padding: 6px 8px; border-radius: 6px; border: 1px solid var(--border); font-size: 0.88rem; }
+  .ctrl { min-width: 0; }
+  .ctrl label { display: block; font-size: 0.9rem; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+  .ctrl input[type="range"] { display: block; width: 100%; min-width: 0; height: 44px; margin: 0; accent-color: var(--teal); }
+  .ctrl select, .search-row input {
+    display: block; width: 100%; min-width: 0; padding: 9px 12px; font: inherit;
+    background: #fff; color: var(--navy); min-height: 44px; border: 1px solid #77859a; border-radius: 7px;
+  }
+  /* Use the native picker and a wrapping face for long research labels. */
+  .choice { position: relative; }
+  .choice span {
+    display: block; padding: 9px 38px 9px 12px; min-height: 44px; background: #fff;
+    color: var(--navy); border: 1px solid #77859a; border-radius: 7px;
+  }
+  .choice span::after {
+    content: ""; position: absolute; right: 15px; top: 50%; width: 8px; height: 8px;
+    border-right: 2px solid; border-bottom: 2px solid; transform: translateY(-75%) rotate(45deg);
+  }
+  .choice select { position: absolute; inset: 0; height: 100%; opacity: 0; cursor: pointer; }
+  :focus-visible, .choice:focus-within { outline: 3px solid var(--teal); outline-offset: 3px; }
   .verdict-banner {
     padding: 12px 16px; border-radius: 8px; font-weight: 700; font-size: 0.94rem; margin-top: 10px;
   }
@@ -77,7 +93,14 @@
     padding: 6px 13px; border-radius: 6px; font-size: 0.84rem; font-weight: 700;
   }
   .tab-btn.active { background: var(--teal); color: #fff; border-color: var(--teal); }
-  .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; }
+  .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr)); gap: 18px; }
+  .chart { overflow-x: auto; }
+  .chart svg { min-width: 860px; }
+  .subpanel .chart svg { min-width: 420px; }
+  #svgIJK text:first-of-type { text-anchor: end; }
+  #svgIJK text:nth-of-type(2) { text-anchor: start; }
+  svg text[fill="#1e8e7e"] { fill: var(--teal); }
+  svg text[fill="#d97706"] { fill: #904805; }
   .subpanel { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; }
   .subpanel h3 { margin: 0 0 8px; font-size: 1rem; color: var(--navy); }
   .quiz-item {
@@ -93,11 +116,9 @@
   .qfeedback { margin-top: 8px; padding: 8px 10px; border-radius: 6px; font-size: 0.86rem; display: none; }
   .qfeedback.ok { background: #e8f5f3; color: #14534a; display: block; }
   .qfeedback.bad { background: #fef2f2; color: #991b1b; display: block; }
-  .search-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
-  .search-row input {
-    flex: 1; min-width: 220px; padding: 8px 12px; border: 1px solid var(--border);
-    border-radius: 7px; font-size: 0.92rem;
-  }
+  .search-row { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 14px; }
+  .search-row .ctrl { flex: 1 1 20rem; }
+  .search-row small { display: block; margin-top: 5px; color: var(--slate); }
   .pcard {
     border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; margin-bottom: 12px;
   }
@@ -108,9 +129,25 @@
     background: #edf2f7; color: #334155;
   }
   .pmeta { font-size: 0.82rem; color: var(--slate); margin: 3px 0 8px; }
-  .plabel { font-size: 0.74rem; font-weight: 800; color: #9a7b2b; text-transform: uppercase; margin-top: 8px; }
+  .plabel { font-size: 0.74rem; font-weight: 800; color: #795b13; text-transform: uppercase; margin-top: 8px; }
   .try-box { background: #f4f8f7; border-left: 3px solid var(--teal); padding: 8px 12px; margin-top: 8px; border-radius: 0 6px 6px 0; font-size: 0.88rem; }
   .score-bar { font-weight: 800; color: var(--teal); font-size: 1rem; margin-bottom: 12px; }
+  html { scroll-padding-top: 8rem; }
+  .nav-pills a, .tab-btn { display: inline-flex; align-items: center; min-height: 44px; }
+  .tab-btn { font-family: inherit; }
+  @media (max-width: 64rem), (max-height: 36rem) {
+    nav.sticky { position: static; }
+    html { scroll-padding-top: 1rem; }
+  }
+  @media (max-width: 34rem) {
+    header, nav.sticky, main, .card, .controls, .subpanel, .quiz-item, .pcard { padding-inline: 12px; }
+    .nav-pills, .pill-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .nav-pills a, .tab-btn { padding: 8px; justify-content: center; text-align: center; }
+  }
+  @media print {
+    nav.sticky { position: static; }
+    .chart svg, .subpanel .chart svg { min-width: 0; }
+  }
 </style>
 </head>
 <body>
@@ -121,7 +158,7 @@
   </div>
 </header>
 
-<nav class="sticky">
+<nav class="sticky" aria-label="Lab sections">
   <div class="nav-pills">
     <a href="#boundaries">Boundaries</a>
     <a href="#sandbox-2b">2B Margin Sandbox</a>
@@ -149,35 +186,39 @@
     <p style="margin-top:0;font-size:0.92rem;color:var(--slate);">Adjust the adaptation bound <strong>B</strong>, the fixed rule-score gap <strong>&Delta; = s<sub>1</sub> &minus; s<sub>2</sub></strong>, and the scenario mode to see why one number governs both attack resistance and inability to fix wrong priors.</p>
     <div class="controls">
       <div class="ctrl">
-        <label>Adaptation bound B: <span id="valB">0.05</span> (margin 2B = <span id="val2B">0.10</span>)</label>
+        <label for="slB">Adaptation bound B: <span id="valB">0.05</span> (margin 2B = <span id="val2B">0.10</span>)</label>
         <input id="slB" type="range" min="0.01" max="0.20" step="0.01" value="0.05">
       </div>
       <div class="ctrl">
-        <label>Prior score gap &Delta; = s<sub>1</sub> &minus; s<sub>2</sub>: <span id="valGap">0.12</span></label>
+        <label for="slGap">Prior score gap &Delta; = s<sub>1</sub> &minus; s<sub>2</sub>: <span id="valGap">0.12</span></label>
         <input id="slGap" type="range" min="0.01" max="0.35" step="0.01" value="0.12">
       </div>
       <div class="ctrl">
-        <label>Scenario</label>
+        <label for="selMode">Scenario</label>
         <select id="selMode">
           <option value="attack">Fabricated success reports on worse Option 2 (Exp. B5 / B6)</option>
           <option value="wrong">True reports when prior mistakenly favors Option 1 (Exp. B4)</option>
         </select>
       </div>
     </div>
-    <svg id="svg2B" viewBox="0 0 860 190" width="100%" style="background:#fcfdff;border:1px solid var(--border);border-radius:8px;display:block;"></svg>
-    <div id="verdict2B" class="verdict-banner v-safe"></div>
+    <div class="chart" role="region" tabindex="0" aria-label="Option score ranges">
+      <svg id="svg2B" viewBox="0 0 860 190" width="100%" style="background:#fcfdff;border:1px solid var(--border);border-radius:8px;display:block;"></svg>
+    </div>
+    <div id="verdict2B" class="verdict-banner v-safe" role="status"></div>
   </section>
 
   <section id="sandbox-ijk" class="card">
     <h2>2. Experiments I, J, and K Comparator Explorer (95% Paired Bootstrap CIs)</h2>
     <p style="margin-top:0;font-size:0.92rem;color:var(--slate);">Explore every pre-specified and exploratory expected-net-utility contrast (full system minus comparator). The dashed green line marks the pre-specified <strong>+0.01</strong> practical-superiority threshold.</p>
-    <div class="pill-row" id="ijkTabs">
+    <div class="pill-row" id="ijkTabs" role="group" aria-label="Experiment comparisons">
       <button class="tab-btn active" data-k="primary">Headline Primary (I, J, K)</button>
       <button class="tab-btn" data-k="exp_i">Experiment I Families</button>
       <button class="tab-btn" data-k="exp_j">Experiment J Ablations</button>
       <button class="tab-btn" data-k="exp_k">Experiment K Shared/Pooled</button>
     </div>
-    <svg id="svgIJK" viewBox="0 0 860 230" width="100%" style="background:#fcfdff;border:1px solid var(--border);border-radius:8px;display:block;"></svg>
+    <div class="chart" role="region" tabindex="0" aria-label="Selected comparisons">
+      <svg id="svgIJK" viewBox="0 0 860 230" width="100%" style="background:#fcfdff;border:1px solid var(--border);border-radius:8px;display:block;"></svg>
+    </div>
   </section>
 
   <section id="sandbox-clip" class="card">
@@ -187,14 +228,17 @@
         <h3>Shared-Offset Clipping vs. Centered Read (Exp. I / J / Hope)</h3>
         <p style="font-size:0.86rem;color:var(--slate);margin-top:0;">Drag the shared negative offset below &minus;B = &minus;0.05 to see how independent clipping pins all three actions to &minus;0.05 (72.1% of Exp. I episodes), while centering preserves contrasts.</p>
         <div class="ctrl" style="margin-bottom:10px;">
-          <label>Shared offset across actions: <span id="valOff">-0.12</span></label>
+          <label for="slOff">Shared offset across actions: <span id="valOff">-0.12</span></label>
           <input id="slOff" type="range" min="-0.20" max="0.05" step="0.01" value="-0.12">
         </div>
-        <svg id="svgClip" viewBox="0 0 420 155" width="100%" style="background:#fff;border:1px solid var(--border);border-radius:6px;display:block;"></svg>
+        <div class="chart" role="region" tabindex="0" aria-label="Clipped and centered values">
+          <svg id="svgClip" viewBox="0 0 420 155" width="100%" style="background:#fff;border:1px solid var(--border);border-radius:6px;display:block;"></svg>
+        </div>
       </div>
       <div class="subpanel">
         <h3>Leave-One-Out Admission Collapse (Experiment C)</h3>
         <p style="font-size:0.86rem;color:var(--slate);margin-top:0;">At 331 problem groups per split, one useful solver (<em>a</em> = 0.50) passes 83.3% of runs, but adding a near-duplicate collapses admission to 2.0%.</p>
+        <div class="chart" role="region" tabindex="0" aria-label="Observed admission rates">
         <svg viewBox="0 0 420 185" width="100%" style="background:#fff;border:1px solid var(--border);border-radius:6px;display:block;">
           <text x="12" y="22" font-size="11" font-weight="700" fill="#132030">Observed admission rates (331 groups/split, Exp. C)</text>
           <text x="12" y="50" font-size="10.5" fill="#334155">5 useless solvers (null)</text>
@@ -215,25 +259,33 @@
 
           <text x="12" y="174" font-size="9.5" fill="#64748b">Removing one duplicate leaves the other intact, so held-out Brier score barely moves.</text>
         </svg>
+        </div>
       </div>
     </div>
   </section>
 
   <section id="quiz" class="card">
     <h2>4. Locked 12-Item Transfer Quiz (Core, Boundary, and Transfer)</h2>
-    <div class="score-bar" id="quizScore">Score: 0 / 12 answered</div>
+    <div class="score-bar" id="quizScore" role="status">Score: 0 / 12 answered</div>
     <div id="quizContainer"></div>
   </section>
 
   <section id="browser" class="card">
     <h2>5. Searchable 28-Passage Companion Browser (Lines 123–561)</h2>
     <div class="search-row">
-      <input id="pSearch" type="text" placeholder="Search passages (e.g. Proposition 2, 0.87%, Hope, clipping, Thompson, Zenodo)...">
-      <select id="pSec" style="padding:8px 10px;border:1px solid var(--border);border-radius:7px;font-size:0.9rem;">
-        <option value="">All sections</option>
-      </select>
+      <div class="ctrl">
+        <label for="pSearch">Search passages</label>
+        <input id="pSearch" type="search" aria-describedby="pExamples">
+        <small id="pExamples">Examples include Proposition 2, 0.87%, Hope, clipping, Thompson and Zenodo.</small>
+      </div>
+      <div class="ctrl">
+        <label for="pSec">Manuscript section</label>
+        <select id="pSec">
+          <option value="">All sections</option>
+        </select>
+      </div>
     </div>
-    <div id="pCount" style="font-size:0.84rem;color:var(--slate);margin-bottom:10px;"></div>
+    <div id="pCount" role="status" style="font-size:0.84rem;color:var(--slate);margin-bottom:10px;"></div>
     <div id="pList"></div>
   </section>
 </main>
@@ -438,6 +490,37 @@ function renderPassages() {
 document.getElementById('pSearch').addEventListener('input', renderPassages);
 pSec.addEventListener('change', renderPassages);
 renderPassages();
+</script>
+<script>
+// Keep native selection, keyboard commands and form restoration. Only the face wraps.
+for (const select of document.querySelectorAll('.ctrl select')) {
+  const choice = document.createElement('div');
+  choice.className = 'choice';
+  const face = document.createElement('span');
+  face.setAttribute('aria-hidden', 'true');
+  const sync = () => { face.textContent = select.selectedOptions[0].textContent; };
+  select.before(choice);
+  choice.append(face, select);
+  select.addEventListener('input', sync);
+  select.addEventListener('change', sync);
+  window.addEventListener('pageshow', sync);
+  sync();
+}
+const comparisons = document.getElementById('ijkTabs');
+function syncComparison() {
+  for (const button of comparisons.querySelectorAll('button')) {
+    button.setAttribute('aria-pressed', String(button.classList.contains('active')));
+  }
+}
+comparisons.addEventListener('click', syncComparison);
+syncComparison();
+document.querySelectorAll('.quiz-item').forEach((group, index) => {
+  const question = group.querySelector('.qhead');
+  question.id = 'question-' + index;
+  group.setAttribute('role', 'radiogroup');
+  group.setAttribute('aria-labelledby', question.id);
+  group.querySelector('.qfeedback').setAttribute('role', 'status');
+});
 </script>
 </body>
 </html>
